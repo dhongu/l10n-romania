@@ -1,11 +1,6 @@
-## 19.0.0.0.4 (2026-10-22)
+## 19.0.0.0.2 (2026-11-16)
 
-- Listed on Odoo Apps as *Romania - Settings Visibility Fix* (was *Romania - Localization Config Fix*). The technical name `l10n_ro_config_fix` does not change.
+**Changed**
 
-## 19.0.0.0.3 (2026-10-09)
+- Apps Store page (`static/description/index.html`) regenerated with the Terrabit template.
 
-- Odoo Apps banner (`static/description/main_screenshot.png`), generated from `banner.json`.
-
-## 19.0.0.0.2 (2026-09-30)
-
-- Own module icon in the flat style of the Terrabit modules, instead of the missing or generic one.
