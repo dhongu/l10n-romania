@@ -3,10 +3,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 {
-    "name": "CEC Bank MT940 Statement Import",
+    "name": "MT940 CEC Format Bank Statements Import",
     "summary": "Romania - Import bank statements from CEC",
     "countries": ["ro"],
-    "version": "19.0.0.2.4",
+    "version": "19.0.0.2.2",
     "license": "AGPL-3",
     "author": "NextERP Romania SRL, Terrabit",
     "website": "https://www.terrabit.ro",
@@ -14,6 +14,5 @@
     "depends": ["l10n_ro_account_bank_statement_import_mt940_base"],
     "installable": True,
     "development_status": "Mature",
-    "maintainers": ["dhongu", "danila12", "feketemihai"],
-    "images": ["static/description/main_screenshot.png"],
+    "maintainers": ["feketemihai", "dhongu"],
 }
