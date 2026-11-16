@@ -1,7 +1,6 @@
-## 19.0.0.2.2 (2026-10-09)
+## 19.0.0.2.1 (2026-11-16)
 
-- Odoo Apps banner (`static/description/main_screenshot.png`), generated from `banner.json`.
+**Changed**
 
-## 19.0.0.2.1 (2026-09-30)
+- Apps Store page (`static/description/index.html`) regenerated with the Terrabit template.
 
-- Own module icon in the flat style of the Terrabit modules, instead of the missing or generic one.
