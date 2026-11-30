@@ -39,6 +39,14 @@ skipped instead of blocking the import.
 Changelog
 =========
 
+19.0.1.0.5 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.1.0.4 (2026-10-22)
 -----------------------
 
@@ -119,10 +127,13 @@ Maintainers
 .. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
     :target: https://github.com/danila12
     :alt: danila12
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-danila12| 
+|maintainer-danila12| |maintainer-dhongu| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_bank_statement_import_mt940_revolut>`_ project on GitHub.
 
