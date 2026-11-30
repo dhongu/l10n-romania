@@ -45,6 +45,14 @@ accounting department or to an external accounting service.
 Changelog
 =========
 
+19.0.0.0.6 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.0.5 (2026-10-22)
 -----------------------
 
@@ -84,13 +92,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
     :target: https://github.com/VoicuStefan2001
     :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-VoicuStefan2001| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_einvoice_download>`_ project on GitHub.
 
