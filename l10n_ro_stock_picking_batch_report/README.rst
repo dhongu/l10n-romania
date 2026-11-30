@@ -32,6 +32,14 @@ Romania - Batch Delivery Note
 Changelog
 =========
 
+19.0.0.0.8 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.0.7 (2026-10-29)
 -----------------------
 
@@ -114,6 +122,14 @@ technical issues.
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+
+Current maintainer:
+
+|maintainer-dhongu| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_picking_batch_report>`_ project on GitHub.
 

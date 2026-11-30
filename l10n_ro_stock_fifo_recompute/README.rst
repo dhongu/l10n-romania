@@ -39,12 +39,21 @@ corectă și diferența.
   cronologică, cu o coadă FIFO pentru fiecare locație.
 - Recepțiile și livrările care nu sunt pe bază de aviz se ordonează după
   data facturii.
+- Exercițiul unei diferențe e cel al notei de stoc originale a mișcării,
+  nu cel al facturii.
 - Valoarea intrărilor din facturi și costuri de achiziție rămâne cea
   înregistrată; se recalculează ieșirile, transferurile interne
   (valoarea trece din gestiunea sursă în cea destinație) și retururile
   de la clienți (după valoarea livrării corectate).
 - O ieșire făcută pe stoc negativ se evaluează la prețul intrărilor care
-  o acoperă în aceeași locație.
+  o acoperă în aceeași locație. Dacă nicio intrare ulterioară nu o
+  acoperă, valoarea ei rămâne, iar aplicarea nu înregistrează o
+  cantitate negativă nouă pe mișcare, ca să nu fie compensată la o
+  recepție viitoare.
+
+Diferențele de până la un prag ales în rulare (implicit 0,05 lei pe
+mișcare) sunt rotunjiri ale prețului unitar și nu se listează și nu se
+corectează.
 
 **Rularea de probă** nu modifică nimic: arată diferențele pe mișcări și
 un control pe fiecare cont de stoc (valoarea stocului recalculată,
@@ -63,7 +72,9 @@ singură notă de corecție, la data aleasă, în jurnalul de stoc:
 +----------------------------------+-----------------------------------+
 | Ieșire dintr-un exercițiu închis | 1174 în locul contului de         |
 |                                  | cheltuieli (OMFP 1802/2014, pct.  |
-|                                  | 67 alin. 2)                       |
+|                                  | 67 alin. 2), în negru, cu         |
+|                                  | conturile inversate dacă ieșirea  |
+|                                  | a fost supraevaluată (371 = 1174) |
 +----------------------------------+-----------------------------------+
 | Transfer între gestiuni          | 371 gestiunea destinație = 371    |
 |                                  | gestiunea sursă, indiferent de    |
@@ -106,7 +117,8 @@ Usage
    recalculezi toate produsele FIFO ale companiei.
 3. Completează **Data corecției** (o dată dintr-o perioadă deschisă),
    **Sfârșitul ultimului exercițiu închis** și **Cont exerciții
-   închise** (de regulă 1174).
+   închise** (de regulă 1174). **Ignoră diferențele de până la**
+   (implicit 0,05 lei) lasă deoparte rotunjirile prețului unitar.
 4. Apasă **Calculează**. În pagina *Diferențe* apare câte o linie pentru
    fiecare mișcare evaluată greșit, cu valoarea actuală, valoarea
    corectă, diferența și conturile notei de corecție. Liniile fără
@@ -125,6 +137,22 @@ Usage
 
 Changelog
 =========
+
+19.0.1.2.0
+----------
+
+- Pagina **Control conturi** arată și **Sold fără produs** (liniile
+  contului de stoc fără produs: costul vânzărilor din sesiunile de punct
+  de vânzare, note anglo-saxone sau manuale) și, opțional, **Sold total
+  cont**. Soldul pe produsele rulării și diferența rămasă nu se schimbă.
+
+19.0.1.1.0
+----------
+
+- Recepțiile și retururile la furnizor nu mai apar cu „corectează
+  manual”: nu au notă de stoc (contul de stoc se înregistrează prin
+  factură sau nota de credit), așa că primesc bifa **Fără notă** și la
+  aplicare li se corectează doar valoarea mișcării.
 
 19.0.1.0.0
 ----------

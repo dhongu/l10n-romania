@@ -120,6 +120,9 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-feketemihai| image:: https://github.com/feketemihai.png?size=40px
     :target: https://github.com/feketemihai
     :alt: feketemihai
@@ -129,13 +132,10 @@ Maintainers
 .. |maintainer-adrian-dks| image:: https://github.com/adrian-dks.png?size=40px
     :target: https://github.com/adrian-dks
     :alt: adrian-dks
-.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
-    :target: https://github.com/dhongu
-    :alt: dhongu
 
 Current maintainers:
 
-|maintainer-feketemihai| |maintainer-mcojocaru| |maintainer-adrian-dks| |maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-feketemihai| |maintainer-mcojocaru| |maintainer-adrian-dks| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_aged_report>`_ project on GitHub.
 

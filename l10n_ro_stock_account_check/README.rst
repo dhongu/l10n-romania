@@ -62,6 +62,14 @@ move.
 Changelog
 =========
 
+19.0.1.0.4 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.1.0.3 (2026-10-22)
 -----------------------
 

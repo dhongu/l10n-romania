@@ -231,6 +231,62 @@ Alte îmbunătățiri planificate
 Changelog
 =========
 
+19.0.0.5.16 (2026-11-22)
+------------------------
+
+- **Testele comparației CUI urmează noul comportament din core.** Din
+  18.11.2026 (odoo/odoo@b206dd0a2e), ``_vat_is_equal`` din
+  ``account_edi_ubl_cii`` ignoră singur prefixul de țară, deci
+  ``RO12345675`` și ``12345675`` sunt considerate egale și când cifra de
+  control e invalidă. Au fost scoase cazurile de test care cereau
+  contrariul și cele două teste care fixau vechiul comportament din
+  core. Override-ul modulului rămâne pentru instalările cu un core mai
+  vechi; importul facturilor nu se schimbă.
+
+19.0.0.5.15 (2026-11-18)
+------------------------
+
+- **Generarea XML-ului nu mai scrie ``company_registry`` pe clientul
+  fără CUI.** Pentru o persoană fizică fără CUI, modulul punea
+  ``0000000000000`` pe fișa partenerului în tranzacția cron-ului
+  „E-Factura: Send TO SPV”. Posibil ca această scriere să dea „could not
+  serialize access due to concurrent update”: la PTC, commit-ul a picat
+  pe ``UPDATE res_partner SET company_registry``, tot lotul s-a anulat
+  și lanțul de loturi s-a oprit. Conflictul apare doar dacă același
+  partener e rescris de altcineva (la PTC, importul de comenzi
+  marketplace) cât ține lotul tranzacția deschisă, deci nu apare la toți
+  clienții. Valoarea o pune singur ``l10n_ro_edi`` în XML
+  (``PartyTaxScheme`` și ``PartyLegalEntity``), deci XML-ul trimis la
+  ANAF rămâne la fel (tichet #10006).
+- **Adresa lipsă a clienților persoane fizice se completează înainte de
+  lot, în tranzacții scurte.** Generarea XML-ului scria
+  ``street = "Principala"`` și ``city = "SECTOR1"`` pe partener
+  (aceleași condiții ca înainte: doar persoane fizice din România;
+  ``street`` gol, respectiv București cu oraș gol sau fără „SECTOR") în
+  tranzacția lungă a lotului, cu același risc de conflict. Acum cron-ul
+  scrie aceste valori înainte de lot, pe fiecare partener, cu commit
+  imediat și până la 3 reîncercări la ``SerializationFailure``; dacă tot
+  nu reușește, lotul continuă, iar la generarea XML-ului scrierea se mai
+  încearcă o dată, ca înainte. Trimiterea manuală nu se schimbă.
+
+19.0.0.5.14 (2026-11-17)
+------------------------
+
+- **Cron-ul „E-Factura: Fetch From SPV” nu mai ia facturile încărcate în
+  ultimele 10 minute.** Când rula în paralel cu trimiterea automată,
+  citea și scria pe facturile lotului aflat în trimitere, iar commit-ul
+  trimiterii pica cu „could not serialize access due to concurrent
+  update”. Lanțul de loturi se oprea, iar facturile rămase plecau abia
+  la rularea din noaptea următoare (tichet #10006).
+
+19.0.0.5.13 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.5.12 (2026-11-03)
 ------------------------
 
@@ -714,10 +770,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_efactura_enhancement>`_ project on GitHub.
 

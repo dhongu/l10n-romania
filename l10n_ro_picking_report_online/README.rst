@@ -29,18 +29,18 @@ bazele în care codul Python propriu nu poate rula. Are nevoie de
 ``l10n_ro_invoice_report_online`` (și, prin el, de
 ``l10n_ro_report_common_online``), importate înainte.
 
-Rapoarte, din meniul **Tipărire** al transferului:
+Rapoarte, din meniul **Tipăriți** al transferului:
 
-- **Recepție (NIR)**, cu TVA sau fără TVA, și **Recepție cu preț de
-  vânzare**: preț unitar, valoare, TVA, preț de vânzare, adaos în
-  procente; cantitățile și prețurile în unitatea de pe document (o cutie
-  de 13 kg rămâne cutie), prețul din comanda de achiziție sau din
-  valoarea mișcării.
-- **Livrare** și **Livrare cu preț**: prețul din comanda de vânzare (cu
-  discount, cu TVA inclus sau nu); pe livrările fără comandă, prețul din
-  lista de prețuri a clientului, altfel prețul de listă.
+- **Recepție (NIR)**, **Recepție fără TVA** și **Recepție cu preț de
+  vânzare** (tipăresc doar recepțiile): preț unitar, valoare, TVA, preț
+  de vânzare, adaos în procente; cantitățile și prețurile în unitatea de
+  pe document (o cutie de 13 kg rămâne cutie), prețul din comanda de
+  achiziție sau din valoarea mișcării.
+- **Aviz** și **Aviz cu preț** (livrarea): prețul din comanda de vânzare
+  (cu discount, cu TVA inclus sau nu); pe livrările fără comandă, prețul
+  din lista de prețuri a clientului, altfel prețul de listă.
 - **Aviz de însoțire a mărfii** (14-3-6A): livrarea bifată *Aviz de
-  însoțire* se tipărește cu acest titlu; celelalte rămân *Livrare*.
+  însoțire* se tipărește cu acest titlu; celelalte au titlul *Livrare*.
 - **Bon de consum** și **Transfer intern** (cu prețuri de vânzare când
   locația e magazin).
 
@@ -59,7 +59,7 @@ recepției; recepția din comanda de achiziție primește ca document sursă
 referința furnizorului.
 
 Ce nu face, față de ``l10n_ro_picking_report``: rapoartele cumulative pe
-perioadă, butonul *Tipărire* care alege singur raportul, facturarea din
+perioadă, butonul *Tipăriți* care alege singur raportul, facturarea din
 livrare cu delegatul și atașarea livrării semnate.
 
 Odoo Online
@@ -76,8 +76,109 @@ date în câmpuri diferite.
 .. contents::
    :local:
 
+Usage
+=====
+
+Configurare
+~~~~~~~~~~~
+
+1. Importați, în ordine, ``l10n_ro_report_common_online``,
+   ``l10n_ro_invoice_report_online`` și acest modul din **Aplicații →
+   Importați Modulul** (mod dezvoltator), după instalarea limbii române.
+
+2. În **Setări → Utilizatori & Companii → Companii**, pe firmă, fila
+   **Factură România**, grupul **Documente de stoc**: bifați, după caz,
+   **Ascunde TVA pe NIR** și **Ascunde băncile pe documentele de stoc**.
+
+   |Fila Factură România a firmei, cu grupul Documente de stoc și cele
+   două bife evidențiate|
+
+3. În **Inventar → Configurare → Locații**, pe fiecare gestiune: **Listă
+   de prețuri a magazinului**, **Gestionar** și, la magazine, **Este
+   locație de tip magazin**.
+
+   |Locația TEST Magazin, cu lista de prețuri, gestionarul și bifa de
+   magazin evidențiate|
+
+4. Pe comanda de achiziție, completați **Referința furnizorului**
+   înainte de confirmare: devine documentul sursă al recepției și
+   numărul „conform documentului" de pe NIR.
+
+Utilizare
+~~~~~~~~~
+
+1. Pe transfer, fila **Informații suplimentare**: alegeți **Delegat**
+   (mijlocul de transport vine din fișa lui), verificați **Mijloc
+   transport** și, pe livrările facturate ulterior, bifați **Aviz de
+   însoțire**. Validați transferul.
+
+   |Livrarea cu Delegat, Mijloc transport și Aviz de însoțire
+   evidențiate|
+
+2. Din roata dințată → **Tipăriți**, alegeți documentul: **Recepție
+   (NIR)**, **Recepție fără TVA**, **Recepție cu preț de vânzare**,
+   **Aviz**, **Aviz cu preț**, **Bon de Consum** sau **Notă de
+   Transfer**.
+
+   |Meniul Tipăriți cu cele șapte rapoarte ale modulului|
+
+3. **NIR-ul** are prețul din comanda de achiziție sau, fără comandă, din
+   valoarea mișcării, în unitatea de pe document (o cutie de 13 kg
+   rămâne cutie).
+
+   |NIR pe recepția din comanda de achiziție|
+
+   |NIR pe recepția fără comandă, în cutii de 13 kg|
+
+4. **NIR-ul cu preț de vânzare** folosește prețul fixat la validarea
+   recepției, din lista de prețuri a magazinului sau din prețul
+   produsului; coloana *Valoare vânzare* este cu TVA.
+
+   |NIR cu preț de vânzare, marjă și totaluri la preț de vânzare|
+
+5. Livrarea bifată **Aviz de însoțire** se tipărește ca **Aviz de
+   însoțire a mărfii**, cu delegatul și mijlocul de transport; prețul
+   vine din comanda de vânzare sau, fără comandă, din lista de prețuri a
+   clientului.
+
+   |Avizul de însoțire a mărfii, cu prețuri, delegat și mijloc de
+   transport|
+
+   |Livrarea fără comandă, cu prețuri din lista clientului|
+
+6. **Bonul de consum** arată valoarea de cost a mișcării; **nota de
+   transfer** către un magazin arată și prețurile de vânzare. Între două
+   locații interne, Odoo nu valorizează mișcarea și valoarea iese 0,00.
+
+   |Bonul de consum către o locație de consum|
+
+   |Nota de transfer către locația de tip magazin|
+
+.. |Fila Factură România a firmei, cu grupul Documente de stoc și cele două bife evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/01_setari_firma.png
+.. |Locația TEST Magazin, cu lista de prețuri, gestionarul și bifa de magazin evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/02_locatie_gestionar.png
+.. |Livrarea cu Delegat, Mijloc transport și Aviz de însoțire evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/03_livrare_delegat_aviz.png
+.. |Meniul Tipăriți cu cele șapte rapoarte ale modulului| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/04_meniu_tiparire.png
+.. |NIR pe recepția din comanda de achiziție| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/05_nir.png
+.. |NIR pe recepția fără comandă, în cutii de 13 kg| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/06_nir_cutii.png
+.. |NIR cu preț de vânzare, marjă și totaluri la preț de vânzare| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/07_nir_pret_vanzare.png
+.. |Avizul de însoțire a mărfii, cu prețuri, delegat și mijloc de transport| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/08_aviz_insotire.png
+.. |Livrarea fără comandă, cu prețuri din lista clientului| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/09_livrare_fara_comanda.png
+.. |Bonul de consum către o locație de consum| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/10_bon_consum.png
+.. |Nota de transfer către locația de tip magazin| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_picking_report_online/static/description/11_transfer_intern.png
+
 Changelog
 =========
+
+19.0.1.0.1 (2026-11-16)
+-----------------------
+
+- Am pus înapoi ``__init__.py`` gol: uneltele OCA (manifestoo,
+  oca-checks-odoo-module) nu recunosc un modul fără el, așa că pica
+  CI-ul suitelor care depind de acest modul. Modulul tot nu are cod
+  Python și se importă în continuare pe Odoo Online.
+- Marcaj Odoo Online explicit: ``"online": true`` în
+  ``static/description/banner.json`` (bannerul nu îl mai deduce din
+  lipsa fișierelor ``.py``).
 
 19.0.1.0.0
 ----------
@@ -90,6 +191,12 @@ Changelog
   linie cu linie). Câmpurile sunt manuale (``x_l10n_ro_*``), setările
   sunt pe firmă, iar delegatul, prețul de vânzare la recepție și
   referința furnizorului sunt automatizări.
+- Corecturi față de modulul clasic: rapoartele de recepție tipăresc doar
+  recepțiile; gestionarul și capitalul social se tipăresc doar când sunt
+  completate; starea *Ciornă* se vede pe documente; totalul bonului de
+  consum e aliniat la dreapta; traducerile „Recepție fără TVA”,
+  „Semnătura”, „Din locația”, „Document sursă”, „recepționarea
+  mărfurilor”.
 
 Bug Tracker
 ===========
