@@ -192,6 +192,14 @@ guide <https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Ghid_RO_e_
 Changelog
 =========
 
+19.0.0.10.2 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.10.1 (2026-10-29)
 ------------------------
 
@@ -479,10 +487,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_etransport_enhancement>`_ project on GitHub.
 

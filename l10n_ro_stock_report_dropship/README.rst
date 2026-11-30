@@ -144,6 +144,17 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+
+Current maintainers:
+
+|maintainer-danila12| |maintainer-dhongu| 
+
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_report_dropship>`_ project on GitHub.
 
 You are welcome to contribute.

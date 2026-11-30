@@ -72,6 +72,15 @@ seconds for an answer.
 Changelog
 =========
 
+19.0.1.2.2 (2026-11-12)
+-----------------------
+
+- The ANAF look-up answer returns the trade register number under
+  ``nrc`` instead of ``company_registry``. The number (``J12/345/2020``)
+  is not the CUI that Odoo keeps in ``company_registry``, and a form
+  field mapped to that key would have stored it there, where the SAF-T
+  D406 export rejects it.
+
 19.0.1.2.1 (2026-10-29)
 -----------------------
 

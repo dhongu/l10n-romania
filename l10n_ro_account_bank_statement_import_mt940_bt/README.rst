@@ -33,6 +33,14 @@ bank in Odoo as bank statements.
 Changelog
 =========
 
+19.0.0.2.3 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.2.2 (2026-10-09)
 -----------------------
 
@@ -76,16 +84,19 @@ technical issues.
 Maintainers
 -----------
 
-.. |maintainer-feketemihai| image:: https://github.com/feketemihai.png?size=40px
-    :target: https://github.com/feketemihai
-    :alt: feketemihai
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+.. |maintainer-feketemihai| image:: https://github.com/feketemihai.png?size=40px
+    :target: https://github.com/feketemihai
+    :alt: feketemihai
 
 Current maintainers:
 
-|maintainer-feketemihai| |maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| |maintainer-feketemihai| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_bank_statement_import_mt940_bt>`_ project on GitHub.
 

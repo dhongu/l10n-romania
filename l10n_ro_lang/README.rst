@@ -32,6 +32,14 @@ Set language to romanian if IP is from Romania
 Changelog
 =========
 
+19.0.0.0.7 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.0.0.6 (2026-10-22)
 -----------------------
 

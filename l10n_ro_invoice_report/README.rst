@@ -93,6 +93,14 @@ Cerințe tehnice:
 Changelog
 =========
 
+19.0.3.4.28 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
 19.0.3.4.27 (2026-10-22)
 ------------------------
 
@@ -185,6 +193,17 @@ technical issues.
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+
+Current maintainers:
+
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_invoice_report>`_ project on GitHub.
 
