@@ -10,20 +10,14 @@ Romania - Proforma Invoice Report
    !! source digest: sha256:f9922d443f514357536e98ca6c83053d2182e9c831da8ee4a1c6818fab67f918
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Mature
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
-    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
-    :alt: License: AGPL-3
-.. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
+    :alt: Production/Stable
+.. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_sale_order_report
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/l10n-romania/tree/20.0/l10n_ro_sale_order_report
-    :alt: 4 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2|
 
 Two kind of proforma invoice can be printed from the quotation:
 
@@ -39,6 +33,38 @@ Two kind of proforma invoice can be printed from the quotation:
 
 Changelog
 =========
+
+20.0.1.1.1 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.1.1.0 (2026-11-16)
+-----------------------
+
+- The product image on the sale order lines (the ``include_image_line``
+  company setting and its report columns) moved to the new
+  ``deltatech_sale_order_image`` module, which this module now depends
+  on. The setting keeps its name and value; nothing changes on the
+  printed report.
+- License changed from AGPL-3 to OPL-1, as the module now depends on an
+  OPL-1 module.
+- Development status lowered from Mature to Production/Stable: the CI
+  rule requires a module to be no more mature than its dependencies, and
+  ``deltatech_sale_order_image`` is Production/Stable.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``, text only,
+  ``consultant_sheet: simple``) and ``Proforma inițială`` spelling fixed
+  in ``ro.po``.
+
+20.0.1.0.14 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Romania - Proforma Invoice Report* (was
+  *Terrabit Sale Order Report*). The technical name
+  ``l10n_ro_sale_order_report`` does not change.
 
 19.0.1.0.13 (2026-10-09)
 ------------------------
@@ -144,6 +170,20 @@ technical issues.
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+
+Current maintainers:
+
+|maintainer-dhongu| |maintainer-VoicuStefan2001| |maintainer-danila12| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_sale_order_report>`_ project on GitHub.
 

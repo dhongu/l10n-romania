@@ -19,11 +19,8 @@ Romania - Stock Accounting Landed Cost Account
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_landed_cost_account
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_landed_cost_account/tests
-    :alt: 21 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 - determinare cont din locatie
 
@@ -46,8 +43,8 @@ Changelog
   landed cost to stock valuation, relying on a valuation replay that the
   Romanian accounting does not post, so the delivered share was left on
   371. Companies without Romanian accounting keep the standard
-  behaviour. Tests for the proration rounded on the currency (2 of 3
-  pcs in stock) and for a company without Romanian accounting.
+  behaviour. Tests for the proration rounded on the currency (2 of 3 pcs
+  in stock) and for a company without Romanian accounting.
 
 19.0.1.2.0 (2026-11-11)
 -----------------------

@@ -19,11 +19,8 @@ Romania - Stock Accounting Fields
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_base
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_base/tests
-    :alt: 4 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Fields of the OCA ``l10n_ro_stock_account`` module, without its logic.
 It keeps the columns and the data of a database that had the OCA module,
@@ -93,6 +90,14 @@ installed in the database, not by this one.
 
 Changelog
 =========
+
+20.0.0.0.2 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
 
 20.0.0.0.1 (2026-11-03)
 -----------------------

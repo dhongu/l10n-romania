@@ -19,11 +19,8 @@ Romania - Stock Aged Report
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_aged_report
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_aged_report/tests
-    :alt: 7 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 This module provides a Stock Aged Report for Romanian localization. It
 helps users track the age of inventory by monitoring the last incoming
@@ -46,6 +43,14 @@ data upon installation.
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
 
 20.0.1.0.5 (2026-11-04)
 -----------------------

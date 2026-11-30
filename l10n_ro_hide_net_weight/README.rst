@@ -19,11 +19,8 @@ Romania - Hide Net Weight
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_hide_net_weight
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_hide_net_weight/tests
-    :alt: 2 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Ascunde câmpul „Greutate netă” (``l10n_ro_net_weight``) de pe formularul
 produsului, deoarece generează confuzii de interpretare pentru
@@ -83,6 +80,14 @@ definit de ``l10n_ro_stock_base`` (înainte, de modulul OCA
 
 Changelog
 =========
+
+20.0.0.0.6 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
 
 20.0.0.0.5 (2026-11-03)
 -----------------------
