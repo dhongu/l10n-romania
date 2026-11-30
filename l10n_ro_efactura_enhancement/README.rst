@@ -19,11 +19,8 @@ e-Factura Enhancements
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_efactura_enhancement
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-104%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_efactura_enhancement/tests
-    :alt: 104 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Overview
 ========
@@ -233,6 +230,83 @@ Alte îmbunătățiri planificate
 
 Changelog
 =========
+
+20.0.0.5.11 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.0.5.10 (2026-11-06)
+------------------------
+
+- **No longer depends directly on the OCA module ``l10n_ro_config``.**
+  The only field used from it, ``res.partner.bank.l10n_ro_print_report``
+  (bank accounts written in the e-Factura XML when
+  ``efactura.get_all_banks`` is enabled), is now taken from
+  ``l10n_ro_report_common``, which defines it with the same name and
+  column, so existing data is kept. No functional change; requires a
+  module update.
+
+20.0.0.5.9 (2026-10-30)
+-----------------------
+
+- **Limita de 3 reîncercări la trimiterea automată în SPV are efect.**
+  Pe Odoo 19+ o încărcare eșuată nu mai lasă niciun document e-Factura,
+  deci limita nu avea ce număra și factura era retrimisă la fiecare
+  rulare.
+
+  - Cron-ul numără acum eșecurile pe factură (câmpul „Trimiteri SPV
+    eșuate (cron)”); după 3 eșecuri factura apare la „Sărite —
+    reîncercări epuizate” în raport.
+  - Facturile netrimise încă au prioritate în lot față de cele care au
+    mai eșuat.
+  - Readucerea facturii în ciornă resetează contorul.
+
+- **Cron-ul de trimitere se reia la 5 minute doar dacă a avansat.** Se
+  reia când au rămas facturi peste lot și cel puțin una a ajuns în SPV
+  la rularea curentă; dacă toate trimiterile eșuează (ANAF indisponibil,
+  token expirat), se așteaptă rularea următoare.
+- Necesită actualizarea modulului (câmp nou pe factură).
+
+20.0.0.5.8 (2026-10-30)
+-----------------------
+
+- **Cron-ul de fetch status nu se mai reia la nesfârșit.**
+  ``_cron_l10n_ro_edi_fetch_status`` se reprograma la +2 minute oricând
+  exista o factură ``invoice_sent`` în ultimele 30 de zile, chiar dacă
+  ANAF nu răspundea și nu se schimba nimic. Acum se reia doar dacă lotul
+  a fost plin (``limit``) **și** cel puțin o factură a ieșit din
+  ``invoice_sent``; altfel așteaptă intervalul normal al cron-ului.
+  Pauza de 2 minute (``_trigger(at)``) rămâne, pentru ANAF.
+
+  - Apelul intern din ``_cron_l10n_ro_edi_auto_send`` urmează aceeași
+    regulă.
+
+20.0.0.5.7 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *e-Factura Enhancements* (was *eFactura
+  Enhancement*). The technical name ``l10n_ro_efactura_enhancement``
+  does not change.
+
+20.0.0.5.6 (2026-10-20)
+-----------------------
+
+- **Stornourile pleacă în SPV cu referința facturii corectate.** Nota de
+  credit trimisă în e-Factura nu conținea ``cac:BillingReference``
+  (BT-25 / BT-26): în Odoo 20 standardul lasă nodul gol pentru CIUS-RO.
+  Cumpărătorul nu putea lega stornoul de factura inițială, iar art. 319
+  alin. (20) lit. r) din Codul fiscal cere numărul și data facturii
+  corectate.
+
+  - Numărul și data se iau din factura stornată (``reversed_entry_id``).
+  - Stornourile create fără legătură cu o factură și facturile obișnuite
+    nu se schimbă.
+  - Doar cod Python, nu necesită actualizarea modulului.
+  - Fixes dhongu/l10n-romania#637 (EFACTURA-001).
 
 20.0.0.5.5 (2026-10-13)
 -----------------------

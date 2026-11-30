@@ -19,11 +19,8 @@ Romania - Invoice Report
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_invoice_report
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2077%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/l10n-romania/tree/20.0/l10n_ro_invoice_report
-    :alt: 15 automated tests · 77% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Acest modul extinde raportul de factură standard din Odoo pentru a se
 conforma cerințelor specifice din România și pentru a oferi opțiuni
@@ -95,6 +92,21 @@ Cerințe tehnice:
 
 Changelog
 =========
+
+20.0.3.4.29 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.3.4.28 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Romania - Invoice Report* (was *Romania -
+  Invoice Report Terrabit*), with the same title on the Apps banner. The
+  technical name ``l10n_ro_invoice_report`` does not change.
 
 20.0.3.4.27 (2026-10-13)
 ------------------------

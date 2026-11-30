@@ -19,11 +19,8 @@ e-Transport Enhancements
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_etransport_enhancement
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-108%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/l10n-romania/tree/20.0/l10n_ro_etransport_enhancement
-    :alt: 108 automated tests · 80% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 l10n_ro_etransport_enhancement
 ==============================
@@ -194,6 +191,71 @@ guide <https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Ghid_RO_e_
 
 Changelog
 =========
+
+20.0.0.10.2 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.0.10.1 (2026-10-29)
+------------------------
+
+Fișa consultant (``readme/FISA_CONSULTANT.md``) cu 8 capturi generate de
+``tests/test_screenshots.py``. Câmpul transportatorului se numește în
+română **Transportator eTransport**, ca să nu se confunde cu metoda de
+livrare din standard (tot „Transportator”). Mesajul de blocare vorbește
+de **cod SH**, ca eticheta câmpului de pe produs.
+
+20.0.0.10.0 (2026-10-29)
+------------------------
+
+Patru defecte tăcute din XML-ul eTransport, verificate față de XSD-ul
+ANAF v2 (2023-01-26) și Schematron-ul v2.0.2. ANAF accepta declarația în
+toate cele patru cazuri, deci nimeni nu primea vreo eroare.
+
+**Fix — corecția emitea un UIT nou.** Butonul „Amend” din
+``l10n_ro_edi_stock`` nu trimitea elementul ``<corectie uit="…"/>``.
+ANAF trata XML-ul ca pe o notificare nouă și emitea alt UIT, pe care
+Odoo îl ignora: în SPV rămâneau două UIT-uri active, iar transferul îl
+arăta pe cel vechi, cu datele necorectate. Corecția poartă acum UIT-ul
+corectat, ca prim copil al ``notificare``, cum cere XSD-ul. Pe loturi,
+fixul ajunge la migrarea ``l10n_ro_etransport_batch_enhancement``, încă
+nemigrat pe 20.0.
+
+**Fix — greutatea brută era dublată la colete.** Nucleul aduna la
+greutatea netă ``shipping_weight``-ul coletului, care conține deja
+marfa, și îl aduna încă o dată pentru fiecare linie și mișcare din
+colet. Acum tara coletului (greutatea cântărită minus marfa sau, dacă nu
+e cântărit, greutatea tipului de colet) se numără o singură dată și se
+împarte pe mișcări proporțional cu marfa.
+
+**Fix — cod tarifar ``00000000``.** Fără ``account_intrastat``, nucleul
+trimitea ``00000000`` pentru orice produs. Codul vine acum din codul HS
+al produsului (4, 6 sau 8 cifre, fără puncte). Declarația e blocată la
+validare dacă produsul nu are cod, cu excepția operațiunilor 60/70, unde
+codul e opțional și se omite. **Atenție la actualizare:** produsele
+declarate până acum fără cod trebuie completate cu codul HS înainte de
+următoarea declarație.
+
+**Nou — declarație post-avarie.** Bifa „Post-outage Declaration” trimite
+``declPostAvarie="D"`` (OUG 41/2022 art. 8 alin. 1^3), pentru
+notificările depuse după o indisponibilitate a sistemului RO
+e-Transport.
+
+Tehnic: noul hook ``_l10n_ro_etransport_declaration_record`` întoarce
+înregistrarea care declară (transferul), ca
+``l10n_ro_etransport_batch_enhancement`` să poată întoarce lotul pe
+calea de lot.
+
+20.0.0.9.5 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *e-Transport Enhancements* (was *eTransport
+  Enhancement*). The technical name ``l10n_ro_etransport_enhancement``
+  does not change.
 
 20.0.0.9.4 (2026-10-13)
 -----------------------

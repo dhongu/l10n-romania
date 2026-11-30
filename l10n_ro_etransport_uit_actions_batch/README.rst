@@ -27,8 +27,8 @@ eTransport UIT Actions - Batch
 
 Brings the UIT actions of ``l10n_ro_etransport_uit_actions`` —
 **Delete**, **Confirm** and **Change vehicle** — to transfer batches
-declared with ``l10n_ro_edi_stock_batch``, where one truck (one batch)
-carries one UIT for several transfers.
+declared with ``l10n_ro_edi_stock``, where one truck (one batch) carries
+one UIT for several transfers.
 
 Events sent for a batch are stored on the batch, logged in its chatter
 and polled for their ANAF status exactly like the ones sent for a single
@@ -59,6 +59,18 @@ single transfer.
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-11-27)
+-----------------------
+
+**Changed**
+
+- Migrated to Odoo 20. The eTransport notification of a batch comes from
+  ``l10n_ro_edi_stock``, because ``l10n_ro_edi_stock_batch`` was merged
+  into it; the batch form is ``stock.stock_picking_batch_form``
+  (``stock_picking_batch`` was merged into ``stock``).
+- The event XML is stored as raw bytes (Odoo 20 ``Binary`` fields), no
+  longer base64.
 
 19.0.1.1.0 (2026-11-27)
 -----------------------

@@ -19,11 +19,8 @@ Romania - Stock Accounting Notice
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_notice_default
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_notice_default/tests
-    :alt: 6 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Adds the "Romania - Is a notice" option on the stock operation types.
 Transfers created for an operation type that has it set are marked as
@@ -50,6 +47,15 @@ transfers of this type will have the notice flag set (shown by
 
 Changelog
 =========
+
+20.0.1.0.1
+----------
+
+- Renamed from ``l10n_ro_stock_account_notice`` to
+  ``l10n_ro_stock_notice_default``. On the 18.0 → 19.0 upgrade, the OCA
+  ``l10n_ro_stock_account`` end-migration 19.0.0.1.0 uninstalls any
+  module named ``l10n_ro_stock_account_notice`` (the 18.0 OCA module
+  merged into it), and with it every module depending on it.
 
 19.0.1.0.0
 ----------

@@ -19,11 +19,8 @@ e-Transport for Transfer Batches
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_etransport_batch_enhancement
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_etransport_batch_enhancement/tests
-    :alt: 10 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
 Extinde funcționalitatea e-Transport pentru loturile de transferuri
 (stock.picking.batch), oferind suport pentru gestionarea centralizată a
@@ -68,6 +65,27 @@ Implementare Tehnică
 
 Changelog
 =========
+
+20.0.0.4.3 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.0.4.2 (2026-10-29)
+-----------------------
+
+- Migrare pe Odoo 20: trimiterea din lot vine acum din
+  ``l10n_ro_edi_stock``, deoarece ``l10n_ro_edi_stock_batch`` nu mai
+  există.
+- **Metoda de livrare a lotului** se calcula din transferurile primului
+  lot din selecție, nu din ale lotului curent. Într-o listă cu mai multe
+  loturi, toate primeau aceeași metodă. Câmpul nu avea nici
+  ``@api.depends``, deci nu se recalcula când se schimbau transferurile.
+- **Transportatorul eTransport** al lotului se golește când lotul rămâne
+  fără transferuri. Înainte păstra valoarea veche.
 
 19.0.0.4.1 (2026-10-29)
 -----------------------

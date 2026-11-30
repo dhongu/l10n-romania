@@ -19,14 +19,20 @@ Romania - Partner Create by VAT Button
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_partner_create_by_vat_button
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_partner_create_by_vat_button/tests
-    :alt: 11 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
 
-   - Adaugare buton in ecran pentru recitire date ANF
-   - 
+**No longer developed: use ``l10n_ro_partner_autocomplete``.** It fills
+a Romanian partner in from ANAF, for free, from the CUI typed in the
+name or the Tax ID, and has an **Update from ANAF** button on the
+partner. It does not depend on the OCA
+``l10n_ro_partner_create_by_vat``, which this module needs, and cannot
+be installed together with it. This module only receives fixes until the
+databases that use it have switched.
+
+Adds a button on the partner form to read the partner data again from
+ANAF (or VIES for a partner from another EU country), and fills a new
+partner in from the CUI typed in its name.
 
 **Table of contents**
 
@@ -35,6 +41,26 @@ Romania - Partner Create by VAT Button
 
 Changelog
 =========
+
+20.0.1.1.13 (2026-11-16)
+------------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.1.1.12 (2026-11-03)
+------------------------
+
+- The description says the module is no longer developed:
+  ``l10n_ro_partner_autocomplete`` replaces it. No functional change.
+
+20.0.1.1.11 (2026-10-22)
+------------------------
+
+- Odoo Apps banner title: *Partner Create by VAT Button* (was *Partner
+  Data Refresh by VAT*), the same as the module name.
 
 20.0.1.1.10 (2026-10-13)
 ------------------------

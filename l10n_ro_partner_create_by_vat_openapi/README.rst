@@ -19,11 +19,14 @@ Partner Data from OpenAPI
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_partner_create_by_vat_openapi
     :alt: dhongu/l10n-romania
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_partner_create_by_vat_openapi/tests
-    :alt: 11 automated tests
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3|
+
+**No longer developed.** For a Romanian company, use
+``l10n_ro_partner_autocomplete``: it fills the partner in from ANAF, for
+free and without an OpenAPI key, and does not depend on the OCA
+``l10n_ro_partner_create_by_vat``, which this module needs. This module
+only receives fixes until the databases that use it have switched.
 
 This modules adds the "Get Partner Data OpenAPI" in the contact from, by
 adding the vat number in the name field and pressing the button the
@@ -37,6 +40,28 @@ information in the empty fields.
 
 Changelog
 =========
+
+20.0.1.0.7 (2026-11-16)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+
+20.0.1.0.6 (2026-11-03)
+-----------------------
+
+- The description says the module is no longer developed: for a Romanian
+  company, ``l10n_ro_partner_autocomplete`` replaces it. No functional
+  change.
+
+20.0.1.0.5 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Partner Data from OpenAPI* (was *Partner
+  Create by VAT from OpenAPI*). The technical name
+  ``l10n_ro_partner_create_by_vat_openapi`` does not change.
 
 19.0.1.0.4 (2026-10-09)
 -----------------------
