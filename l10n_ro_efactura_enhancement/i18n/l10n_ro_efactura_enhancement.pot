@@ -378,3 +378,13 @@ msgid ""
 "e-Factura would be sent to the SPV with the placeholder %(placeholder)s. "
 "Fill in the CUI on the customer before sending."
 msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_edi_ubl_import.py:0
+msgid ""
+"The invoice has a negative total and was converted into a credit note: the "
+"bank account from the XML (PayeeFinancialAccount) belongs to the issuer of "
+"the invoice, so it was not used as the recipient bank account. Set the bank "
+"account manually if needed."
+msgstr ""
