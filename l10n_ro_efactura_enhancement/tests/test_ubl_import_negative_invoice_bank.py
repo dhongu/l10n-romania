@@ -183,7 +183,7 @@ class TestUblImportNegativeInvoiceBank(TestROEdiCommon):
         move = self._import(self.company_data["default_journal_purchase"], amount=100.0)
 
         self.assertEqual(move.move_type, "in_invoice")
-        self.assertEqual(move.partner_bank_id.account_number, SUPPLIER_IBAN)
+        self.assertEqual(move.partner_bank_id.sanitized_account_number, SUPPLIER_IBAN)
         self.assertEqual(move.partner_bank_id.partner_id, self.supplier)
 
     def test_negative_invoice_sale_does_not_create_own_iban_on_customer(self):
