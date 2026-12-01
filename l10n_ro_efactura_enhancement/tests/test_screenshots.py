@@ -24,6 +24,8 @@ try:
 except ImportError:
     ScreenshotCase = None
 
+from .test_ubl_import_negative_invoice_bank import DOCUMENT_TEMPLATE
+
 LONG_DESCRIPTION = (
     "Servicii de implementare ERP — configurare module Vânzări, Achiziții, Stocuri și "
     "Contabilitate, migrarea datelor din sistemul vechi, instruirea utilizatorilor cheie și "
@@ -254,6 +256,41 @@ class TestEfacturaEnhancementScreenshots(AccountTestInvoicingCommon, ScreenshotC
             }
         )
         cls.dashboard = env.ref("l10n_ro_efactura_enhancement.spreadsheet_dashboard_efactura")
+
+        # Pasul 11: factură 380 cu total negativ importată din XML -> notă de credit furnizor,
+        # fără contul bancar al furnizorului din PayeeFinancialAccount.
+        supplier = Partner.create(
+            {
+                "name": "Delta Materiale SRL",
+                "vat": "RO18547290",
+                "street": "Str. Fabricii 12",
+                "city": "Cluj-Napoca",
+                "state_id": state_cj.id,
+                "country_id": ro.id,
+            }
+        )
+        xml = DOCUMENT_TEMPLATE.format(
+            root="Invoice",
+            type_tag="InvoiceTypeCode",
+            type_code="380",
+            line_tag="InvoiceLine",
+            quantity_tag="InvoicedQuantity",
+            number="DM-2026-0457",
+            supplier_vat=supplier.vat,
+            supplier_name=supplier.name,
+            customer_vat=company.vat,
+            customer_name=company.name,
+            iban="RO49AAAA1B31007593840000",
+            amount="-100.00",
+            quantity="-1.00",
+        )
+        attachment = env["ir.attachment"].create(
+            {"name": "DM-2026-0457.xml", "raw": xml.encode(), "mimetype": "application/xml"}
+        )
+        purchase_journal = env["account.journal"].search(
+            [("type", "=", "purchase"), ("company_id", "=", company.id)], limit=1
+        )
+        cls.refund_380 = purchase_journal.with_context(lang="ro_RO")._create_document_from_attachment(attachment.id)
         env.flush_all()
 
     @classmethod
@@ -282,6 +319,10 @@ class TestEfacturaEnhancementScreenshots(AccountTestInvoicingCommon, ScreenshotC
         out_invoices = self.env.ref("account.action_move_out_invoice_type").id
         settings = self.env.ref("account.action_account_config").id
         mail_body = self.report_mail.body_html or ""
+        self.assertEqual(self.refund_380.move_type, "in_refund")
+        # mesajul din chatter e verificat aici; chatter-ul nu apare în capturile formularului
+        bodies = " ".join(str(body) for body in self.refund_380.message_ids.mapped("body"))
+        self.assertIn("PayeeFinancialAccount", bodies)
         self.capture_screenshots(
             [
                 {
@@ -363,6 +404,16 @@ class TestEfacturaEnhancementScreenshots(AccountTestInvoicingCommon, ScreenshotC
                     "eval": OPEN_EFACTURA_DASHBOARD,
                     "eval_wait": 2000,
                     "settle": 3000,
+                },
+                {
+                    "url": (
+                        f"action={self.env.ref('account.action_move_in_refund_type').id}"
+                        f"&id={self.refund_380.id}&model=account.move&view_type=form"
+                    ),
+                    "name": "11_import_380_negativ.png",
+                    "wait": ".o_form_view",
+                    "highlight": "div[name='partner_bank_id']",
+                    "settle": 2500,
                 },
             ]
         )
