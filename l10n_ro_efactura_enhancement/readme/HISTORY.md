@@ -6,9 +6,10 @@
   achiziții la compania proprie, pe vânzări la client. Pe un 380 contul e însă al
   emitentului facturii, deci pe vânzări contul nostru putea fi creat la client, iar pe
   achiziții contul furnizorului era căutat la compania proprie. Acum, pe documentele
-  convertite, contul bancar rămâne necompletat și importul explică motivul în istoricul
-  documentului. Un CreditNote (381) original și facturile cu total pozitiv se importă
-  ca înainte (tichet #9900).
+  convertite, contul din XML nu mai e preluat (rămâne contul propus implicit de Odoo,
+  dacă există) și importul explică motivul în istoricul documentului. Un CreditNote (381) original și facturile cu total pozitiv se importă
+  ca înainte (tichet #9900). Fișa consultant are pasul nou (Pasul 11) și verificarea
+  corespunzătoare.
 
 ## 19.0.0.5.16 (2026-11-22)
 
