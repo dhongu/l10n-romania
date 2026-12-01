@@ -1,3 +1,15 @@
+## 20.0.0.5.12 (2026-12-01)
+
+- **Contul bancar nu mai e preluat din XML pe facturile cu total negativ.** Odoo
+  transformă un Invoice (380) cu total negativ în notă de credit înainte să citească
+  contul din `PayeeFinancialAccount`, apoi caută titularul după tipul convertit: pe
+  achiziții la compania proprie, pe vânzări la client. Pe un 380 contul e însă al
+  emitentului facturii, deci pe vânzări contul nostru putea fi creat la client, iar pe
+  achiziții contul furnizorului era căutat la compania proprie. Acum, pe documentele
+  convertite, contul bancar rămâne necompletat și importul explică motivul în istoricul
+  documentului. Un CreditNote (381) original și facturile cu total pozitiv se importă
+  ca înainte (tichet #9900).
+
 ## 20.0.0.5.11 (2026-11-16)
 
 **Changed**

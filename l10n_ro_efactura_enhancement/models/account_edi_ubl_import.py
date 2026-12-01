@@ -12,6 +12,38 @@ _logger = logging.getLogger(__name__)
 class AccountEdiUBL(models.AbstractModel):
     _inherit = "account.edi.ubl"
 
+    def _import_ubl_retrieve_partner_bank(self, collected_values):
+        """EXTINDE account.edi.ubl.
+
+        Core-ul alege titularul contului din cac:PayeeFinancialAccount după tipul
+        documentului *după* conversie: pe notă de credit furnizor caută contul la
+        partenerul companiei, pe notă de credit client îl caută (sau îl creează)
+        la client. Pentru un CreditNote (381) original e corect, fiindcă
+        beneficiarul plății e cumpărătorul. Pentru un Invoice (380) cu total
+        negativ, convertit de Odoo în notă de credit, contul din XML rămâne de
+        regulă al emitentului: pe achiziții e contul furnizorului (căutat la
+        compania proprie), pe vânzări e contul nostru (creat la client).
+
+        Pe documentele convertite nu mai preluăm contul din XML; lăsăm
+        `partner_bank_id` necompletat și explicăm în chatter de ce.
+        """
+        partner_bank_values = collected_values.get("partner_bank_values") or {}
+        is_converted_invoice = collected_values.get("is_refund") and collected_values.get("file_document_sign") == -1
+        if is_converted_invoice and partner_bank_values.get("account_numbers"):
+            partner_bank_values["partner_banks"] = self.env["res.partner.bank"]
+            logs = collected_values.get("logs")
+            if isinstance(logs, list):
+                logs.append(
+                    self.env._(
+                        "The invoice has a negative total and was converted into a credit note: the bank "
+                        "account from the XML (PayeeFinancialAccount) belongs to the issuer of the invoice, "
+                        "so it was not used as the recipient bank account. Set the bank account manually "
+                        "if needed."
+                    )
+                )
+            return None
+        return super()._import_ubl_retrieve_partner_bank(collected_values)
+
     @staticmethod
     def _l10n_ro_price_amount_tolerance(price_amount_str, quantity):
         """Toleranța de rotunjire admisă pentru o linie, în valoare absolută.

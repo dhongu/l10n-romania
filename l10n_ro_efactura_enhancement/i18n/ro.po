@@ -434,3 +434,17 @@ msgid ""
 msgstr ""
 "Clientul %(partner)s este firmă, dar nu are CUI. Factura ar pleca în SPV cu "
 "valoarea implicită %(placeholder)s. Completați CUI-ul clientului înainte de trimitere."
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_edi_ubl_import.py:0
+msgid ""
+"The invoice has a negative total and was converted into a credit note: the "
+"bank account from the XML (PayeeFinancialAccount) belongs to the issuer of "
+"the invoice, so it was not used as the recipient bank account. Set the bank "
+"account manually if needed."
+msgstr ""
+"Factura are total negativ și a fost transformată în notă de credit: contul "
+"bancar din XML (PayeeFinancialAccount) aparține emitentului facturii, deci nu "
+"a fost preluat drept cont al beneficiarului. Completați contul bancar manual, "
+"dacă este cazul."
