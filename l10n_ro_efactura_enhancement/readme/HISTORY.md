@@ -1,3 +1,10 @@
+## 19.0.0.5.18 (2026-12-01)
+
+- **Fișa consultant: Pasul 11 complet.** Importul unei facturi 380 cu total negativ are
+  acum captura, calea din meniu, mesajul din istoric în română și cazul de vânzări (nota
+  de credit client, fără contul firmei creat la client), plus verificarea din secțiunea 8.
+  Codul nu se schimbă (tichet #9900).
+
 ## 19.0.0.5.17 (2026-12-01)
 
 - **Contul bancar nu mai e preluat din XML pe facturile cu total negativ.** Odoo
