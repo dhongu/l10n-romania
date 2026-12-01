@@ -384,18 +384,29 @@ facturare și de contabilitate cu drept de citire).
 
 Unii furnizori trimit o reducere sau un retur ca **factură (380) cu total negativ**, nu ca notă de
 credit (381). La import (din SPV sau prin încărcarea XML-ului în jurnalul de achiziții), Odoo o
-transformă automat în **notă de credit furnizor**.
+transformă automat în **notă de credit furnizor**. La fel, un XML 380 cu total negativ încărcat în
+jurnalul de vânzări devine **notă de credit client**.
 
-- **Găsiți** — documentul importat apare ca notă de credit furnizor, cu liniile cu semn inversat;
-  câmpul **Cont bancar** nu este preluat din XML. În istoricul documentului apare mesajul „The
-  invoice has a negative total and was converted into a credit note: the bank account from the XML
-  (PayeeFinancialAccount) belongs to the issuer of the invoice...". Dacă firma are un cont bancar
-  propriu, Odoo îl propune singur pe nota de credit, ca pe orice notă de credit furnizor.
-- **De ce** — contul din XML-ul unei facturi 380 este contul furnizorului (emitentul). Fără modul,
-  Odoo l-ar căuta la firma proprie pe achiziții, respectiv l-ar crea la client pe vânzări.
+Accesați **Facturare (Contabilitate) → Furnizori → Facturi** și încărcați XML-ul cu butonul de încărcare din
+listă (pe vânzări: **Clienți → Facturi**); facturile primite din SPV se importă la
+fel, automat.
+
+- **Găsiți** — pe achiziții, documentul importat apare ca notă de credit furnizor, cu liniile cu
+  semn inversat; câmpul **Bancă Destinatar** nu este preluat din XML. Dacă firma are un cont bancar
+  propriu, Odoo îl propune singur pe nota de credit, ca pe orice notă de credit furnizor. Pe
+  vânzări, nota de credit client rămâne fără cont bancar din XML și contul firmei din XML **nu** se
+  creează pe fișa clientului. În ambele cazuri, în istoricul documentului apare mesajul „Factura are
+  total negativ și a fost transformată în notă de credit: contul bancar din XML
+  (PayeeFinancialAccount) aparține emitentului facturii, deci nu a fost preluat drept cont al
+  beneficiarului. Completați contul bancar manual, dacă este cazul." (cu interfața în engleză:
+  „The invoice has a negative total and was converted into a credit note...").
+- **De ce** — contul din XML-ul unei facturi 380 este contul emitentului. Fără modul, Odoo l-ar
+  căuta la firma proprie pe achiziții, respectiv l-ar crea la client pe vânzări.
 - **Verificați** — dacă e cazul, completați manual contul bancar pe nota de credit. O notă de
   credit 381 originală și facturile cu total pozitiv se importă ca în Odoo standard (contul din XML
   este preluat).
+
+![Notă de credit furnizor din factura 380 negativă, cu „Bancă Destinatar” necompletată](../static/description/11_import_380_negativ.png)
 
 ### Note de monografie și raportare
 
@@ -467,8 +478,11 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
       respectiv orașul „SECTOR1" înainte de lot; la a doua rulare nu se mai modifică nimic.
 - [ ] Un client plătitor de TVA (bifat) apare în XML cu CUI-ul cu prefix „RO"; unul nebifat, fără.
 - [ ] O factură de furnizor importată cu BaseQuantity greșită are linia recalculată și mesajul în istoric.
-- [ ] O factură 380 cu total negativ importată devine notă de credit, fără contul bancar din XML și
-      cu mesajul în istoric; o notă de credit 381 și o factură 380 pozitivă preiau contul ca înainte.
+- [ ] O factură 380 cu total negativ importată pe achiziții devine notă de credit furnizor, fără
+      contul bancar din XML și cu mesajul în istoric; o notă de credit 381 și o factură 380 pozitivă
+      preiau contul ca înainte.
+- [ ] Un XML 380 cu total negativ încărcat pe vânzări devine notă de credit client, fără cont bancar
+      din XML, iar contul firmei nu apare pe fișa clientului.
 - [ ] O factură către o firmă din România fără CUI nu pleacă în SPV și are motivul în istoric.
 - [ ] O factură cu referința clientului mai lungă de 200 de caractere se încarcă fără eroarea BR-RO-L200.
 - [ ] Un storno are în XML numărul și data facturii stornate.
@@ -500,7 +514,7 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 | „SPV nu a reușit să returneze un index la timp..." în istoric | ANAF nu a întors indexul de încărcare | Pasul 8 — verificați în SPV, apoi „Resetează trimiterea SPV" |
 | „The invoice has probably been refused by the SPV... Duplicate the invoice and attempt to send it again." (mesaj standard, netradus) | factura a stat „Neindexat" peste 3 zile; standardul a marcat-o respinsă | **nu** duplicați factura (ar avea alt număr): folosiți „Retrimite în SPV" (Pasul 9) |
 | „Linia X: prețul unitar declarat de furnizor... Linia a fost recalculată..." pe o factură de furnizor | furnizorul a trimis o cantitate de bază (BaseQuantity) greșită | normal — verificați totalul și TVA-ul cu PDF-ul furnizorului |
-| „The invoice has a negative total and was converted into a credit note: the bank account from the XML... was not used..." în istoricul unei note de credit importate | furnizorul a trimis o factură 380 cu total negativ; contul din XML este al lui, nu al firmei | normal — completați manual contul bancar pe nota de credit, dacă e cazul (Pasul 11) |
+| „Factura are total negativ și a fost transformată în notă de credit: contul bancar din XML... nu a fost preluat..." (EN: „The invoice has a negative total and was converted into a credit note...") în istoricul unei note de credit importate | s-a importat o factură 380 cu total negativ; contul din XML este al emitentului | normal — completați manual contul bancar pe nota de credit, dacă e cazul (Pasul 11) |
 | „Factura nu este în așteptarea indexului SPV." | „Resetează trimiterea SPV" pe o factură care nu mai e „Neindexat" | nimic de făcut — starea s-a schimbat între timp |
 | „SPV a răspuns cu un corp gol pe ..." sau „SPV a răspuns cu un conținut neașteptat pe ..." în istoric | ANAF a răspuns cu o eroare sau o pagină de mentenanță în loc de document | reîncercați mai târziu; cron-ul reia singur trimiterea |
 | Generarea XML-ului eșuează după setarea `efactura.replace_unit_uom` | codul de unitate scris fără ghilimele | scrieți valoarea între ghilimele, ex. `'H87'` |
@@ -535,6 +549,8 @@ Lista capturilor (în ordinea fluxului):
 8. `08_factura_neindexata_resetare.png` — factură „Neindexat" cu butonul „Resetează trimiterea SPV"
 9. `09_factura_respinsa_retrimite.png` — factură respinsă cu butonul „Retrimite în SPV"
 10. `10_dashboard_efactura_spv.png` — tabloul de bord „eFactura SPV"
+11. `11_import_380_negativ.png` — notă de credit furnizor dintr-o factură 380 negativă, cu „Bancă
+    Destinatar” necompletată (contul din XML nu a fost preluat)
 
 Extrasul XML din Pasul 5 este text inline, nu fișier în folderul capturilor.
 
