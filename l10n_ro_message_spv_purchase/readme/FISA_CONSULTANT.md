@@ -62,7 +62,8 @@ referința din XML și un mesaj SPV de tip *Factură achiziție*, cu arhiva desc
    facturii de comandă se face doar prin liniile deja existente pe comandă.
 3. Conectați compania la SPV și descărcați mesajele, conform fișei modulului *Mesaje SPV*.
 4. Cereți furnizorilor să treacă pe factură numărul comenzii voastre (sau al lor, păstrat în
-   **Referință furnizor** pe comandă): butoanele caută după această referință.
+   **Referință furnizor** pe comandă): butoanele caută după această referință. Numărul comenzii
+   voastre poate fi trecut și doar cu cifre (de exemplu „1857” pentru comanda „P01857”).
 
 ## 6. Flux de utilizare
 
@@ -93,6 +94,9 @@ prima legare).
 
 Comanda se caută după referință, în **Referință furnizor**, **Document sursă** sau numărul comenzii,
 doar la furnizorul și compania mesajului, și doar între comenzile care **nu sunt deja facturate complet**.
+
+Când referința din XML are doar cifre (de exemplu „1857”), se găsește și comanda al cărei număr se
+termină cu aceleași cifre, fără zerourile din față: „1857” găsește „P01857”, dar nu și „P11857”.
 
 - **Găsește Comanda** — nu creează nimic:
   - o singură comandă găsită: o leagă de mesaj și continuă cu importul (mai jos);
@@ -194,6 +198,8 @@ de duplicat din jurnal.
 - [ ] **Găsește Comanda** cu o singură comandă deschisă la furnizor, cu aceeași referință: comanda se
       leagă, iar în jurnalul ei apare nota „Legat din mesajul SPV ..." cu XML-ul atașat.
 - [ ] A doua apăsare pe același mesaj, după legare, dă mesajul că documentul a fost deja procesat.
+- [ ] **Găsește Comanda** cu **Referință achiziție** „1857”, cu comenzile „P01857” și „P11857” deschise la
+      același furnizor: se leagă „P01857”, iar „P11857” nu.
 - [ ] **Găsește Comanda** pe o referință care există doar pe o comandă facturată complet: mesajul
       numește comanda și facturile ei, iar comanda **nu** se leagă.
 - [ ] **Creează Comanda** fără nicio comandă găsită: se creează o cerere de ofertă pentru partenerul

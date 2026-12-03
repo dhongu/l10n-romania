@@ -1,3 +1,12 @@
+## 20.0.0.0.14 (2026-12-03)
+
+**Changed**
+
+- *Find Order* on an SPV message matches a purchase order number written by the supplier with digits
+  only (BT-13, e.g. `1857`) with the order of the same supplier whose name ends with the same number
+  (`P01857`), not only an identical reference. An order whose number only ends with the same digits
+  (`P11857`) is not taken.
+
 ## 20.0.0.0.13 (2026-11-22)
 
 **Changed**
