@@ -158,6 +158,9 @@ class L10nRoMessageSpv(models.Model):
             "issue_date": show_date(_text(root, "./{*}IssueDate")),
             "due_date": show_date(_text(root, "./{*}DueDate") or _text(root, "./{*}PaymentMeans/{*}PaymentDueDate")),
             "currency": _text(root, "./{*}DocumentCurrencyCode"),
+            # BT-13 and BT-16: the purchase order of the buyer and the delivery note.
+            "order_ref": _text(root, "./{*}OrderReference/{*}ID"),
+            "despatch_ref": _text(root, "./{*}DespatchDocumentReference/{*}ID"),
             "supplier": supplier,
             "customer": customer,
             "party": party,
