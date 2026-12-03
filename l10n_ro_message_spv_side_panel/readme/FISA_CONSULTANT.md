@@ -102,7 +102,9 @@ Un clic pe card deschide panoul. Cardul selectat se evidențiază. În panou cit
   emisă, clientul la cea primită), liniile și totalurile; caseta facturii se
   intitulează **Factură**, sau **Notă de credit** când XML-ul este o notă de credit. Documentul arată
   și nota din XML (dacă există), iar scadența este cea din condițiile de plată când factura nu are
-  o scadență proprie;
+  o scadență proprie. Când furnizorul le-a trecut în XML, caseta facturii are și rândurile
+  **Comandă:** (numărul comenzii voastre de achiziție, BT-13) și **Aviz:** (numărul avizului de
+  însoțire, BT-16);
 
 Săgețile din antetul panoului trec la mesajul anterior sau următor; butonul cu săgeată în afară
 deschide formularul complet; **Reîncarcă** citește din nou mesajul după o acțiune; **X** închide
@@ -114,6 +116,8 @@ panoul.
 2. **Total** din panou coincide cu totalul din tabelul de totaluri al documentului (iar câmpul nu
    este colorat în roșu).
 3. Data facturii și scadența, din caseta cu datele facturii, sunt cele scrise pe factura furnizorului.
+4. Dacă există, **Comandă:** din caseta facturii indică comanda de achiziție de care ține factura;
+   folosiți-o pentru comparația cu comanda și cu recepția de mai jos.
 
 Derulați documentul până la tabelul de totaluri: **Total fără TVA**, **TVA** și **Total** sunt
 citite din XML; panoul nu le mai repetă, în afară de **Total**.
@@ -207,6 +211,8 @@ panou urmează regulile modulului *Mesaje SPV*.
 - [ ] Lista mesajelor funcționează ca înainte, iar formularul complet are în plus documentul, fără file.
 - [ ] O ciornă (arhivă nedescărcată) apare ca un card cu identificatorul, tipul și data mesajului, fără sumă.
 - [ ] Tabelul de linii arată coloana **Cod** (codul furnizorului sau identificatorul standard).
+- [ ] Pe o factură al cărei XML are numărul comenzii (BT-13) și al avizului (BT-16), caseta facturii arată
+      rândurile **Comandă:** și **Aviz:**; pe o factură fără ele, rândurile nu apar.
 
 ## 9. Mesaje de eroare frecvente
 
