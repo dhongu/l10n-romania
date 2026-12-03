@@ -1,5 +1,6 @@
 import base64
 import logging
+import re
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -203,6 +204,12 @@ class MessageSPV(models.Model):
             ("name", "=", ref_to_use),
         ]
 
+        # Numărul comenzii scris de furnizor doar cu cifre (BT-13, ex. „1857”) se
+        # potrivește și cu numele comenzii din Odoo (ex. „P01857”); candidații se
+        # filtrează exact în `_purchase_search_from_ref` (tichet #10041).
+        if ref_to_use and ref_to_use.isdigit() and ref_to_use.lstrip("0"):
+            or_group = ["|", ("name", "=like", "%" + ref_to_use.lstrip("0"))] + or_group
+
         domain = or_group
 
         # O comandă deja complet facturată nu mai e candidat valid: o referință
@@ -218,6 +225,31 @@ class MessageSPV(models.Model):
             domain = ["&", ("company_id", "=", company_id)] + domain
 
         return domain
+
+    @api.model
+    def _purchase_ref_matches(self, purchase, ref_to_use):
+        """True când comanda are exact referința, sau când referința e doar numerică
+        și coincide cu cifrele de la sfârșitul numelui comenzii, fără zerourile din
+        față: „1857” găsește „P01857”, dar nu și „P11857”."""
+        if ref_to_use in (purchase.partner_ref, purchase.origin, purchase.name):
+            return True
+        if not ref_to_use.isdigit():
+            return False
+        digits = re.search(r"(\d+)$", purchase.name or "")
+        return bool(digits) and digits.group(1).lstrip("0") == ref_to_use.lstrip("0")
+
+    def _purchase_search_from_ref(self, ref_to_use, include_invoiced=False, limit=None):
+        """Comenzile de achiziție ale furnizorului și companiei mesajului care au referința."""
+        self.ensure_one()
+        domain = self._purchase_search_domain_from_ref(
+            ref_to_use,
+            partner_id=self.partner_id.id if self.partner_id else False,
+            company_id=self.company_id.id if self.company_id else False,
+            include_invoiced=include_invoiced,
+        )
+        found = self.env["purchase.order"].search(domain)
+        found = found.filtered(lambda po: self._purchase_ref_matches(po, ref_to_use))
+        return found[:limit] if limit else found
 
     def action_create_or_link_purchase(self):
         """[DEPRECATED] Păstrat pentru compatibilitate înapoi.
@@ -251,14 +283,7 @@ class MessageSPV(models.Model):
                 )
             )
 
-        PurchaseOrder = self.env["purchase.order"]
-        domain = self._purchase_search_domain_from_ref(
-            ref_to_use,
-            partner_id=self.partner_id.id if self.partner_id else False,
-            company_id=self.company_id.id if self.company_id else False,
-        )
-
-        found = PurchaseOrder.search(domain, limit=2)
+        found = self._purchase_search_from_ref(ref_to_use)
 
         if len(found) == 1:
             if self.purchase_order_id == found:
@@ -274,19 +299,13 @@ class MessageSPV(models.Model):
             return self._action_review_purchase_import(found, xml_attachment)
 
         if len(found) > 1:
-            return self._action_open_purchase_list(domain)
+            return self._action_open_purchase_list([("id", "in", found.ids)])
 
         # Niciun rezultat: spune dacă referința e pe o comandă deja facturată
         # (filtrul de mai sus o exclude intenționat, vezi #9290).
-        invoiced = PurchaseOrder.search(
-            self._purchase_search_domain_from_ref(
-                ref_to_use,
-                partner_id=self.partner_id.id if self.partner_id else False,
-                company_id=self.company_id.id if self.company_id else False,
-                include_invoiced=True,
-            ),
-            limit=5,
-        ).filtered(lambda po: po.invoice_status == "invoiced")
+        invoiced = self._purchase_search_from_ref(ref_to_use, include_invoiced=True).filtered(
+            lambda po: po.invoice_status == "invoiced"
+        )[:5]
         if invoiced:
             raise UserError(
                 self.env._(
@@ -331,14 +350,7 @@ class MessageSPV(models.Model):
                 )
             )
 
-        PurchaseOrder = self.env["purchase.order"]
-        domain = self._purchase_search_domain_from_ref(
-            ref_to_use,
-            partner_id=self.partner_id.id if self.partner_id else False,
-            company_id=self.company_id.id if self.company_id else False,
-        )
-
-        found = PurchaseOrder.search(domain, limit=2)
+        found = self._purchase_search_from_ref(ref_to_use)
 
         if len(found) == 1:
             if self.purchase_order_id == found:
@@ -354,7 +366,7 @@ class MessageSPV(models.Model):
             return self._action_review_purchase_import(found, xml_attachment)
 
         if len(found) > 1:
-            return self._action_open_purchase_list(domain)
+            return self._action_open_purchase_list([("id", "in", found.ids)])
 
         # 0 rezultate: creăm
         if not self.partner_id:
@@ -370,7 +382,7 @@ class MessageSPV(models.Model):
             "origin": self.name or ref_to_use,
             "company_id": self.company_id.id if self.company_id else False,
         }
-        po = PurchaseOrder.create(po_vals)
+        po = self.env["purchase.order"].create(po_vals)
         self.purchase_order_id = po.id
         xml_attachment = self._post_spv_xml_on_purchase(po)
         return self._action_review_purchase_import(po, xml_attachment)

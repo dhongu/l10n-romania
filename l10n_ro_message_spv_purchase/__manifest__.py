@@ -4,7 +4,7 @@
 
 {
     "name": "SPV Messages to Purchase Orders",
-    "version": "19.0.0.0.14",
+    "version": "19.0.0.0.15",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "summary": "Add SPV message on purchase orders for Romania",
