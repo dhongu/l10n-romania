@@ -20,6 +20,8 @@ INVOICE_XML = b"""<?xml version="1.0" encoding="UTF-8"?>
   <cbc:DueDate>2026-12-03</cbc:DueDate>
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
   <cbc:DocumentCurrencyCode>RON</cbc:DocumentCurrencyCode>
+  <cac:OrderReference><cbc:ID>1857</cbc:ID></cac:OrderReference>
+  <cac:DespatchDocumentReference><cbc:ID>SIPG50481186123</cbc:ID></cac:DespatchDocumentReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PostalAddress>
@@ -107,6 +109,9 @@ class TestMessageSpvSidePanel(TransactionCase):
         self.assertIn("Pompa circulatie 25/60", str(message.spv_lines_html))
         self.assertIn("Termo Instal Distributie SRL", str(message.spv_document_html))
         self.assertIn("2,299.00", data["total"])
+        self.assertEqual(data["order_ref"], "1857", "BT-13, the purchase order of the buyer")
+        self.assertEqual(data["despatch_ref"], "SIPG50481186123", "BT-16, the delivery note")
+        self.assertIn("Purchase order: 1857", str(message.spv_document_html))
 
     def test_boxes_order_follows_the_direction(self):
         """The other party on the left, the invoice in the middle and our company on the right."""

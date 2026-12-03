@@ -59,6 +59,8 @@
                     <div t-if="issue_date">Date: <t t-out="issue_date" /></div>
                     <div t-if="due_date">Due date: <t t-out="due_date" /></div>
                     <div t-if="currency">Currency: <t t-out="currency" /></div>
+                    <div t-if="order_ref">Purchase order: <t t-out="order_ref" /></div>
+                    <div t-if="despatch_ref">Delivery note: <t t-out="despatch_ref" /></div>
                 </div>
                 <div class="o_spv_box o_spv_box_own">
                     <div class="text-muted text-uppercase small">
