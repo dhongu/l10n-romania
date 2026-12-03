@@ -104,6 +104,16 @@ msgid "Due date:"
 msgstr "Scadența:"
 
 #. module: l10n_ro_message_spv_side_panel
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.spv_invoice_document
+msgid "Purchase order:"
+msgstr "Comandă:"
+
+#. module: l10n_ro_message_spv_side_panel
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.spv_invoice_document
+msgid "Delivery note:"
+msgstr "Aviz:"
+
+#. module: l10n_ro_message_spv_side_panel
 #: model:ir.model.fields,field_description:l10n_ro_message_spv_side_panel.field_l10n_ro_message_spv__id
 msgid "ID"
 msgstr "ID"
