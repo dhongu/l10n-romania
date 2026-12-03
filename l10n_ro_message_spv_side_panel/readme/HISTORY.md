@@ -1,3 +1,8 @@
+## 20.0.1.4.0 (2026-12-03)
+
+- The invoice box of the document shows the purchase order (BT-13, *OrderReference*) and the
+  delivery note (BT-16, *DespatchDocumentReference*) written by the supplier in the XML.
+
 ## 19.0.1.3.0 (2026-11-13)
 
 - The state of the message is a status bar next to the buttons, in the panel and in the full form.
