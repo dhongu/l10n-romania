@@ -202,6 +202,30 @@ class TestMessageSPVPurchase(TransactionCase):
         self.assertEqual(result["res_model"], "purchase.order")
         self.assertEqual(result["res_id"], po.id)
 
+    def test_action_find_purchase_numeric_order_reference(self):
+        """BT-13 doar cu cifre („1857”) găsește comanda după nume („P01857”),
+        nu și o comandă care doar se termină cu aceleași cifre (tichet #10041)."""
+        po = self._make_purchase_order(partner_ref=False)
+        po.name = "P01857"
+        other = self._make_purchase_order(partner_ref=False)
+        other.name = "P11857"
+        msg = self._make_spv_message(ref="0075468214")
+        msg.purchase_ref = "1857"
+        result = msg.action_find_purchase()
+        self.assertEqual(msg.purchase_order_id, po)
+        self.assertEqual(result["res_id"], po.id)
+        self.assertNotIn(other, msg._purchase_search_from_ref("1857"))
+
+    def test_action_find_purchase_numeric_reference_other_partner(self):
+        """Potrivirea numerică rămâne pe furnizorul mesajului."""
+        other_partner = self.env["res.partner"].create({"name": "Alt furnizor SPV"})
+        po = self._make_purchase_order(partner_ref=False, partner=other_partner)
+        po.name = "P01858"
+        msg = self._make_spv_message(ref="0075468215")
+        msg.purchase_ref = "1858"
+        with self.assertRaises(UserError):
+            msg.action_find_purchase()
+
     def test_action_find_purchase_not_found(self):
         """Test că action_find_purchase ridică UserError dacă nu găsește nicio comandă."""
         msg = self._make_spv_message(ref="PO-INEXISTENT-XYZ")
