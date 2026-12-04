@@ -180,7 +180,7 @@ Valuation highlighted|
 Changelog
 =========
 
-20.0.1.0.4 (2026-12-04)
+20.0.1.0.5 (2026-12-04)
 -----------------------
 
 - Migration to 20.0. On 20.0 the value of an outgoing stock move is

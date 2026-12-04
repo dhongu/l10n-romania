@@ -7,7 +7,7 @@
       <h1 class="fw-bold mb-2" style="color:#ffffff;font-size:36px;line-height:1.1;letter-spacing:-0.5px;border:none;">Romanian Settings Visibility Fix</h1>
       <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Keeps l10n_ro settings visible for Romanian companies</p>
       <div>
-        <span class="d-inline-block rounded-pill fw-bold me-2 mb-2" style="background-color:#ffffff;border:1px solid #ffffff;color:#006F42;padding:6px 14px;font-size:12px;"><span class="fa fa-check-circle" style="margin-right:6px;" aria-hidden="true"></span>Odoo 19.0</span>
+        <span class="d-inline-block rounded-pill fw-bold me-2 mb-2" style="background-color:#ffffff;border:1px solid #ffffff;color:#006F42;padding:6px 14px;font-size:12px;"><span class="fa fa-check-circle" style="margin-right:6px;" aria-hidden="true"></span>Odoo 20.0</span>
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-folder-open-o" style="margin-right:6px;" aria-hidden="true"></span>Localization</span>
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-cloud" style="margin-right:6px;" aria-hidden="true"></span>Odoo.sh &bull; On-premise</span>
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px dashed #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-balance-scale" style="margin-right:6px;" aria-hidden="true"></span>AGPL-3</span>
@@ -34,6 +34,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -42,19 +47,85 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;"><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> (OCA) ascunde in Settings orice camp al carui <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">name</code> contine
-substring-ul <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">"l10n_ro"</code>, din orice modul, atunci cand compania curenta nu are
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">chart_template == "ro"</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res.company._check_is_l10n_ro_record</code>). Acel criteriu
-ignora <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account_fiscal_country_id</code>, asa ca o companie romaneasca din punct de
-vedere fiscal, dar care nu a comutat explicit pe <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">chart_template</code> "ro", pierde
-tacit toate setarile <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_*</code> definite de alte module (ex. tipul de export
-ANAF, standardul de reevaluare valutara).</p>
-<p>Acest modul largeste criteriul de "inregistrare romaneasca" folosit de
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> ca sa includa si <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account_fiscal_country_id.code == 'RO'</code>,
-fara sa modifice codul OCA.</p>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;"><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> (OCA) trateaz&#259; o companie ca rom&#226;neasc&#259; doar dac&#259; are planul de conturi <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ro</code>
+(<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res.company._check_is_l10n_ro_record</code>). Pentru celelalte companii ascunde, &#238;n ecranele
+modelelor care folosesc mixinul lui (inclusiv Set&#259;ri), orice c&#226;mp al c&#259;rui nume con&#539;ine
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro</code>, din orice modul, plus filtrele &#537;i butoanele rom&#226;ne&#537;ti, iar din meniul Ac&#539;iune scoate
+ac&#539;iunile modulelor <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro*</code>. Criteriul ignor&#259; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account_fiscal_country_id</code>, a&#537;a c&#259; o companie
+rom&#226;neasc&#259; din punct de vedere fiscal, dar care nu folose&#537;te planul de conturi <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ro</code>, pierde tacit
+toate set&#259;rile <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_*</code> definite de alte module (de exemplu tipul de export ANAF sau standardul
+de reevaluare valutar&#259;).</p>
+<p>Acest modul l&#259;rge&#537;te criteriul de &#8222;&#238;nregistrare rom&#226;neasc&#259;" folosit de <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code>, ca s&#259;
+includ&#259; &#537;i <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account_fiscal_country_id.code == 'RO'</code>, f&#259;r&#259; s&#259; modifice codul OCA. Criteriul l&#259;rgit
+se aplic&#259; peste tot unde &#238;l folose&#537;te <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> &#537;i modulele OCA care depind de el, inclusiv
+&#238;n logica lor; c&#226;mpul <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_accounting</code> (&#8222;Folose&#537;te Contabilitatea Rom&#226;n&#259;") nu se schimb&#259;.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The module has no settings of its own: it installs automatically with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> and works
+on every company.</p>
+<p><strong>The problem it fixes</strong></p>
+<p>Take a company whose <strong>Fiscal Country</strong> (<strong>Invoicing &#8594; Configuration &#8594; Settings</strong>, <strong>Taxes</strong>
+block) is Romania, but whose chart of accounts (<strong>Fiscal Localization</strong>, <strong>Initial Setup</strong>
+block) is not the Romanian one, for example the generic chart. Without this module, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> does not treat
+it as Romanian: in <strong>Settings</strong>, the <strong>Rom&#226;nia</strong> app shows its block titles with no settings under
+them.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings, Rom&#226;nia app without the module: the Partners &amp; Addresses, Accounting, ANAF Integration and Stock blocks only show their titles, with no settings" src="en/01_setari_ascunse_fara_modul.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings, Rom&#226;nia app without the module: the Partners &amp; Addresses, Accounting, ANAF Integration and Stock blocks only show their titles, with no settings</span>
+  </div>
+</div>
+<p><strong>With the module</strong></p>
+<p>Open <strong>Invoicing &#8594; Configuration &#8594; Settings</strong> and pick <strong>Rom&#226;nia</strong> in the left panel. The Romanian
+settings are back: the Romanian module options under <strong>Partners &amp; Addresses</strong>, and under
+<strong>Accounting</strong> the <strong>Romania - Use Romanian Accounting</strong> option and the company settings
+(<strong>Romania - Share Capital</strong>, <strong>Romania - CAEN Code</strong>, the fiscal positions for VAT on payment and
+for inverse taxation). The chart of accounts is still the generic one: the fiscal country is
+enough.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings, Rom&#226;nia app with the module: the Romanian module options under Partners &amp; Addresses, and under Accounting the Romania - Use Romanian Accounting option (1) and the Share Capital, CAEN Code and fiscal position settings (2)" src="en/02_setari_vizibile_cu_modul.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings, Rom&#226;nia app with the module: the Romanian module options under Partners &amp; Addresses, and under Accounting the Romania - Use Romanian Accounting option (1) and the Share Capital, CAEN Code and fiscal position settings (2)</span>
+  </div>
+</div>
+<p>The same rule applies outside Settings, on the forms, lists and searches of the models that use
+the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> mixin (journals, invoices, transfers, products...): Romanian fields, filters
+and buttons are no longer hidden, and the Romanian actions come back in the <strong>Action</strong> menu.</p>
+<p><strong>Good to know</strong></p>
+<ul>
+<li>The <strong>Rom&#226;nia</strong> app only shows when the company's fiscal country is Romania, and only for users
+  in the <strong>Romania Menus</strong> group (the administrator has it by default).</li>
+<li>The module does not tick <strong>Romania - Use Romanian Accounting</strong>. OCA code that reads this option
+  directly (part of the Romanian stock accounting, for example) still follows the chart of
+  accounts.</li>
+<li>On a standard Romanian company, with the Romanian chart of accounts, nothing changes.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<p><strong>Changed</strong></p>
+<ul>
+<li>Migration to Odoo 20.0; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res.company._check_is_l10n_ro_record</code> from <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_config</code> keeps the
+  same signature and behaviour, so the widened check (fiscal country Romania) is unchanged.</li>
+</ul>
+<p><strong>Added</strong></p>
+<ul>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) with screenshots generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code> (RO and EN) and the demo GIF; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code> in English.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-16)</span></h2>
 <p><strong>Changed</strong></p>
 <ul>
@@ -114,14 +185,14 @@ fara sa modifice codul OCA.</p>
        class="fw-semibold" style="color:#006F42;">All apps &rarr;</a></p>
   <div class="row g-3">
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_account_bank_statement_import_mt940_bt" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_account_bank_statement_import_mt940_bt" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">MB</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_account_bank_statement_import_mt940_bt/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_account_bank_statement_import_mt940_bt/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -134,14 +205,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_account_bank_statement_import_mt940_cec" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_account_bank_statement_import_mt940_cec" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">CB</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_account_bank_statement_import_mt940_cec/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_account_bank_statement_import_mt940_cec/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -154,14 +225,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_account_bank_statement_import_mt940_revolut" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_account_bank_statement_import_mt940_revolut" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RM</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_account_bank_statement_import_mt940_revolut/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_account_bank_statement_import_mt940_revolut/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -174,14 +245,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_account_move_document_type" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_account_move_document_type" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RA</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_account_move_document_type/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_account_move_document_type/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -194,14 +265,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_account_sequence" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_account_sequence" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RC</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_account_sequence/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_account_sequence/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -214,14 +285,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_anaf_partner_lookup" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_anaf_partner_lookup" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RA</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_anaf_partner_lookup/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_anaf_partner_lookup/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -234,14 +305,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_anaf_partner_online" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_anaf_partner_online" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RA</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_anaf_partner_online/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_anaf_partner_online/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
@@ -254,14 +325,14 @@ fara sa modifice codul OCA.</p>
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/l10n_ro_anaf_token_online" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/l10n_ro_anaf_token_online" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
                     style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RA</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/l10n_ro_anaf_token_online/icon.png" alt="" loading="lazy"
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/l10n_ro_anaf_token_online/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
