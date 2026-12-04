@@ -22,26 +22,95 @@ Romania - Settings Visibility Fix
 
 |badge1| |badge2| |badge3|
 
-``l10n_ro_config`` (OCA) ascunde in Settings orice camp al carui
-``name`` contine substring-ul ``"l10n_ro"``, din orice modul, atunci
-cand compania curenta nu are ``chart_template == "ro"``
-(``res.company._check_is_l10n_ro_record``). Acel criteriu ignora
-``account_fiscal_country_id``, asa ca o companie romaneasca din punct de
-vedere fiscal, dar care nu a comutat explicit pe ``chart_template``
-"ro", pierde tacit toate setarile ``l10n_ro_*`` definite de alte module
-(ex. tipul de export ANAF, standardul de reevaluare valutara).
+``l10n_ro_config`` (OCA) tratează o companie ca românească doar dacă are
+planul de conturi ``ro`` (``res.company._check_is_l10n_ro_record``).
+Pentru celelalte companii ascunde, în ecranele modelelor care folosesc
+mixinul lui (inclusiv Setări), orice câmp al cărui nume conține
+``l10n_ro``, din orice modul, plus filtrele și butoanele românești, iar
+din meniul Acțiune scoate acțiunile modulelor ``l10n_ro*``. Criteriul
+ignoră ``account_fiscal_country_id``, așa că o companie românească din
+punct de vedere fiscal, dar care nu folosește planul de conturi ``ro``,
+pierde tacit toate setările ``l10n_ro_*`` definite de alte module (de
+exemplu tipul de export ANAF sau standardul de reevaluare valutară).
 
-Acest modul largeste criteriul de "inregistrare romaneasca" folosit de
-``l10n_ro_config`` ca sa includa si
-``account_fiscal_country_id.code == 'RO'``, fara sa modifice codul OCA.
+Acest modul lărgește criteriul de „înregistrare românească" folosit de
+``l10n_ro_config``, ca să includă și
+``account_fiscal_country_id.code == 'RO'``, fără să modifice codul OCA.
+Criteriul lărgit se aplică peste tot unde îl folosește
+``l10n_ro_config`` și modulele OCA care depind de el, inclusiv în logica
+lor; câmpul ``l10n_ro_accounting`` („Folosește Contabilitatea Română")
+nu se schimbă.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+The module has no settings of its own: it installs automatically with
+``l10n_ro_config`` and works on every company.
+
+**The problem it fixes**
+
+Take a company whose **Fiscal Country** (**Invoicing → Configuration →
+Settings**, **Taxes** block) is Romania, but whose chart of accounts
+(**Fiscal Localization → Package**) is not the Romanian one, for example
+the generic chart. Without this module, ``l10n_ro_config`` does not
+treat it as Romanian: in **Settings**, the **România** app shows its
+block titles with no settings under them.
+
+|Settings, România app without the module: the Partners & Addresses,
+Accounting, ANAF Integration and Stock blocks only show their titles,
+with no settings|
+
+**With the module**
+
+Open **Invoicing → Configuration → Settings** and pick **România** in
+the left panel. The Romanian settings are back: the Romanian module
+options under **Partners & Addresses**, and under **Accounting** the
+**Romania - Use Romanian Accounting** option and the company settings
+(**Romania - Share Capital**, **Romania - CAEN Code**, the fiscal
+positions for VAT on payment and for inverse taxation). The chart of
+accounts is still the generic one: the fiscal country is enough.
+
+|Settings, România app with the module: the Romanian module options
+under Partners & Addresses, and under Accounting the Romania - Use
+Romanian Accounting option (1) and the Share Capital, CAEN Code and
+fiscal position settings (2)|
+
+The same rule applies outside Settings, on the forms, lists and searches
+of the models that use the ``l10n_ro_config`` mixin (journals, invoices,
+transfers, products...): Romanian fields, filters and buttons are no
+longer hidden, and the Romanian actions come back in the **Action**
+menu.
+
+**Good to know**
+
+- The **România** app only shows when the company's fiscal country is
+  Romania, and only for users in the **Romania Menus** group (the
+  administrator has it by default).
+- The module does not tick **Romania - Use Romanian Accounting**. OCA
+  code that reads this option directly (part of the Romanian stock
+  accounting, for example) still follows the chart of accounts.
+- On a standard Romanian company, with the Romanian chart of accounts,
+  nothing changes.
+
+.. |Settings, România app without the module: the Partners & Addresses, Accounting, ANAF Integration and Stock blocks only show their titles, with no settings| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_config_fix/static/description/en/01_setari_ascunse_fara_modul.png
+.. |Settings, România app with the module: the Romanian module options under Partners & Addresses, and under Accounting the Romania - Use Romanian Accounting option (1) and the Share Capital, CAEN Code and fiscal position settings (2)| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_config_fix/static/description/en/02_setari_vizibile_cu_modul.png
+
 Changelog
 =========
+
+19.0.0.0.6 (2026-12-04)
+-----------------------
+
+**Added**
+
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) with screenshots
+  generated by ``tests/test_screenshots.py`` (RO and EN) and the demo
+  GIF; ``readme/USAGE.md`` in English.
 
 19.0.0.0.5 (2026-11-16)
 -----------------------
