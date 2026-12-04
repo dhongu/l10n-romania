@@ -1,8 +1,8 @@
-import base64
 import io
 import zipfile
 
 from odoo import fields, models
+from odoo.tools import BinaryBytes
 
 
 class InvoiceFilesExport(models.TransientModel):
@@ -43,11 +43,17 @@ class InvoiceFilesExport(models.TransientModel):
                 if self.files_to_download in ["all", "only_pdf"]:
                     attachments |= message.attachment_anaf_pdf_id
                 for attachment in attachments:
-                    file_data = base64.b64decode(attachment.datas)
-                    zip_file.writestr(self._get_file_name(message, attachment), file_data)
+                    zip_file.writestr(self._get_file_name(message, attachment), attachment.raw.content)
 
         # Set the zip file content and name
-        self.write({"data_file": base64.b64encode(zip_buffer.getvalue()), "name": "attached_files.zip", "state": "get"})
+        # Odoo 20: câmpurile Binary primesc un BinaryValue (bytes brute), nu base64
+        self.write(
+            {
+                "data_file": BinaryBytes(zip_buffer.getvalue(), filename="attached_files.zip"),
+                "name": "attached_files.zip",
+                "state": "get",
+            }
+        )
         return {
             "type": "ir.actions.act_window",
             "res_model": self._name,
