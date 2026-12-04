@@ -30,7 +30,6 @@ class TestLegalEntityCommercialPartner(TestROEdiCommon):
             .create(
                 {
                     "name": "EAST ELECTRIC SRL",
-                    "is_company": True,
                     "country_id": self.env.ref("base.ro").id,
                     "state_id": self.env.ref("base.RO_B").id,
                     "city": "SECTOR3",
