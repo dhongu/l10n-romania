@@ -1,3 +1,15 @@
+## 20.0.1.0.5 (2026-12-04)
+
+- Migration to 20.0. On 20.0 the value of an outgoing stock move is negative; the stock side of
+  the check takes its magnitude, as the Romanian entries do (`_get_l10n_ro_value`), and keeps
+  the direction of the move type. Without it every delivery, consumption or minus inventory was
+  added to the stock instead of subtracted.
+- **Fix Valuation** forces the value of the adjustment move with the sign of the difference.
+- **Check Stock Move** no longer fails on a stock move without a transfer: `stock.move` has no
+  `name` field (already on 19.0); the activity links to the move reference.
+- Access rights in `security/ir.access.csv`; Odoo icons instead of Font Awesome.
+- Tests for the stock side of the report (reception with bill and an invoiced delivery).
+
 ## 19.0.1.0.4 (2026-11-16)
 
 **Changed**

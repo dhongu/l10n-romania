@@ -15,12 +15,24 @@ from ..models.stock_move import INTERNAL_MOVE_TYPES, VALUATION_SIGN
 _logger = logging.getLogger(__name__)
 
 
-def _sign_case(signs, column):
+# Magnitude of `stock.move.value`, the amount the Romanian entry is booked with.
+# 20.0 signs the value (negative on the outgoing moves, it was the magnitude in
+# 19.0); this mirrors `stock.move._get_l10n_ro_value("value")` from
+# l10n_ro_stock_account, so the sign still comes only from VALUATION_SIGN.
+# Without it every delivery / consumption / minus inventory would be added to
+# the stock instead of subtracted.
+RO_VALUE_MAGNITUDE = SQL(
+    "(CASE WHEN COALESCE(sm.is_out, FALSE) AND NOT COALESCE(sm.is_in, FALSE) THEN -sm.value ELSE sm.value END)"
+)
+
+
+def _sign_case(signs, amount):
     """Build the CASE expression turning a move type into a signed amount.
 
-    In 18.0 `stock.valuation.layer.value` was already signed; in 19.0
-    `stock.move.value` is always positive, so the sign has to come from the
-    move type - see VALUATION_SIGN in models/stock_move.py.
+    In 18.0 `stock.valuation.layer.value` was already signed; from 19.0 the
+    direction on the valuation account comes from the move type - see
+    VALUATION_SIGN in models/stock_move.py.  `amount` is the SQL expression of
+    the unsigned amount (the value magnitude, or `sm.product_qty`).
     """
     sql = SQL("CASE")
     for move_type, sign in signs.items():
@@ -28,7 +40,7 @@ def _sign_case(signs, column):
             "%s WHEN %s THEN %s",
             sql,
             SQL("sm.l10n_ro_move_type = %s", move_type),
-            SQL("%s * sm.%s", sign, SQL(column)),
+            SQL("%s * %s", sign, amount),
         )
     return SQL("%s ELSE 0 END", sql)
 
@@ -71,8 +83,8 @@ class StockAccountingCheck(models.TransientModel):
         account = self.env["account.account"].search(domain, limit=1)
         if account:
             res["account_id"] = account.id
+        # `context_today` returns a date; `Date.from_string` is deprecated in 20.0
         today = fields.Date.context_today(self)
-        today = fields.Date.from_string(today)
 
         from_date = today + relativedelta(day=1, months=0, days=0, years=-10)
         to_date = today + relativedelta(day=1, months=1, days=-1)
@@ -117,8 +129,8 @@ class StockAccountingCheck(models.TransientModel):
                %(where)s
              GROUP BY sm.product_id, sm.l10n_ro_account_id
             """,
-            value=_sign_case(signs, "value"),
-            quantity=_sign_case(signs, "product_qty"),
+            value=_sign_case(signs, RO_VALUE_MAGNITUDE),
+            quantity=_sign_case(signs, SQL("sm.product_qty")),
             details=details,
             company=self.company_id.id,
             internal=INTERNAL_MOVE_TYPES,
@@ -369,10 +381,12 @@ class StockAccountingCheck(models.TransientModel):
                     )
 
                     if not stock_move.picking_id:
+                        # `stock.move` has no `name` field (already in 19.0,
+                        # where this branch raised AttributeError).
                         note += " <a href='#' data-oe-model='{}' data-oe-id='{}'>{}</a>".format(
                             "stock.move",
                             stock_move.id,
-                            stock_move.name,
+                            stock_move.reference or stock_move.display_name,
                         )
                     else:
                         note += " <a href='#' data-oe-model='{}' data-oe-id='{}'>{}</a>".format(
@@ -795,7 +809,11 @@ class StockAccountingCheckLine(models.TransientModel):
                 # Forcing the value creates a product.value, which re-runs
                 # `_set_value()` on the move; the entry then has to be rebuilt
                 # from the new value without recomputing it again.
-                stock_move.value_manual = abs(amount)
+                # 20.0 signs `stock.move.value` (negative on an outgoing move),
+                # so the forced value keeps the sign of the difference - the
+                # lines above guarantee it follows the quantity.  As in 19.0,
+                # core still values an outgoing move at cost and ignores it.
+                stock_move.value_manual = amount
                 stock_move.correction_valuation(recompute_value=False)
 
             line.write(

@@ -4,7 +4,8 @@
     "summary": "Check the stock valuation against the general ledger",
     "images": ["static/description/main_screenshot.png"],
     "license": "AGPL-3",
-    "version": "19.0.1.0.4",
+    "consultant_sheet": "full",
+    "version": "20.0.1.0.5",
     "countries": ["ro"],
     "author": "Terrabit",
     "website": "https://www.terrabit.ro",
@@ -17,7 +18,7 @@
     ],
     "data": [
         "report/stock_check_report_view.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/stock_view.xml",
     ],
     "installable": True,

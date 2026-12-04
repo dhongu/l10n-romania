@@ -14,8 +14,12 @@ from odoo import fields, models
 # (debit_account_key, credit_account_key, price_type, sign): a move type that
 # debits `stock_valuation` adds to the valuation account, one that credits it
 # subtracts.  Up to 18.0 this sign was carried by `stock.valuation.layer.value`
-# itself; in 19.0 `stock.move.value` is always positive and the direction lives
-# in the move type, so the check has to rebuild it.
+# itself; in 19.0 `stock.move.value` was always positive and the direction lived
+# in the move type.  20.0 signs `stock.move.value` again (negative on the
+# outgoing moves), but the Romanian entries keep booking the magnitude
+# (`_get_l10n_ro_value("value")`) with the sign of the move type, so the check
+# applies this table to the magnitude - see RO_VALUE_MAGNITUDE in
+# report/stock_check_report.py.
 VALUATION_SIGN = {
     "reception": 1,
     "reception_return": -1,
@@ -108,6 +112,8 @@ class StockMove(models.Model):
                 account_moves |= move.l10n_ro_extra_account_move_ids
 
             if not unlink_account_move:
+                # 20.0: the value is negative on an outgoing move; the entry
+                # lines carry the magnitude on their debit/credit side.
                 value = abs(move.value)
                 for line in account_moves.line_ids:
                     if line.debit:

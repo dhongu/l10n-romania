@@ -58,13 +58,13 @@
         <field name="arch" type="xml">
             <list edit="0" create="0" import="0">
                 <header>
-                    <button name="refresh" string="Refresh" type="object" icon="fa-refresh" display="always" />
+                    <button name="refresh" string="Refresh" type="object" icon="refresh" display="always" />
                     <button
                         name="action_fix_cost_price"
                         aria-label="Fix CostPrice"
                         string="Fix Cost Price"
                         type="object"
-                        icon="fa-wrench"
+                        icon="build"
                     />
 
                     <button
@@ -72,7 +72,7 @@
                         aria-label="Fix Valuation"
                         string="Fix Valuation"
                         type="object"
-                        icon="fa-wrench"
+                        icon="build"
                     />
 
                     <button
@@ -80,7 +80,7 @@
                         aria-label="Fix Account Move Line"
                         string="Fix AML"
                         type="object"
-                        icon="fa-wrench"
+                        icon="build"
                     />
 
                     <button
@@ -94,9 +94,9 @@
                         aria-label="Purchase"
                         title="Purchase"
                         type="object"
-                        icon="fa-sign-in"
+                        icon="login"
                     />
-                    <button name="action_sale" aria-label="Sale" title="Sale" type="object" icon="fa-sign-out" />
+                    <button name="action_sale" aria-label="Sale" title="Sale" type="object" icon="logout" />
                 </header>
 
                 <field name="product_id" />
@@ -113,7 +113,7 @@
                     aria-label="Account Move Line"
                     title="Account Move Line"
                     type="object"
-                    icon="fa-info-circle"
+                    icon="info" icon_class="oi-filled"
                     column_invisible="not context.get('line_details')"
                 />
                 <field
@@ -126,7 +126,7 @@
                     aria-label="Valuation"
                     title="Valuation"
                     type="object"
-                    icon="fa-info-circle"
+                    icon="info" icon_class="oi-filled"
                     column_invisible="not context.get('line_details')"
                 />
                 <field
@@ -173,7 +173,7 @@
                     aria-label="Line Details"
                     title="Line Details"
                     type="object"
-                    icon="fa-info-circle"
+                    icon="info" icon_class="oi-filled"
                     column_invisible="context.get('line_details')"
                 />
             </list>

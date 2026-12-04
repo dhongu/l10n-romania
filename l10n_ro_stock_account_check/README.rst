@@ -17,7 +17,7 @@ Romania - Stock vs Ledger Check
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_account_check
+    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_check
     :alt: dhongu/l10n-romania
 
 |badge1| |badge2| |badge3|
@@ -43,24 +43,160 @@ From the result list you can:
 
 - drill down to the stock moves and to the journal items behind each
   figure,
-- re-post the accounting entry of a move (*Correction Valuation*),
+- re-post the accounting entry of a move or a transfer (*Correction
+  Valuation*, in developer mode),
 - post an adjustment journal entry (*Fix AML*),
 - book an inventory adjustment carrying the missing value (*Fix
   Valuation*),
-- move the valuation of a product onto the account its category defines,
+- move the valuation of a product onto the account its product or
+  category defines,
 - align the cost price with the last purchase price.
 
 It also flags receptions without a vendor bill, deliveries without a
 customer invoice, and journal entries dated differently from their stock
-move.
+move. When an order has a single bill or invoice, the purchase and sale
+checks also move the date of its receptions or deliveries (not on
+notice) to the date of that bill or invoice.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Run the check
+-------------
+
+Go to **Inventory → Reporting → Stock accounting check**.
+
+- **Filters**: **Account** (371000 by default; leave it empty for every
+  class 3 account), **Product**, **Limit** and **All Products**.
+- **Date**: with **Interval** ticked, only the moves and journal items
+  of the period are compared.
+- **Options**: **Line Details** keeps the moves and journal items behind
+  each line; **Journal** and **Picking Type** are used by the correction
+  buttons.
+- **Checks**: **Check Purchase**, **Check Sale** and **Check Stock
+  Move** (see below).
+
+Click **Show**.
+
+|The Stock accounting check dialog: Filters, Date, Options and Checks
+groups, with Account 371000, Check Purchase ticked and the Show button
+highlighted|
+
+Read the differences
+--------------------
+
+Each line is a product on a stock account where the two figures differ
+by more than 0.10: **Valuation Amount** comes from the done stock moves,
+**Amount AML** from the posted journal items of the account. **Amount**
+is the quantity on hand at the current cost, for reference.
+
+|The Stock Sheet Report list with two products whose Amount AML and
+Valuation Amount differ|
+
+Tick **All Products** to see the matching products as well. The period
+filter is not applied then.
+
+|The Stock Sheet Report list with all products, the matching ones shown
+in green|
+
+Drill down
+----------
+
+Click the info button at the end of a line: the report is computed again
+for that product, with two new buttons that open the journal items and
+the stock moves behind each figure.
+
+|The detailed line of one product, with the buttons next to Amount AML
+and Valuation Amount highlighted|
+
+|The journal items of the product on account 371000: the vendor bill and
+a manual entry with no stock move behind it|
+
+Receptions without a bill
+-------------------------
+
+With **Check Purchase** ticked, every purchase order of the listed
+products that is received but not billed gets a **Missing bill**
+activity. On an order with a single bill, the date of the receptions not
+on notice is moved to the bill date. **Check Sale** does the same for
+deliveries without an invoice (**Missing invoice**), and **Check Stock
+Move** flags journal entries dated differently from their stock move
+(**Wrong date**).
+
+A reception without a bill is fixed by recording the bill, not by an
+adjustment entry.
+
+|A purchase order received and not billed, with the Missing bill
+activity and the Upload Bill button highlighted|
+
+Correct a difference
+--------------------
+
+Once the cause is known, select the lines and use a button of the list
+header:
+
+- **Fix AML** posts an adjustment entry, dated at the end of the period,
+  between the stock account and the expense account of the product;
+- **Fix Valuation** books an inventory adjustment that brings the stock
+  valuation to **Amount**;
+- **Fix Cost Price** sets the cost to the last purchase price (not for
+  FIFO products);
+- **Move Valuation on Product Account** moves the valuation onto the
+  account set on the product or its category.
+
+Use **Fix AML** and **Fix Valuation** only for genuine inventory
+differences or posting errors of the current year.
+
+|The list with one line selected and the Fix AML button highlighted|
+
+|The Stock Accounting Adjustment entry: 371000 debited and 607000
+credited with the difference|
+
+Rebuild the entry of a transfer
+-------------------------------
+
+In developer mode, open a transfer or a stock move and choose
+**Correction Valuation** from the gear menu: its journal entry is
+deleted and generated again from the moves.
+
+|A receipt in developer mode with the gear menu open and Correction
+Valuation highlighted|
+
+.. |The Stock accounting check dialog: Filters, Date, Options and Checks groups, with Account 371000, Check Purchase ticked and the Show button highlighted| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/01_parametri_raport.png
+.. |The Stock Sheet Report list with two products whose Amount AML and Valuation Amount differ| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/02_diferente.png
+.. |The Stock Sheet Report list with all products, the matching ones shown in green| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/03_toate_produsele.png
+.. |The detailed line of one product, with the buttons next to Amount AML and Valuation Amount highlighted| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/04_detalii_produs.png
+.. |The journal items of the product on account 371000: the vendor bill and a manual entry with no stock move behind it| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/05_note_contabile.png
+.. |A purchase order received and not billed, with the Missing bill activity and the Upload Bill button highlighted| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/06_activitate_factura_lipsa.png
+.. |The list with one line selected and the Fix AML button highlighted| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/07_fix_aml.png
+.. |The Stock Accounting Adjustment entry: 371000 debited and 607000 credited with the difference| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/08_nota_ajustare.png
+.. |A receipt in developer mode with the gear menu open and Correction Valuation highlighted| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_account_check/static/description/en/09_corectie_evaluare.png
+
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-04)
+-----------------------
+
+- Migration to 20.0. On 20.0 the value of an outgoing stock move is
+  negative; the stock side of the check takes its magnitude, as the
+  Romanian entries do (``_get_l10n_ro_value``), and keeps the direction
+  of the move type. Without it every delivery, consumption or minus
+  inventory was added to the stock instead of subtracted.
+- **Fix Valuation** forces the value of the adjustment move with the
+  sign of the difference.
+- **Check Stock Move** no longer fails on a stock move without a
+  transfer: ``stock.move`` has no ``name`` field (already on 19.0); the
+  activity links to the move reference.
+- Access rights in ``security/ir.access.csv``; Odoo icons instead of
+  Font Awesome.
+- Tests for the stock side of the report (reception with bill and an
+  invoiced delivery).
 
 19.0.1.0.4 (2026-11-16)
 -----------------------
@@ -232,6 +368,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_account_check>`_ project on GitHub.
+This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_account_check>`_ project on GitHub.
 
 You are welcome to contribute.
