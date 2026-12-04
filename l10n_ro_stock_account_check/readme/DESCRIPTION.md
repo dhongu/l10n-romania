@@ -16,11 +16,15 @@ both sides.
 From the result list you can:
 
 * drill down to the stock moves and to the journal items behind each figure,
-* re-post the accounting entry of a move (*Correction Valuation*),
+* re-post the accounting entry of a move or a transfer (*Correction Valuation*, in
+  developer mode),
 * post an adjustment journal entry (*Fix AML*),
 * book an inventory adjustment carrying the missing value (*Fix Valuation*),
-* move the valuation of a product onto the account its category defines,
+* move the valuation of a product onto the account its product or category defines,
 * align the cost price with the last purchase price.
 
 It also flags receptions without a vendor bill, deliveries without a customer
-invoice, and journal entries dated differently from their stock move.
+invoice, and journal entries dated differently from their stock move. When an
+order has a single bill or invoice, the purchase and sale checks also move the
+date of its receptions or deliveries (not on notice) to the date of that bill or
+invoice.
