@@ -133,7 +133,7 @@ class TestImport(TestMT940BankStatementImport):
         """The wizard must recognise a CEC statement both from the journal's
         BIC and from the explicit context flag, and stay out of the way
         otherwise."""
-        self.bank.bank_id.bic = "CECEROBU"
+        self.bank.bank_bic = "CECEROBU"
         wizard = self.env["account.statement.import"].with_context(journal_id=self.journal.id)
         self.assertTrue(wizard._is_cec())
 
@@ -175,7 +175,7 @@ class TestImport(TestMT940BankStatementImport):
     def test_post_parse_file_matches_partner_by_vat(self):
         """`_post_parse_file` turns a VAT number left on a transaction into a
         real partner, and drops the key either way."""
-        partner = self.env["res.partner"].create({"name": "CEC Test Partner", "vat": "RO20744552", "is_company": True})
+        partner = self.env["res.partner"].create({"name": "CEC Test Partner", "vat": "RO20744552"})
         wizard = self.env["account.statement.import"]
         data = (
             "RON",
@@ -221,7 +221,7 @@ class TestImport(TestMT940BankStatementImport):
     def test_handle_tag_86_matches_partner_by_vat(self):
         """The VAT number in tag 86 wins over the name scraped from the text:
         the line arrives attached to the partner already in the database."""
-        partner = self.env["res.partner"].create({"name": "GB Ricambi SpA", "vat": "RO20744552", "is_company": True})
+        partner = self.env["res.partner"].create({"name": "GB Ricambi SpA", "vat": "RO20744552"})
         result = {"statement": {"transactions": [{"amount": -1000.0}]}}
         self._parser().handle_tag_86(self._tag_86_beneficiary(), result)
         transaction = result["statement"]["transactions"][-1]

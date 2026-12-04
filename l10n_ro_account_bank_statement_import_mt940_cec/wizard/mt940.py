@@ -127,6 +127,7 @@ class MT940Parser(models.AbstractModel):
                         domain = [
                             ("vat", "=", vat),
                             ("is_company", "=", True),
+                            ("parent_id", "=", False),
                         ]
                         partner = self.env["res.partner"].search(domain, limit=1)
                         if partner:

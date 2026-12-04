@@ -29,7 +29,7 @@ class AccountBankStatementImport(models.TransientModel):
             for transaction in statements["transactions"]:
                 vat = transaction.pop("vat", False)
                 if vat:
-                    domain = [("vat", "like", vat), ("is_company", "=", True)]
+                    domain = [("vat", "like", vat), ("is_company", "=", True), ("parent_id", "=", False)]
                     partner = self.env["res.partner"].search(domain, limit=1)
                     if partner:
                         transaction["partner_name"] = partner.name
