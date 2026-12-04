@@ -90,6 +90,16 @@ jobs:
           git -C /tmp/deltatech-code fetch --quiet --depth 1 https://github.com/dhongu/deltatech.git "$DELTATECH_CODE_SHA"
           git -C /tmp/deltatech-code checkout --quiet FETCH_HEAD -- deltatech_iap_online deltatech_sale_order_image deltatech_web_side_panel
           pip install --no-deps /tmp/deltatech-code/deltatech_iap_online /tmp/deltatech-code/deltatech_sale_order_image /tmp/deltatech-code/deltatech_web_side_panel
+      # The mt940 imports depend on l10n_ro_account_bank_statement_import_mt940_base (OCA fork),
+      # which needs account_statement_import_file: OCA has not published it on PyPI for 20.0,
+      # so it comes from our public fork dhongu/others_addons, installed with --no-deps.
+      - name: Install account_statement_import_file (others_addons)
+        run: |
+          git clone --depth 1 https://github.com/dhongu/others_addons.git -b 20.0 /tmp/others_addons
+          for addon in account_statement_base account_statement_import_base account_statement_import_file
+          do
+            pip install --no-deps "/tmp/others_addons/${addon}"
+          done
       - name: Install addons and dependencies
         run: |
           export ADDONS_PATH="/opt/odoo/addons,$(pwd),/tmp/l10n-romania-oca"
