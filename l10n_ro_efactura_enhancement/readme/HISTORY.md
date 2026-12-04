@@ -1,3 +1,13 @@
+## 19.0.0.5.19 (2026-12-04)
+
+- **Factura pe un contact al firmei: `PartyLegalEntity` e al firmei, nu al persoanei.**
+  `RegistrationName` (BT-44) și `CompanyID` (nr. de registru) se luau de pe contactul
+  facturii (`partner.name` / `partner.nrc`), nu de pe `commercial_partner_id`. La o factură
+  emisă pe un contact persoană al unei firme, XML-ul trimis în SPV avea numele persoanei
+  împreună cu CUI-ul și nr. de registru ale societății, iar în SPV factura apărea ca
+  făcută pe persoană fizică. Acum, atât la client, cât și la furnizor, denumirea legală și
+  nr. de registru sunt cele ale firmei. Facturile pe firmă (fără contact) se exportă ca înainte.
+
 ## 19.0.0.5.18 (2026-12-01)
 
 - **Fișa consultant: Pasul 11 complet.** Importul unei facturi 380 cu total negativ are

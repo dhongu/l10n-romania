@@ -14,3 +14,4 @@ from . import test_screenshots
 from . import test_cron_auto_send_retries
 from . import test_payment_means_all_banks
 from . import test_ubl_import_negative_invoice_bank
+from . import test_legal_entity_commercial_partner
