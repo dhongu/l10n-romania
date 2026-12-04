@@ -17,7 +17,7 @@ MT940 BT Format Bank Statements Import
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_bank_statement_import_mt940_bt
+    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_account_bank_statement_import_mt940_bt
     :alt: dhongu/l10n-romania
 
 |badge1| |badge2| |badge3|
@@ -98,6 +98,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| |maintainer-feketemihai| 
 
-This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_bank_statement_import_mt940_bt>`_ project on GitHub.
+This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_account_bank_statement_import_mt940_bt>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -106,7 +106,7 @@ class TestImport(TestMT940BankStatementImport):
         """The wizard must recognise a BT statement both from the journal's
         BIC and from the explicit context flag, and stay out of the way
         otherwise."""
-        self.bank.bank_id.bic = "BTRLRO22"
+        self.bank.bank_bic = "BTRLRO22"
         wizard = self.env["account.statement.import"].with_context(journal_id=self.journal.id)
         self.assertTrue(wizard._is_bt())
 
@@ -153,9 +153,7 @@ class TestImport(TestMT940BankStatementImport):
         """The reason this module exists: the C.I.F. printed in tag 86 is
         looked up against the partners, so the statement line arrives already
         attached to the right one instead of the name scraped from the text."""
-        partner = self.env["res.partner"].create(
-            {"name": "MAROCO AMBIENT SRL", "vat": "RO20744552", "is_company": True}
-        )
+        partner = self.env["res.partner"].create({"name": "MAROCO AMBIENT SRL", "vat": "RO20744552"})
         with open(self._testfile(), "rb") as datafile:
             data_file = datafile.read()
         wizard = self.env["account.statement.import"].with_context(mt940_ro_bt=True)

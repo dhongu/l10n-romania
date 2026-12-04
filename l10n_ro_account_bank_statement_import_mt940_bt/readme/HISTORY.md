@@ -1,3 +1,9 @@
+## 20.0.0.2.4 (2026-12-04)
+
+**Changed**
+
+- Migration to 20.0, with the consultant sheet, the screenshots test and `readme/USAGE.md` from 19.0.
+
 ## 19.0.0.2.3 (2026-11-16)
 
 **Changed**

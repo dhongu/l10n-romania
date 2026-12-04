@@ -79,7 +79,7 @@ class MT940Parser(models.AbstractModel):
                 transaction["partner_name"] = parsed_data["partner_name"]
                 transaction["account_number"] = parsed_data["account_number"]
                 cif = parsed_data.get("cif", "").strip()
-                domain = [("vat", "like", cif), ("is_company", "=", True)]
+                domain = [("vat", "like", cif), ("is_company", "=", True), ("parent_id", "=", False)]
                 partner = self.env["res.partner"].search(domain, limit=1)
                 if partner:
                     transaction["partner_name"] = partner.name
