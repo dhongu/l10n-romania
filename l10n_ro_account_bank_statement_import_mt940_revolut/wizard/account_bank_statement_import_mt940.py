@@ -3,7 +3,7 @@
 
 from odoo import models
 
-from odoo.addons.base.models.res_bank import sanitize_account_number
+from odoo.addons.base.models.res_partner_bank import sanitize_account_number
 
 
 class AccountBankStatementImport(models.TransientModel):
@@ -37,7 +37,7 @@ class AccountBankStatementImport(models.TransientModel):
             journals = self.env["account.journal"].search(
                 [
                     ("type", "=", "bank"),
-                    ("bank_account_id.sanitized_acc_number", "ilike", sanitized_account_number),
+                    ("bank_account_id.sanitized_account_number", "ilike", sanitized_account_number),
                 ]
             )
             journal = journals.filtered(lambda j: (j.currency_id or j.company_id.currency_id) == currency)[:1]
@@ -88,7 +88,7 @@ class AccountBankStatementImport(models.TransientModel):
         journals = self.env["account.journal"].search(
             [
                 ("type", "=", "bank"),
-                ("bank_account_id.sanitized_acc_number", "ilike", sanitized),
+                ("bank_account_id.sanitized_account_number", "ilike", sanitized),
             ],
         )
         return any((journal.currency_id or self.env.company.currency_id) == currency for journal in journals)

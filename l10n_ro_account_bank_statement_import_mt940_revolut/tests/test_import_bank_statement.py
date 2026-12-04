@@ -135,3 +135,17 @@ class TestImport(TestMT940BankStatementImport):
         eur_lines = self.get_statements(eur_journal.id).line_ids
         self.assertEqual(len(eur_lines), 3)
         self.assertAlmostEqual(sum(eur_lines.mapped("amount")), 1249.53)
+
+    def test_is_revolut(self):
+        """The wizard recognises a Revolut statement from the BIC on the
+        journal's bank account (any `REVO...` code) or from the explicit
+        parser type, and stays out of the way otherwise."""
+        wizard = self.env["account.statement.import"].with_context(journal_id=self.journal.id)
+        self.assertFalse(wizard._is_revolut())
+        self.bank.bank_bic = "REVOLT21"
+        self.assertTrue(wizard._is_revolut())
+
+        wizard = self.env["account.statement.import"].with_context(type="mt940_ro_revolut")
+        self.assertTrue(wizard._is_revolut())
+
+        self.assertFalse(self.env["account.statement.import"]._is_revolut())
