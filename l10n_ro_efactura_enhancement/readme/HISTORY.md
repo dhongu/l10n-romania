@@ -1,3 +1,14 @@
+## 20.0.0.5.13 (2026-12-04)
+
+- **Factura pe un contact al firmei: `PartyLegalEntity` e al firmei, nu al persoanei.**
+  `RegistrationName` (BT-44) și `CompanyID` (nr. de registru) se luau de pe contactul
+  facturii (`partner.name` / `partner.nrc`), nu de pe `commercial_partner_id`. La o factură
+  emisă pe un contact persoană al unei firme, XML-ul trimis în SPV avea numele persoanei
+  împreună cu CUI-ul și nr. de registru ale societății, iar în SPV factura apărea ca
+  făcută pe persoană fizică. Acum, atât la client, cât și la furnizor, denumirea legală și
+  nr. de registru sunt cele ale firmei. Facturile pe firmă (fără contact) se exportă ca înainte.
+  Portat de pe 19.0; pe 20.0 corecția e atât pe `account.edi.xml.ubl_ro` (NRC pentru partenerii cu CUI), cât și pe `ubl_bis3`.
+
 ## 20.0.0.5.12 (2026-12-01)
 
 - **Contul bancar nu mai e preluat din XML pe facturile cu total negativ.** Odoo
