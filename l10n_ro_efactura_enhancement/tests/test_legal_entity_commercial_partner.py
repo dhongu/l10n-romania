@@ -24,26 +24,34 @@ class TestLegalEntityCommercialPartner(TestROEdiCommon):
     """
 
     def _company_with_contact(self):
-        company = self.env["res.partner"].with_context(no_vat_validation=True).create(
-            {
-                "name": "EAST ELECTRIC SRL",
-                "is_company": True,
-                "country_id": self.env.ref("base.ro").id,
-                "state_id": self.env.ref("base.RO_B").id,
-                "city": "SECTOR3",
-                "zip": "030352",
-                "street": "Bld. Basarabia 256",
-                "vat": "RO473645",
-                "nrc": "J40/3846/1991",
-                "invoice_edi_format": "ciusro",
-            }
+        company = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "EAST ELECTRIC SRL",
+                    "is_company": True,
+                    "country_id": self.env.ref("base.ro").id,
+                    "state_id": self.env.ref("base.RO_B").id,
+                    "city": "SECTOR3",
+                    "zip": "030352",
+                    "street": "Bld. Basarabia 256",
+                    "vat": "RO473645",
+                    "nrc": "J40/3846/1991",
+                    "invoice_edi_format": "ciusro",
+                }
+            )
         )
-        contact = self.env["res.partner"].with_context(no_vat_validation=True).create(
-            {
-                "name": "Marian Petrut Tacea",
-                "parent_id": company.id,
-                "type": "contact",
-            }
+        contact = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "Marian Petrut Tacea",
+                    "parent_id": company.id,
+                    "type": "contact",
+                }
+            )
         )
         return company, contact
 
