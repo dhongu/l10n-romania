@@ -258,6 +258,21 @@ Alte corecții la generare, fără acțiune din partea operatorului:
 - dacă partenerul (sau compania emitentă) are completat câmpul **NRC** și are CUI, NRC-ul intră în
   XML ca identificator de înregistrare legală (BT-47 la cumpărător, BT-30 la vânzător), în locul
   codului fiscal; la cumpărătorul fără CUI rămâne `0000000000000`;
+- când factura este emisă pe un **contact (persoană) al unei firme**, denumirea legală (BT-44,
+  `RegistrationName`) și numărul de registru (`CompanyID`) din `PartyLegalEntity` sunt cele ale
+  **firmei** (`commercial_partner_id`), nu ale persoanei, la cumpărător și la vânzător. Persoana
+  rămâne doar în `PartyName` și în `Contact`. Exemplu, factură pe contactul „Marian Petrut Tacea"
+  al firmei „EAST ELECTRIC SRL":
+
+  ```xml
+  <cac:PartyLegalEntity>
+    <cbc:RegistrationName>EAST ELECTRIC SRL</cbc:RegistrationName>
+    <cbc:CompanyID>J40/3846/1991</cbc:CompanyID>
+  </cac:PartyLegalEntity>
+  ```
+
+  Înainte de 20.0.0.5.13, `RegistrationName` ieșea „Marian Petrut Tacea", iar SPV afișa factura ca
+  făcută pe o persoană fizică, cu nr. de registru al societății;
 - codul fiscal al cumpărătorului (BT-48) se transmite **exact** cum este pe fișa partenerului:
   prefixul „RO" apare doar dacă CUI-ul e salvat cu el (cu modulul OCA `l10n_ro_config` instalat, partenerii bifați
   „TVA aplicabil"). Un plătitor de TVA nebifat pleacă fără „RO";
@@ -462,6 +477,9 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] Un client persoană fizică fără CUI apare în XML cu `0000000000000`.
 - [ ] Un client plătitor de TVA (bifat) apare în XML cu CUI-ul cu prefix „RO"; unul nebifat, fără.
 - [ ] O factură de furnizor importată cu BaseQuantity greșită are linia recalculată și mesajul în istoric.
+- [ ] O factură emisă pe un contact persoană al unei firme cu NRC are în XML, la `PartyLegalEntity`,
+      denumirea și numărul de registru ale firmei (nu numele persoanei), iar persoana apare doar în
+      `PartyName` și `Contact`.
 - [ ] Un partener nou din România fără CUI apare ca persoană fizică: pe fișa lui nu apar NRC, Cod
       CAEN și „TVA aplicabil" (vizibile doar pe firme); clienții firme au CUI-ul completat înainte de
       prima factură.

@@ -556,17 +556,19 @@ class AccountEdiXmlUBLRO(models.AbstractModel):
         deci NRC-ul pus de ``ubl_bis3`` ramanea pentru cei cu CUI.
         """
         partner = vals.get("party_vals", {}).get("partner")
+        commercial_partner = partner.commercial_partner_id if partner else partner
         if (
-            partner
+            commercial_partner
             and vals.get("party_node", {}).get("cac:PartyTaxScheme")
-            and _has_vat(partner.commercial_partner_id.vat)
-            and "nrc" in partner._fields
-            and partner.nrc
+            and _has_vat(commercial_partner.vat)
+            and "nrc" in commercial_partner._fields
+            and commercial_partner.nrc
         ):
+            # BT-44/BT-47: entitatea comerciala (firma), nu persoana de contact a facturii
             vals["party_node"]["cac:PartyLegalEntity"] = [
                 {
-                    "cbc:RegistrationName": {"_text": partner.name},
-                    "cbc:CompanyID": {"_text": partner.nrc},
+                    "cbc:RegistrationName": {"_text": commercial_partner.name},
+                    "cbc:CompanyID": {"_text": commercial_partner.nrc},
                 }
             ]
 
@@ -738,34 +740,30 @@ class AccountEdiXmlUBLBIS3(models.AbstractModel):
             length += extra
         return ", ".join(kept) if kept else value[:max_len]
 
-    def _ubl_add_accounting_supplier_party_legal_entity_nodes(self, vals):
-        res = super()._ubl_add_accounting_supplier_party_legal_entity_nodes(vals)
-        if (
-            vals.get("party_node", {}).get("cac:PartyTaxScheme", {})
-            and vals.get("party_vals").get("partner")
-            and hasattr(vals.get("party_vals").get("partner"), "nrc")
-            and vals.get("party_vals").get("partner").nrc
-        ):
+    def _l10n_ro_set_legal_entity_node(self, vals):
+        """PartyLegalEntity (BT-44) = entitatea comerciala, nu persoana de contact.
+
+        Daca factura e pe un contact (persoana) al unei firme, denumirea legala si
+        numarul de registru trebuie sa fie ale firmei (commercial_partner_id).
+        """
+        partner = vals.get("party_vals", {}).get("partner")
+        if not (vals.get("party_node", {}).get("cac:PartyTaxScheme", {}) and partner):
+            return
+        commercial_partner = partner.commercial_partner_id
+        if hasattr(commercial_partner, "nrc") and commercial_partner.nrc:
             vals["party_node"]["cac:PartyLegalEntity"] = [
                 {
-                    "cbc:RegistrationName": {"_text": vals.get("party_vals").get("partner").name},
-                    "cbc:CompanyID": {"_text": vals.get("party_vals").get("partner").nrc},
+                    "cbc:RegistrationName": {"_text": commercial_partner.name},
+                    "cbc:CompanyID": {"_text": commercial_partner.nrc},
                 }
             ]
+
+    def _ubl_add_accounting_supplier_party_legal_entity_nodes(self, vals):
+        res = super()._ubl_add_accounting_supplier_party_legal_entity_nodes(vals)
+        self._l10n_ro_set_legal_entity_node(vals)
         return res
 
     def _ubl_add_accounting_customer_party_legal_entity_nodes(self, vals):
         res = super()._ubl_add_accounting_customer_party_legal_entity_nodes(vals)
-        if (
-            vals.get("party_node", {}).get("cac:PartyTaxScheme", {})
-            and vals.get("party_vals").get("partner")
-            and hasattr(vals.get("party_vals").get("partner"), "nrc")
-            and vals.get("party_vals").get("partner").nrc
-        ):
-            vals["party_node"]["cac:PartyLegalEntity"] = [
-                {
-                    "cbc:RegistrationName": {"_text": vals.get("party_vals").get("partner").name},
-                    "cbc:CompanyID": {"_text": vals.get("party_vals").get("partner").nrc},
-                }
-            ]
+        self._l10n_ro_set_legal_entity_node(vals)
         return res
