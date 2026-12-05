@@ -13,6 +13,20 @@ class TestStockAccountingCheck(TestROStockCommon):
     has to subtract a delivery from the stock, not add it.
     """
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # l10n_ro_efactura_enhancement refuses to post an invoice for a partner
+        # without a full Romanian address; the CI installs it together with this module
+        (cls.customer_1 | cls.supplier_1).write(
+            {
+                "country_id": cls.env.ref("base.ro").id,
+                "state_id": cls.env.ref("base.RO_B").id,
+                "city": "București",
+                "street": "Strada Test 1",
+            }
+        )
+
     def _report_line(self, **vals):
         report = self.env["stock.accounting.check"].create(
             {
