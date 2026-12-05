@@ -3,3 +3,5 @@
 - Prima versiune: varianta pentru Odoo Online a lui `l10n_ro_stock_picking_batch_report`, peste
   avizul din `l10n_ro_picking_report_online`, cu aceleași teste pentru cumularea pe produs și
   valoarea în unitatea liniei de comandă.
+- Fișa consultant, cu capturile și GIF-ul demo generate din `tests/test_screenshots.py`; pașii din
+  `USAGE.md` și `DESCRIPTION.md` aliniați cu meniurile reale (rotița ⚙ → *Tipăriți* → *Aviz*).

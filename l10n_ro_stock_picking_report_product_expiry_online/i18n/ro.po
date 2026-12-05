@@ -18,4 +18,4 @@ msgstr ""
 #. module: l10n_ro_stock_picking_report_product_expiry_online
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_report_product_expiry_online.report_delivery
 msgid "Expiration Date"
-msgstr "Dată expirare"
+msgstr "Data expirării"

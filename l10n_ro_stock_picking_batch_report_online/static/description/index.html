@@ -43,21 +43,63 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Avizul de &#238;nso&#539;ire a m&#259;rfii pentru un <strong>lot de transferuri</strong>, &#537;i pe <strong>Odoo Online</strong>: modulul nu are
-cod Python &#537;i se import&#259; ca arhiv&#259; zip (<em>Aplica&#539;ii &gt; Import&#259; modul</em>), peste documentele din
+cod Python &#537;i se import&#259; ca arhiv&#259; zip (<em>Aplica&#539;ii &#8594; Importa&#539;i Modulul</em>), peste documentele din
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_picking_report_online</code>.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Un singur aviz pentru tot lotul</span><div><em>Tip&#259;rire &gt; Aviz</em> din lotul de transferuri.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Produsele cumulate</span><div>un produs care apare &#238;n mai multe livr&#259;ri ale lotului apare o dat&#259;, cu
-  cantitatea total&#259;; valoarea se calculeaz&#259; &#238;n unitatea de m&#259;sur&#259; a liniei de comand&#259;.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Antetul rom&#226;nesc</span><div>firma &#537;i depozitul cu adresa, CUI &#537;i NRC, destinatarul primei livr&#259;ri, apoi
-  semn&#259;turile, delegatul &#537;i mijlocul de transport ale avizului din <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_picking_report_online</code>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Nu se instaleaz&#259; &#238;mpreun&#259;</span><div>cu varianta clasic&#259; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_stock_picking_batch_report</code>.</div></div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Un singur aviz pentru tot lotul</span><div>roti&#539;a &#9881; a lotului de transferuri &#8594; <em>Tip&#259;ri&#539;i</em> &#8594; <em>Aviz</em>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Produsele cumulate</span><div>un produs care apare &#238;n mai multe livr&#259;ri ale lotului apare o dat&#259;, cu
+  cantitatea total&#259;; valoarea se calculeaz&#259; &#238;n unitatea de m&#259;sur&#259; a liniei de comand&#259;.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Antetul rom&#226;nesc</span><div>firma &#537;i depozitul cu adresa, CIF &#537;i NRC, destinatarul primei livr&#259;ri, apoi
+  semn&#259;turile, delegatul &#537;i mijlocul de transport ale avizului din <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_picking_report_online</code>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Nu se folose&#537;te &#238;mpreun&#259;</span><div>cu varianta clasic&#259; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_stock_picking_batch_report</code>:
+  dezinstala&#539;i-o &#238;nainte de import.</div></div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
-<li>Import&#259; &#238;nt&#226;i <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_picking_report_online</code> (&#537;i dependen&#539;ele lui), apoi acest modul.</li>
-<li><em>Inventar &gt; Configurare &gt; Set&#259;ri</em>: bifeaz&#259; <em>Transferuri pe loturi</em>.</li>
-<li>Grupeaz&#259; livr&#259;rile c&#259;tre acela&#537;i client &#238;ntr-un lot (<em>Inventar &gt; Opera&#539;iuni &gt; Transferuri pe
-   loturi</em>).</li>
-<li>Din lot, <em>Tip&#259;rire &gt; Aviz</em>: avizul cumuleaz&#259; produsele livr&#259;rilor, cu valoarea lor.</li>
+<li>Importa&#539;i &#238;nt&#226;i <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_picking_report_online</code> (&#537;i modulele de sub el), apoi arhiva acestui
+   modul, din <em>Aplica&#539;ii &#8594; Importa&#539;i Modulul</em> (cu modul dezvoltator activ). Aplica&#539;ia standard
+   <em>Transferuri &#238;n lot</em> se instaleaz&#259; automat la import.</li>
+<li><em>Inventar &#8594; Configurare &#8594; Set&#259;ri</em>: bifa&#539;i <em>Unit&#259;&#539;i de m&#259;sur&#259;</em>, ca avizul s&#259; tip&#259;reasc&#259; U/M
+   l&#226;ng&#259; cantitate.</li>
+<li>Grupa&#539;i livr&#259;rile c&#259;tre acela&#537;i client &#238;ntr-un lot (<em>Inventar &#8594; Opera&#539;ii &#8594; Locuri de munc&#259; &#8594;
+   Transferuri &#238;n lot</em>). Completa&#539;i <em>Delegat</em> &#537;i <em>Mijloc transport</em> pe livr&#259;ri, &#238;n fila
+   <em>Informa&#539;ii suplimentare</em>.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lotul &#238;n desf&#259;&#537;urare, tab-ul Opera&#539;ii: Laptop 15 inch pe dou&#259; r&#226;nduri, din livr&#259;rile DC/OUT/00002 &#537;i DC/OUT/00001, plus Monitor 27 inch" src="01_lot_livrari.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Lotul &#238;n desf&#259;&#537;urare, tab-ul Opera&#539;ii: Laptop 15 inch pe dou&#259; r&#226;nduri, din livr&#259;rile DC/OUT/00002 &#537;i DC/OUT/00001, plus Monitor 27 inch</span>
+  </div>
+</div>
+<ol start="4">
+<li>Pe lot, roti&#539;a &#9881; de l&#226;ng&#259; nume &#8594; <em>Tip&#259;ri&#539;i</em> &#8594; <em>Aviz</em>. Butonul <em>Tip&#259;ri&#539;i</em> din antet scoate
+   fi&#537;a de opera&#539;ii, nu avizul.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Meniul roti&#539;ei lotului deschis pe Tip&#259;ri&#539;i, cu rapoartele Transfer &#238;n lot &#537;i Aviz" src="02_tiparire_aviz.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Meniul roti&#539;ei lotului deschis pe Tip&#259;ri&#539;i, cu rapoartele Transfer &#238;n lot &#537;i Aviz</span>
+  </div>
+</div>
+<ol start="5">
+<li>Avizul cumuleaz&#259; produsele livr&#259;rilor, cu pre&#539;ul &#537;i valoarea din comenzi, totalul, delegatul
+   &#537;i mijlocul de transport de pe prima livrare.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 buc&#259;&#539;i la 3.500,00 lei, Monitor 27 inch 4 buc&#259;&#539;i la 1.200,00 lei, total 57.300,00 lei, delegatul &#537;i mijlocul de transport" src="03_aviz_lot.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 buc&#259;&#539;i la 3.500,00 lei, Monitor 27 inch 4 buc&#259;&#539;i la 1.200,00 lei, total 57.300,00 lei, delegatul &#537;i mijlocul de transport</span>
+  </div>
+</div>
 </div>
 </div>
 

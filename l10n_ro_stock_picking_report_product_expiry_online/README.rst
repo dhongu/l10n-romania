@@ -10,9 +10,9 @@ Romania - Picking Reports - Product Expiry for Odoo Online
    !! source digest: sha256:c3e0616ece446bc69090a09ec1b0999531d2f45bff1f7697d6c0df3737193dff
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Mature
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -24,7 +24,7 @@ Romania - Picking Reports - Product Expiry for Odoo Online
 
 Data expirării loturilor pe avizul de însoțire românesc, și pe **Odoo
 Online**: modulul nu are cod Python și se importă ca arhivă zip
-(*Aplicații > Importă modul*), peste avizul din
+(*Aplicații > Importați Modulul*), peste avizul din
 ``l10n_ro_picking_report_online``.
 
 - **Coloana „Data expirării”** apare pe aviz lângă lot sau număr de
@@ -44,17 +44,50 @@ Usage
 =====
 
 1. Importă întâi ``l10n_ro_picking_report_online`` (și dependențele
-   lui), apoi acest modul.
-2. *Inventar > Configurare > Setări*: bifează *Loturi și numere de
-   serie* cu *Afișează loturile și numerele de serie pe avizele de
-   livrare*, apoi *Date de expirare* cu *Afișează datele de expirare pe
-   avizul de livrare*. Data apare lângă lot, deci ambele opțiuni de
-   afișare trebuie bifate.
-3. Pe produs, la *Inventar*, urmărește-l după lot și bifează *Date de
-   expirare*.
-4. Validează o livrare cu loturi care au dată de expirare, apoi
-   *Tipărire > Aviz de însoțire*: data expirării apare în coloana de
-   lângă lot.
+   lui), apoi acest modul, din *Aplicații > Importați Modulul*.
+
+2. *Inventar > Configurare > Setări*, grupul *Trasabilitate*: bifează
+   *Loturi și numere de serie*, *Data expirării*, *Afișați loturile și
+   numerele de serie pe avizele de livrare.* și *Afișează datele de
+   expirare pe avizele de livrare*, apoi *Salvează*. Data apare lângă
+   lot, deci ambele opțiuni de afișare pe aviz trebuie bifate.
+
+   |Grupul Trasabilitate din setările Inventarului, cu loturile, datele
+   de expirare și afișarea lor pe aviz bifate|
+
+3. Pe produs, în tab-ul *Informații generale*, bifează *Urmărește
+   stocul* și alege *Prin loturi*; în tab-ul *Inventar*, bifează *Data
+   expirării*.
+
+   |Produsul urmărit prin loturi|
+
+   |Bifa Data expirării pe produs și termenul de 90 de zile după
+   primire|
+
+4. Completează data în câmpul *Expirare* al fiecărui lot (Odoo o propune
+   la recepție din termenul produsului).
+
+   |Lotul L2027-03, cu 14 unități în stoc și data de expirare 15 mar.
+   2027|
+
+5. Validează livrarea, apoi rotița ⚙ > *Tipăriți* > *Aviz* (nu butonul
+   *Tipăriți* din antet, care scoate documentul standard).
+
+   |Meniul de tipărire al livrării, cu raportul Aviz|
+
+6. Pe aviz, coloana *Data expirării* arată, lângă fiecare lot, data lui
+   de expirare. Coloana apare doar când cel puțin un lot al livrării are
+   dată de expirare și doar pe raportul *Aviz*, nu și pe *Aviz cu preț*.
+
+   |Avizul cu două loturi de iaurt și datele lor de expirare, 15.03.2027
+   și 10.04.2027|
+
+.. |Grupul Trasabilitate din setările Inventarului, cu loturile, datele de expirare și afișarea lor pe aviz bifate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/01_setari_trasabilitate.png
+.. |Produsul urmărit prin loturi| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/02_produs_loturi.png
+.. |Bifa Data expirării pe produs și termenul de 90 de zile după primire| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/03_produs_expirare.png
+.. |Lotul L2027-03, cu 14 unități în stoc și data de expirare 15 mar. 2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/04_lot_data_expirare.png
+.. |Meniul de tipărire al livrării, cu raportul Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/05_livrare_tiparire.png
+.. |Avizul cu două loturi de iaurt și datele lor de expirare, 15.03.2027 și 10.04.2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/06_aviz_data_expirare.png
 
 Changelog
 =========
@@ -66,6 +99,8 @@ Changelog
   ``l10n_ro_stock_picking_report_product_expiry``, peste avizul din
   ``l10n_ro_picking_report_online``. Teste noi (doar în CI): coloana
   apare cu data lotului și lipsește când lotul nu are dată de expirare.
+- Fișa consultant, cu capturile în română; în traducere, coloana se
+  numește „Data expirării”.
 
 Bug Tracker
 ===========

@@ -10,9 +10,9 @@ Romania - Batch Delivery Note for Odoo Online
    !! source digest: sha256:efc964067138963b41bafe50708606a356c6fdfaad3a7970b54974cf99cf24aa
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Mature
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -24,19 +24,20 @@ Romania - Batch Delivery Note for Odoo Online
 
 Avizul de însoțire a mărfii pentru un **lot de transferuri**, și pe
 **Odoo Online**: modulul nu are cod Python și se importă ca arhivă zip
-(*Aplicații > Importă modul*), peste documentele din
+(*Aplicații → Importați Modulul*), peste documentele din
 ``l10n_ro_picking_report_online``.
 
-- **Un singur aviz pentru tot lotul**: *Tipărire > Aviz* din lotul de
-  transferuri.
+- **Un singur aviz pentru tot lotul**: rotița ⚙ a lotului de transferuri
+  → *Tipăriți* → *Aviz*.
 - **Produsele cumulate**: un produs care apare în mai multe livrări ale
   lotului apare o dată, cu cantitatea totală; valoarea se calculează în
   unitatea de măsură a liniei de comandă.
-- **Antetul românesc**: firma și depozitul cu adresa, CUI și NRC,
+- **Antetul românesc**: firma și depozitul cu adresa, CIF și NRC,
   destinatarul primei livrări, apoi semnăturile, delegatul și mijlocul
   de transport ale avizului din ``l10n_ro_picking_report_online``.
-- **Nu se instalează împreună** cu varianta clasică
-  ``l10n_ro_stock_picking_batch_report``.
+- **Nu se folosește împreună** cu varianta clasică
+  ``l10n_ro_stock_picking_batch_report``: dezinstalați-o înainte de
+  import.
 
 **Table of contents**
 
@@ -46,13 +47,40 @@ Avizul de însoțire a mărfii pentru un **lot de transferuri**, și pe
 Usage
 =====
 
-1. Importă întâi ``l10n_ro_picking_report_online`` (și dependențele
-   lui), apoi acest modul.
-2. *Inventar > Configurare > Setări*: bifează *Transferuri pe loturi*.
-3. Grupează livrările către același client într-un lot (*Inventar >
-   Operațiuni > Transferuri pe loturi*).
-4. Din lot, *Tipărire > Aviz*: avizul cumulează produsele livrărilor, cu
-   valoarea lor.
+1. Importați întâi ``l10n_ro_picking_report_online`` (și modulele de sub
+   el), apoi arhiva acestui modul, din *Aplicații → Importați Modulul*
+   (cu modul dezvoltator activ). Aplicația standard *Transferuri în lot*
+   se instalează automat la import.
+
+2. *Inventar → Configurare → Setări*: bifați *Unități de măsură*, ca
+   avizul să tipărească U/M lângă cantitate.
+
+3. Grupați livrările către același client într-un lot (*Inventar →
+   Operații → Locuri de muncă → Transferuri în lot*). Completați
+   *Delegat* și *Mijloc transport* pe livrări, în fila *Informații
+   suplimentare*.
+
+   |Lotul în desfășurare, tab-ul Operații: Laptop 15 inch pe două
+   rânduri, din livrările DC/OUT/00002 și DC/OUT/00001, plus Monitor 27
+   inch|
+
+4. Pe lot, rotița ⚙ de lângă nume → *Tipăriți* → *Aviz*. Butonul
+   *Tipăriți* din antet scoate fișa de operații, nu avizul.
+
+   |Meniul rotiței lotului deschis pe Tipăriți, cu rapoartele Transfer
+   în lot și Aviz|
+
+5. Avizul cumulează produsele livrărilor, cu prețul și valoarea din
+   comenzi, totalul, delegatul și mijlocul de transport de pe prima
+   livrare.
+
+   |Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 bucăți la
+   3.500,00 lei, Monitor 27 inch 4 bucăți la 1.200,00 lei, total
+   57.300,00 lei, delegatul și mijlocul de transport|
+
+.. |Lotul în desfășurare, tab-ul Operații: Laptop 15 inch pe două rânduri, din livrările DC/OUT/00002 și DC/OUT/00001, plus Monitor 27 inch| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/01_lot_livrari.png
+.. |Meniul rotiței lotului deschis pe Tipăriți, cu rapoartele Transfer în lot și Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/02_tiparire_aviz.png
+.. |Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 bucăți la 3.500,00 lei, Monitor 27 inch 4 bucăți la 1.200,00 lei, total 57.300,00 lei, delegatul și mijlocul de transport| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/03_aviz_lot.png
 
 Changelog
 =========
@@ -64,6 +92,10 @@ Changelog
   ``l10n_ro_stock_picking_batch_report``, peste avizul din
   ``l10n_ro_picking_report_online``, cu aceleași teste pentru cumularea
   pe produs și valoarea în unitatea liniei de comandă.
+- Fișa consultant, cu capturile și GIF-ul demo generate din
+  ``tests/test_screenshots.py``; pașii din ``USAGE.md`` și
+  ``DESCRIPTION.md`` aliniați cu meniurile reale (rotița ⚙ → *Tipăriți*
+  → *Aviz*).
 
 Bug Tracker
 ===========

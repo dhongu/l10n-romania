@@ -6,6 +6,7 @@
     "images": ["static/description/main_screenshot.png"],
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
     "version": "19.0.1.0.0",
     "development_status": "Beta",
     "author": "Dan Stoica, Terrabit",
