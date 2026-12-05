@@ -1,0 +1,11 @@
+{
+  "title": "Expirare pe aviz",
+  "summary": "Data lotului pe aviz, și pe Odoo Online",
+  "lang": "ro",
+  "online": true,
+  "features": [
+    "Coloana Data expirării lângă lot",
+    "Doar când lotul are dată de expirare",
+    "Fără Python: se importă pe Odoo Online"
+  ]
+}

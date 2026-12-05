@@ -1,0 +1,11 @@
+{
+  "title": "Aviz pentru lot",
+  "summary": "Avizul unui lot de livrări, și pe Online",
+  "lang": "ro",
+  "online": true,
+  "features": [
+    "Un aviz pentru tot lotul",
+    "Produsele cumulate, cu valoarea lor",
+    "Fără Python: se importă pe Odoo Online"
+  ]
+}
