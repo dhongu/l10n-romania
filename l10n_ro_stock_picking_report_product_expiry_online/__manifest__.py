@@ -7,6 +7,7 @@
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
     "version": "19.0.1.0.0",
+    "development_status": "Beta",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
@@ -18,5 +19,4 @@
         "views/report_picking.xml",
     ],
     "auto_install": True,
-    "development_status": "Mature",
 }

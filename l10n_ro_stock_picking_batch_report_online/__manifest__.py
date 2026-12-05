@@ -7,7 +7,7 @@
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
     "version": "19.0.1.0.0",
-    "development_status": "Mature",
+    "development_status": "Beta",
     "author": "Dan Stoica, Terrabit",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
