@@ -6,6 +6,7 @@ import logging
 from lxml import etree
 
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools import BinaryBytes, file_open
 
 _logger = logging.getLogger(__name__)
 
@@ -119,6 +120,28 @@ class TestSaleOrderReport(TransactionCase):
 
         # Log for quick visual diagnostics when running tests with --log-level=info
         _logger.info("Rendered Sale Order report length: %s", len(html))
+
+    def test_product_cell_keeps_standard_structure(self):
+        # Only the text of the line is customized: the product image of the standard cell
+        # and the elements other modules add there (e.g. a sketch) must still be printed.
+        self.company.display_product_images_on_so = True
+        # the standard cell prints `image_128`, computed from the main image
+        with file_open("base/static/img/avatar_grey.png", "rb") as f:
+            self.product.image_1920 = BinaryBytes(f.read())
+        action = self.env.ref("sale.action_report_saleorder")
+        html_bytes, _ = self.env["ir.actions.report"]._render_qweb_html(action, [self.so.id])
+        tree = etree.fromstring(html_bytes, etree.HTMLParser())
+
+        cell = tree.xpath("//td[@name='td_product_name']")[0]
+        self.assertTrue(
+            cell.xpath(".//div[contains(@class, 'o_product_name_cell')]"),
+            "The standard name container of the cell must stay",
+        )
+        self.assertTrue(
+            cell.xpath(".//img[contains(@class, 'o_sale_report_product_image')]"),
+            "The product image of the standard cell must be printed",
+        )
+        self.assertIn("Test Product", "".join(cell.itertext()))
 
     def test_line_numbering_skips_notes_and_sections(self):
         # A section and a note interleaved with the products must not consume numbers:
