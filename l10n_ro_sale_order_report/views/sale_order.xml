@@ -70,40 +70,37 @@
                 </td>
              </t>
         </td>
-         <td name="td_product_name" position="replace">
-            <td name="td_product_name">
-                <!-- Odoo 20: `name` is empty for a product without sales description; `label` always has the product -->
-                <t t-if="line.label">
-                    <t t-if="res_company.exclude_product_name_from_description_offer">
-                        <!-- actually remove the product's display name, the description can have \n character -->
+        <!-- Only the text of the line: the image of the product and what other modules add in the cell
+             (e.g. the sketch of deltatech_sketch_3d) must stay -->
+        <xpath expr="//td[@name='td_product_name']//span[@t-field='line.label']" position="replace">
+            <t t-if="line.label">
+                <t t-if="res_company.exclude_product_name_from_description_offer">
+                    <!-- actually remove the product's display name, the description can have \n character -->
+                    <t t-set="line_name" t-value="line.name or ''" />
+                    <t t-set="product_name" t-value="line.product_id.display_name" />
+                    <t t-if="product_name and product_name in line_name and product_name != line_name">
+                        <t t-set="line_name" t-value="line_name.replace(product_name, '',1)" />
+                    </t>
+                    <span class="d-inline-block w-100 lh-sm" t-out="line_name">Bacon Burger</span>
+                </t>
+                <t t-if="not res_company.exclude_product_name_from_description_offer">
+                    <t t-if="res_company.make_description_smaller">
+                        <span t-field="line.product_id.display_name">Bacon Burger</span>
+                        <br />
                         <t t-set="line_name" t-value="line.name or ''" />
                         <t t-set="product_name" t-value="line.product_id.display_name" />
                         <t t-if="product_name and product_name in line_name and product_name != line_name">
                             <t t-set="line_name" t-value="line_name.replace(product_name, '',1)" />
                         </t>
-                        <span t-out="line_name">Bacon Burger</span>
+                        <span t-out="line_name" style="font-size: 85%;">Bacon Burger</span>
                     </t>
-                    <t t-if="not res_company.exclude_product_name_from_description_offer">
-                        <t t-if="res_company.make_description_smaller">
-                            <span t-field="line.product_id.display_name">Bacon Burger</span>
-                            <br />
-                            <t t-set="line_name" t-value="line.name or ''" />
-                            <t t-set="product_name" t-value="line.product_id.display_name" />
-                            <t t-if="product_name and product_name in line_name and product_name != line_name">
-                                <t t-set="line_name" t-value="line_name.replace(product_name, '',1)" />
-                            </t>
-                            <span t-out="line_name" style="font-size: 85%;">Bacon Burger</span>
-                        </t>
-                        <t t-else="not res_company.make_description_smaller">
-                            <!-- Odoo 20: `name` is only the description, `label` = product + description -->
-                            <span t-field="line.label">Bacon Burger</span>
-                        </t>
+                    <t t-else="">
+                        <!-- Odoo 20: `name` is only the description, `label` = product + description -->
+                        <span class="d-inline-block w-100 lh-sm" t-field="line.label">Bacon Burger</span>
                     </t>
                 </t>
-
-
-            </td>
-        </td>
+            </t>
+        </xpath>
 
         <p id="fiscal_position_remark" position="before">
             <t t-set="transa" t-value="1" />

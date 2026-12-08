@@ -1,3 +1,9 @@
+## 20.0.1.1.2 (2026-12-08)
+
+**Fixed**
+
+- The sale order report replaced the whole product cell, so the product image (*Display Product Images*) and what other modules print there, such as the sketch of `deltatech_sketch_3d`, disappeared. Only the text of the line is customized now ([#893](https://github.com/dhongu/l10n-romania/issues/893)).
+
 ## 20.0.1.1.1 (2026-11-16)
 
 **Changed**
