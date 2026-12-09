@@ -1,3 +1,12 @@
+## 19.0.1.1.2 (2026-12-09)
+
+**Fixed**
+
+- With the company setting "Make description smaller", down payment lines (which have no
+  product) printed the template placeholder "Bacon Burger" as the product name on the sale
+  order / quotation / pro-forma report. The product name and its line break are now shown
+  only when the line has a product.
+
 ## 19.0.1.1.1 (2026-11-16)
 
 **Changed**

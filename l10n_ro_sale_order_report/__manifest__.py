@@ -5,7 +5,7 @@
 {
     "name": "Romania - Proforma Invoice Report",
     "summary": "Formular Factura Proformae",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Localization",

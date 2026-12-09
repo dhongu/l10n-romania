@@ -84,8 +84,12 @@
                     </t>
                     <t t-if="not res_company.exclude_product_name_from_description_offer">
                         <t t-if="res_company.make_description_smaller">
-                            <span t-field="line.product_id.display_name">Bacon Burger</span>
-                            <br />
+                            <!-- Down payment lines have no product: without this guard the empty
+                                 t-field prints its placeholder ("Bacon Burger") on the report. -->
+                            <t t-if="line.product_id">
+                                <span t-field="line.product_id.display_name">Bacon Burger</span>
+                                <br />
+                            </t>
                             <t t-set="line_name" t-value="line.name" />
                             <t t-set="product_name" t-value="line.product_id.display_name" />
                             <t t-if="product_name and product_name in line_name and product_name != line_name">
