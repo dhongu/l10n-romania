@@ -1,944 +1,525 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>Terrabit - DVI</title>
-<style type="text/css">
-
-/*
-:Author: David Goodger (goodger@python.org)
-:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
-:Copyright: This stylesheet has been placed in the public domain.
-
-Default cascading style sheet for the HTML output of Docutils.
-Despite the name, some widely supported CSS2 features are used.
-
-See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
-customize this style sheet.
-*/
-
-/* used to remove borders from tables and images */
-.borderless, table.borderless td, table.borderless th {
-  border: 0 }
-
-table.borderless td, table.borderless th {
-  /* Override padding for "table.docutils td" with "! important".
-     The right padding separates the table cells. */
-  padding: 0 0.5em 0 0 ! important }
-
-.first {
-  /* Override more specific margin styles with "! important". */
-  margin-top: 0 ! important }
-
-.last, .with-subtitle {
-  margin-bottom: 0 ! important }
-
-.hidden {
-  display: none }
-
-.subscript {
-  vertical-align: sub;
-  font-size: smaller }
-
-.superscript {
-  vertical-align: super;
-  font-size: smaller }
-
-a.toc-backref {
-  text-decoration: none ;
-  color: black }
-
-blockquote.epigraph {
-  margin: 2em 5em ; }
-
-dl.docutils dd {
-  margin-bottom: 0.5em }
-
-object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
-  overflow: hidden;
-}
-
-/* Uncomment (and remove this text!) to get bold-faced definition list terms
-dl.docutils dt {
-  font-weight: bold }
-*/
-
-div.abstract {
-  margin: 2em 5em }
-
-div.abstract p.topic-title {
-  font-weight: bold ;
-  text-align: center }
-
-div.admonition, div.attention, div.caution, div.danger, div.error,
-div.hint, div.important, div.note, div.tip, div.warning {
-  margin: 2em ;
-  border: medium outset ;
-  padding: 1em }
-
-div.admonition p.admonition-title, div.hint p.admonition-title,
-div.important p.admonition-title, div.note p.admonition-title,
-div.tip p.admonition-title {
-  font-weight: bold ;
-  font-family: sans-serif }
-
-div.attention p.admonition-title, div.caution p.admonition-title,
-div.danger p.admonition-title, div.error p.admonition-title,
-div.warning p.admonition-title, .code .error {
-  color: red ;
-  font-weight: bold ;
-  font-family: sans-serif }
-
-/* Uncomment (and remove this text!) to get reduced vertical space in
-   compound paragraphs.
-div.compound .compound-first, div.compound .compound-middle {
-  margin-bottom: 0.5em }
-
-div.compound .compound-last, div.compound .compound-middle {
-  margin-top: 0.5em }
-*/
-
-div.dedication {
-  margin: 2em 5em ;
-  text-align: center ;
-  font-style: italic }
-
-div.dedication p.topic-title {
-  font-weight: bold ;
-  font-style: normal }
-
-div.figure {
-  margin-left: 2em ;
-  margin-right: 2em }
-
-div.footer, div.header {
-  clear: both;
-  font-size: smaller }
-
-div.line-block {
-  display: block ;
-  margin-top: 1em ;
-  margin-bottom: 1em }
-
-div.line-block div.line-block {
-  margin-top: 0 ;
-  margin-bottom: 0 ;
-  margin-left: 1.5em }
-
-div.sidebar {
-  margin: 0 0 0.5em 1em ;
-  border: medium outset ;
-  padding: 1em ;
-  background-color: #ffffee ;
-  width: 40% ;
-  float: right ;
-  clear: right }
-
-div.sidebar p.rubric {
-  font-family: sans-serif ;
-  font-size: medium }
-
-div.system-messages {
-  margin: 5em }
-
-div.system-messages h1 {
-  color: red }
-
-div.system-message {
-  border: medium outset ;
-  padding: 1em }
-
-div.system-message p.system-message-title {
-  color: red ;
-  font-weight: bold }
-
-div.topic {
-  margin: 2em }
-
-h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
-h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
-  margin-top: 0.4em }
-
-h1.title {
-  text-align: center }
-
-h2.subtitle {
-  text-align: center }
-
-hr.docutils {
-  width: 75% }
-
-img.align-left, .figure.align-left, object.align-left, table.align-left {
-  clear: left ;
-  float: left ;
-  margin-right: 1em }
-
-img.align-right, .figure.align-right, object.align-right, table.align-right {
-  clear: right ;
-  float: right ;
-  margin-left: 1em }
-
-img.align-center, .figure.align-center, object.align-center {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-table.align-center {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.align-left {
-  text-align: left }
-
-.align-center {
-  clear: both ;
-  text-align: center }
-
-.align-right {
-  text-align: right }
-
-/* reset inner alignment in figures */
-div.align-right {
-  text-align: inherit }
-
-/* div.align-center * { */
-/*   text-align: left } */
-
-.align-top    {
-  vertical-align: top }
-
-.align-middle {
-  vertical-align: middle }
-
-.align-bottom {
-  vertical-align: bottom }
-
-ol.simple, ul.simple {
-  margin-bottom: 1em }
-
-ol.arabic {
-  list-style: decimal }
-
-ol.loweralpha {
-  list-style: lower-alpha }
-
-ol.upperalpha {
-  list-style: upper-alpha }
-
-ol.lowerroman {
-  list-style: lower-roman }
-
-ol.upperroman {
-  list-style: upper-roman }
-
-p.attribution {
-  text-align: right ;
-  margin-left: 50% }
-
-p.caption {
-  font-style: italic }
-
-p.credits {
-  font-style: italic ;
-  font-size: smaller }
-
-p.label {
-  white-space: nowrap }
-
-p.rubric {
-  font-weight: bold ;
-  font-size: larger ;
-  color: maroon ;
-  text-align: center }
-
-p.sidebar-title {
-  font-family: sans-serif ;
-  font-weight: bold ;
-  font-size: larger }
-
-p.sidebar-subtitle {
-  font-family: sans-serif ;
-  font-weight: bold }
-
-p.topic-title {
-  font-weight: bold }
-
-pre.address {
-  margin-bottom: 0 ;
-  margin-top: 0 ;
-  font: inherit }
-
-pre.literal-block, pre.doctest-block, pre.math, pre.code {
-  margin-left: 2em ;
-  margin-right: 2em }
-
-pre.code .ln { color: gray; } /* line numbers */
-pre.code, code { background-color: #eeeeee }
-pre.code .comment, code .comment { color: #5C6576 }
-pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
-pre.code .literal.string, code .literal.string { color: #0C5404 }
-pre.code .name.builtin, code .name.builtin { color: #352B84 }
-pre.code .deleted, code .deleted { background-color: #DEB0A1}
-pre.code .inserted, code .inserted { background-color: #A3D289}
-
-span.classifier {
-  font-family: sans-serif ;
-  font-style: oblique }
-
-span.classifier-delimiter {
-  font-family: sans-serif ;
-  font-weight: bold }
-
-span.interpreted {
-  font-family: sans-serif }
-
-span.option {
-  white-space: nowrap }
-
-span.pre {
-  white-space: pre }
-
-span.problematic, pre.problematic {
-  color: red }
-
-span.section-subtitle {
-  /* font-size relative to parent (h1..h6 element) */
-  font-size: 80% }
-
-table.citation {
-  border-left: solid 1px gray;
-  margin-left: 1px }
-
-table.docinfo {
-  margin: 2em 4em }
-
-table.docutils {
-  margin-top: 0.5em ;
-  margin-bottom: 0.5em }
-
-table.footnote {
-  border-left: solid 1px black;
-  margin-left: 1px }
-
-table.docutils td, table.docutils th,
-table.docinfo td, table.docinfo th {
-  padding-left: 0.5em ;
-  padding-right: 0.5em ;
-  vertical-align: top }
-
-table.docutils th.field-name, table.docinfo th.docinfo-name {
-  font-weight: bold ;
-  text-align: left ;
-  white-space: nowrap ;
-  padding-left: 0 }
-
-/* "booktabs" style (no vertical lines) */
-table.docutils.booktabs {
-  border: 0px;
-  border-top: 2px solid;
-  border-bottom: 2px solid;
-  border-collapse: collapse;
-}
-table.docutils.booktabs * {
-  border: 0px;
-}
-table.docutils.booktabs th {
-  border-bottom: thin solid;
-  text-align: left;
-}
-
-h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
-h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
-  font-size: 100% }
-
-ul.auto-toc {
-  list-style-type: none }
-
-</style>
-</head>
-<body>
-<div class="document" id="terrabit-dvi">
-<h1 class="title">Terrabit - DVI</h1>
-
-<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-!! This file is generated by oca-gen-addon-readme !!
-!! changes will be overwritten.                   !!
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-!! source digest: sha256:afd211f14791a6b5b88335843c24427fea806fed5106a42246fed4be4906580d
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/dhongu/l10n-romania/tree/18.0/terrabit_dvi"><img alt="dhongu/l10n-romania" src="https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github" /></a></p>
-<div class="section" id="dvi-declaratie-vamala-de-import">
-<h1>DVI - declaraţie vamala de import</h1>
-<p>Acest modul face legătura între factura de achiziţie şi DVI (landed
-cost). Se generează automat un DVI cu două linii şi cu TVA.</p>
-<p>Contul 447 trebuie să fie un cont de reconciliere pentru a se putea
-închide prin bancă.</p>
-<div class="section" id="baza-legala-privind-inregistrarea-contabila-a-operatiunilor-de-import">
-<h2>Baza legală privind înregistrarea contabilă a operaţiunilor de import</h2>
-<p>Prezentul capitol sintetizează cadrul legal aplicabil operaţiunilor de
-import (achiziţie marfă externă + Declaraţie Vamală de Import – DVI), cu
-accent pe următoarele aspecte:</p>
-<ul class="simple">
-<li>Factura comercială externă se înregistrează în contabilitate la cursul
-BNR din data emiterii facturii;</li>
-<li>Cursul valutar din vamă (cursul vamal lunar) se utilizează exclusiv
-pentru calculul valorii în vamă, al taxelor vamale (A00) şi al
-TVA-ului la import (B00) din DVI;</li>
-<li>Toate înregistrările contabile (factură, taxe vamale, stocuri) se
-efectuează şi se prezintă doar în moneda naţională (RON).</li>
-</ul>
-<div class="section" id="legea-contabilitatii-nr-82-1991-republicata">
-<h3>1. Legea contabilităţii nr. 82/1991 (republicată)</h3>
-<ul class="simple">
-<li><strong>Art. 3 alin. (1):</strong> „Contabilitatea se ţine în limba română şi în
-moneda naţională.”</li>
-<li><strong>Art. 3 alin. (2):</strong> „Contabilitatea operaţiunilor efectuate în
-valută se ţine atât în moneda naţională, cât şi în valută, potrivit
-reglementărilor elaborate în acest sens.”</li>
-</ul>
-<p>Toate operaţiunile de import (inclusiv factura furnizor şi DVI) se
-înregistrează şi se prezintă în situaţiile financiare exclusiv în RON.</p>
+<div class="mx-auto px-3 py-3 rounded-4" style="max-width:1100px;font-family:'Segoe UI','Avenir Next','Helvetica Neue',Arial,sans-serif;color:#212529;font-weight:400;background-color:#ffffff;--bs-body-color:#212529;--bs-body-bg:#ffffff;--bs-emphasis-color:#212529;--bs-border-color:#dee2e6;--bs-card-bg:#ffffff;--bs-card-color:#212529;--bs-card-border-color:#dee2e6;--bs-link-color:#006F42;--bs-link-hover-color:#00432a;--bs-nav-link-color:#212529;--bs-nav-pills-link-active-bg:#006F42;--bs-nav-pills-link-active-color:#ffffff;--bs-code-color:#b4266b;--bs-heading-color:#212529;">
+<!-- tb-gen v1 -->
+<div class="rounded-4 shadow px-4 py-4 mt-2 mb-4" style="background-color:#006F42;background-image:radial-gradient(circle at 92% 8%, rgba(87,185,82,0.45), rgba(87,185,82,0) 38%),radial-gradient(circle at 4% 100%, rgba(255,255,255,0.12), rgba(255,255,255,0) 32%),linear-gradient(135deg, #007a49 0%, #005c38 55%, #00432a 100%);color:#ffffff;">
+  <div class="d-flex flex-wrap align-items-center">
+    <span class="d-inline-block rounded-4 p-2 flex-shrink-0 my-2" style="background-color:#ffffff;margin-right:24px;"><img src="icon.png" alt="DVI Compatibility Stub" style="width:80px;height:80px;border:none;"/></span>
+    <div class="flex-grow-1 my-2" style="width:320px;min-width:0;margin-right:24px;">
+      <h1 class="fw-bold mb-2" style="color:#ffffff;font-size:36px;line-height:1.1;letter-spacing:-0.5px;border:none;">DVI Compatibility Stub</h1>
+      <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Keeps old DVI dependencies working</p>
+      <div>
+        <span class="d-inline-block rounded-pill fw-bold me-2 mb-2" style="background-color:#ffffff;border:1px solid #ffffff;color:#006F42;padding:6px 14px;font-size:12px;"><span class="fa fa-check-circle" style="margin-right:6px;" aria-hidden="true"></span>Odoo 18.0</span>
+        <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-folder-open-o" style="margin-right:6px;" aria-hidden="true"></span>Localization</span>
+        <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-cloud" style="margin-right:6px;" aria-hidden="true"></span>Odoo.sh &bull; On-premise</span>
+        <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px dashed #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-balance-scale" style="margin-right:6px;" aria-hidden="true"></span>AGPL-3</span>
+      </div>
+    </div>
+    
+  </div>
 </div>
-<div class="section" id="omfp-nr-1802-2014">
-<h3>2. OMFP nr. 1802/2014</h3>
-<ul class="simple">
-<li><strong>Pct. 319:</strong> „O tranzacţie în valută trebuie înregistrată iniţial la
-cursul de schimb valutar, comunicat de Banca Naţională a României, de
-la data efectuării operaţiunii.” -&gt; Factura comercială externă (Vendor
-Bill) se înregistrează la cursul BNR din data emiterii facturii.</li>
-<li><strong>Pct. 6 (definiţia costului de achiziţie):</strong> „Costul de achiziţie al
-bunurilor cuprinde preţul de cumpărare, taxele de import şi alte taxe
-(cu excepţia acelora pe care persoana juridică le poate recupera de la
-autorităţile fiscale)…”</li>
-<li><strong>Pct. 75 alin. (1) lit. a):</strong> Bunurile se evaluează şi se
-înregistrează la data intrării în entitate la cost de achiziţie (care
-include taxele vamale plătite conform DVI).</li>
-<li><strong>Pct. 94 lit. a):</strong> Elementele monetare exprimate în valută se
-evaluează la cursul BNR la data bilanţului; diferenţele de curs se
-înregistrează pe conturile 665 sau 765.</li>
+
+
+<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
+  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
+    <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
+  </div>
+  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
+</div>
+
+<ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
+       style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
 </ul>
-<p>Taxele vamale (A00) se capitalizează în costul stocurilor (contul 327 -&gt;
-371), iar toate valorile finale rămân exclusiv în RON.</p>
-</div>
-<div class="section" id="legea-nr-227-2015-codul-fiscal">
-<h3>3. Legea nr. 227/2015 – Codul Fiscal</h3>
-<ul class="simple">
-<li><strong>Art. 289 (Baza de impozitare a importului de bunuri):</strong> „Dacă
-elementele folosite la stabilirea bazei de impozitare a unui import de
-bunuri se exprimă în valută, cursul de schimb valutar se stabileşte
-conform prevederilor europene care reglementează calculul valorii în
-vamă.”</li>
-<li><strong>Art. 299 alin. (1) lit. c):</strong> Dreptul de deducere a TVA aferente
-importului de bunuri se exercită pe baza Declaraţiei vamale de import
-(DVI) sau a actului constatator emis de organele vamale (TVA B00
-calculat la cursul vamal).</li>
+<div class="tab-content">
+<div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">DVI - declara&#355;ie vamala de <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">import</span></h2>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Acest modul face leg&#259;tura &#238;ntre factura de achizi&#355;ie &#351;i DVI (landed cost).
+Se genereaz&#259; automat un DVI cu dou&#259; linii &#351;i cu TVA.</p>
+<p>Contul 447 trebuie s&#259; fie un cont de reconciliere pentru a se putea &#238;nchide prin banc&#259;.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Baza legal&#259; privind &#238;nregistrarea contabil&#259; a opera&#355;iunilor de <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">import</span></h2>
+<p>Prezentul capitol sintetizeaz&#259; cadrul legal aplicabil opera&#355;iunilor de import (achizi&#355;ie marf&#259; extern&#259; + Declara&#355;ie Vamal&#259; de Import &#8211; DVI), cu accent pe urm&#259;toarele aspecte:</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>Factura comercial&#259; extern&#259; se &#238;nregistreaz&#259; &#238;n contabilitate la cursul BNR din data emiterii facturii;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-percent" style="" aria-hidden="true"></span></span><div>Cursul valutar din vam&#259; (cursul vamal lunar) se utilizeaz&#259; exclusiv pentru calculul valorii &#238;n vam&#259;, al taxelor vamale (A00) &#351;i al TVA-ului la import (B00) din DVI;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Toate &#238;nregistr&#259;rile contabile (factur&#259;, taxe vamale, stocuri) se efectueaz&#259; &#351;i se prezint&#259; doar &#238;n moneda na&#355;ional&#259; (RON).</div></div></li></ul>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">1. Legea contabilit&#259;&#355;ii nr. 82/1991 (republicat&#259;)</h3>
+<ul>
+<li><strong>Art. 3 alin. (1):</strong> &#8222;Contabilitatea se &#355;ine &#238;n limba rom&#226;n&#259; &#351;i &#238;n moneda na&#355;ional&#259;.&#8221;</li>
+<li><strong>Art. 3 alin. (2):</strong> &#8222;Contabilitatea opera&#355;iunilor efectuate &#238;n valut&#259; se &#355;ine at&#226;t &#238;n moneda na&#355;ional&#259;, c&#226;t &#351;i &#238;n valut&#259;, potrivit reglement&#259;rilor elaborate &#238;n acest sens.&#8221;</li>
 </ul>
-<p>Cursul din DVI se foloseşte doar pentru determinarea valorii în vamă,
-calculul taxei vamale (A00) şi al TVA-ului la import (B00). Nu afectează
-înregistrarea facturii comerciale în contabilitate.</p>
-</div>
-<div class="section" id="regulamentul-de-punere-in-aplicare-ue-2015-2447-al-comisiei">
-<h3>4. Regulamentul de punere în aplicare (UE) 2015/2447 al Comisiei</h3>
-<ul class="simple">
-<li><strong>Art. 146 (Conversia monetară în scopul determinării valorii în
-vamă):</strong> „În situaţia în care valoarea în vamă a mărfurilor este
-exprimată într-o altă monedă decât cea naţională, cursul de schimb
-folosit la determinarea acestei valori este cursul de schimb stabilit
-şi comunicat de Banca Naţională a României în penultima zi de miercuri
-a lunii anterioare lunii în care se utilizează.”</li>
+<p>Toate opera&#355;iunile de import (inclusiv factura furnizor &#351;i DVI) se &#238;nregistreaz&#259; &#351;i se prezint&#259; &#238;n situa&#355;iile financiare exclusiv &#238;n RON.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">2. OMFP nr. 1802/2014</h3>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Pct. 319:</span><div>&#8222;O tranzac&#355;ie &#238;n valut&#259; trebuie &#238;nregistrat&#259; ini&#355;ial la cursul de schimb valutar, comunicat de Banca Na&#355;ional&#259; a Rom&#226;niei, de la data efectu&#259;rii opera&#355;iunii.&#8221; -&gt; Factura comercial&#259; extern&#259; (Vendor Bill) se &#238;nregistreaz&#259; la cursul BNR din data emiterii facturii.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Pct. 6 (defini&#355;ia costului de achizi&#355;ie):</span><div>&#8222;Costul de achizi&#355;ie al bunurilor cuprinde pre&#355;ul de cump&#259;rare, taxele de import &#351;i alte taxe (cu excep&#355;ia acelora pe care persoana juridic&#259; le poate recupera de la autorit&#259;&#355;ile fiscale)&#8230;&#8221;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Pct. 75 alin. (1) lit. a):</span><div>Bunurile se evalueaz&#259; &#351;i se &#238;nregistreaz&#259; la data intr&#259;rii &#238;n entitate la cost de achizi&#355;ie (care include taxele vamale pl&#259;tite conform DVI).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Pct. 94 lit. a):</span><div>Elementele monetare exprimate &#238;n valut&#259; se evalueaz&#259; la cursul BNR la data bilan&#355;ului; diferen&#355;ele de curs se &#238;nregistreaz&#259; pe conturile 665 sau 765.</div></div></div></li></ul>
+<p>Taxele vamale (A00) se capitalizeaz&#259; &#238;n costul stocurilor (contul 327 -&gt; 371), iar toate valorile finale r&#259;m&#226;n exclusiv &#238;n RON.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">3. Legea nr. 227/2015 &#8211; Codul Fiscal</h3>
+<ul>
+<li><strong>Art. 289 (Baza de impozitare a importului de bunuri):</strong> &#8222;Dac&#259; elementele folosite la stabilirea bazei de impozitare a unui import de bunuri se exprim&#259; &#238;n valut&#259;, cursul de schimb valutar se stabile&#351;te conform prevederilor europene care reglementeaz&#259; calculul valorii &#238;n vam&#259;.&#8221;</li>
+<li><strong>Art. 299 alin. (1) lit. c):</strong> Dreptul de deducere a TVA aferente importului de bunuri se exercit&#259; pe baza Declara&#355;iei vamale de import (DVI) sau a actului constatator emis de organele vamale (TVA B00 calculat la cursul vamal).</li>
 </ul>
-<p>Cursul vamal este un curs lunar fix, aplicabil exclusiv în cadrul
-procedurii vamale pentru calculul valorii statistice, taxelor vamale şi
-TVA la import. Nu se utilizează pentru înregistrarea facturii furnizor
-în contabilitate.</p>
-</div>
-<div class="section" id="concluzie">
-<h3>Concluzie</h3>
-<p>Cadrul legal este clar şi unitar:</p>
-<ul class="simple">
-<li><strong>Factura furnizor</strong> -&gt; curs BNR (data facturii) + înregistrare în
-RON.</li>
-<li><strong>DVI</strong> -&gt; curs vamal lunar (Reg. UE 2015/2447 art. 146 + Cod Fiscal
-art. 289) doar pentru taxe vamale şi TVA la import.</li>
-<li><strong>Toate înregistrările contabile</strong> (inclusiv costul stocurilor) -&gt;
-exclusiv în RON.</li>
+<p>Cursul din DVI se folose&#351;te doar pentru determinarea valorii &#238;n vam&#259;, calculul taxei vamale (A00) &#351;i al TVA-ului la import (B00). Nu afecteaz&#259; &#238;nregistrarea facturii comerciale &#238;n contabilitate.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">4. Regulamentul de punere &#238;n aplicare (UE) 2015/2447 al Comisiei</h3>
+<ul>
+<li><strong>Art. 146 (Conversia monetar&#259; &#238;n scopul determin&#259;rii valorii &#238;n vam&#259;):</strong> &#8222;&#206;n situa&#355;ia &#238;n care valoarea &#238;n vam&#259; a m&#259;rfurilor este exprimat&#259; &#238;ntr-o alt&#259; moned&#259; dec&#226;t cea na&#355;ional&#259;, cursul de schimb folosit la determinarea acestei valori este cursul de schimb stabilit &#351;i comunicat de Banca Na&#355;ional&#259; a Rom&#226;niei &#238;n penultima zi de miercuri a lunii anterioare lunii &#238;n care se utilizeaz&#259;.&#8221;</li>
 </ul>
-<p><strong>Table of contents</strong></p>
+<p>Cursul vamal este un curs lunar fix, aplicabil exclusiv &#238;n cadrul procedurii vamale pentru calculul valorii statistice, taxelor vamale &#351;i TVA la import. Nu se utilizeaz&#259; pentru &#238;nregistrarea facturii furnizor &#238;n contabilitate.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Concluzie</h3>
+<p>Cadrul legal este clar &#351;i unitar:
+* <strong>Factura furnizor</strong> -&gt; curs BNR (data facturii) + &#238;nregistrare &#238;n RON.
+* <strong>DVI</strong> -&gt; curs vamal lunar (Reg. UE 2015/2447 art. 146 + Cod Fiscal art. 289) doar pentru taxe vamale &#351;i TVA la import.
+* <strong>Toate &#238;nregistr&#259;rile contabile</strong> (inclusiv costul stocurilor) -&gt; exclusiv &#238;n RON.</p>
 </div>
-</div>
-</div>
-<div class="section" id="usage">
-<h1>Usage</h1>
-</div>
-<div class="section" id="procedura-generala-de-operare-in-odoo-pentru-importuri-de-marfa-cu-locatie-de-tranzit-si-declaratie-vamala-de-import-dvi">
-<h1>Procedura generală de operare în Odoo pentru importuri de marfă cu locație de tranzit și Declarație Vamală de Import (DVI)</h1>
-<p>Prezentul capitol descrie fluxul complet, standardizat și optimizat de
-operare în sistemul Odoo pentru un import de marfă din afara Uniunii
-Europene, în regim <strong>FOB</strong>, cu recepție în locație virtuală de tranzit
-și vămuire prin Declarație Vamală de Import (DVI).</p>
-<p>Fluxul asigură:</p>
-<ul class="simple">
-<li>Respectarea integrală a regulilor contabile românești (OMFP 1802/2014
-și Legea 82/1991);</li>
-<li>Capitalizarea corectă a taxelor vamale în costul de achiziție al
-mărfurilor;</li>
-<li>Evidența separată a TVA-ului la import (deductibil);</li>
-<li>Calculul automat al diferențelor de curs valutar;</li>
-<li>Trasabilitate completă de la comandă până la stocul final.</li>
-</ul>
-<div class="section" id="pasul-1-crearea-comenzii-de-achizitie-purchase-order">
-<h2>Pasul 1 – Crearea Comenzii de Achiziție (Purchase Order)</h2>
-<p><strong>Acțiune:</strong> Se creează o comandă de achiziție (PO) către furnizorul
-extern pentru articolele importate.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Purchasing → Purchase Orders</tt></p>
-<p><strong>Impact:</strong></p>
-<ul class="simple">
-<li>Rezervă marfa în sistem.</li>
-<li>Nu generează nicio notă contabilă.</li>
-</ul>
-</div>
-<div class="section" id="pasul-2-receptia-in-locatia-de-tranzit-inventory-receipt">
-<h2>Pasul 2 – Recepția în Locația de Tranzit (Inventory Receipt)</h2>
-<p><strong>Acțiune:</strong> Deoarece marfa este livrată în regim <strong>FOB</strong>, proprietatea
-se transferă la plecarea din țara de origine. Se efectuează recepția
-într-o locație virtuală/intermediară denumită <strong>„Transit/In-Coming”</strong>.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Inventory → Receipts</tt></p>
-<p><strong>Monografie contabilă (automată):</strong></p>
-<ul class="simple">
-<li><strong>327</strong> (Mărfuri în curs de aprovizionare) = <strong>408</strong> (Furnizori –
-facturi nesosite) <strong>Suma:</strong> Valoarea totală în valută convertită la
-cursul BNR din <strong>data recepției</strong>.</li>
-</ul>
-</div>
-<div class="section" id="pasul-3-inregistrarea-facturii-de-marfa-vendor-bill">
-<h2>Pasul 3 – Înregistrarea Facturii de Marfă (Vendor Bill)</h2>
-<p><strong>Acțiune:</strong> Se înregistrează factura comercială primită de la furnizor
-și se asociază cu PO-ul creat la Pasul 1.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Accounting → Vendors → Bills</tt></p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>408</strong> (Furnizori – facturi nesosite) = <strong>401.ext</strong> (Furnizori
-externi)</li>
-</ul>
-<p>Se închide contul 408 și se stabilește datoria fermă pe contul 401.ext
-la <strong>cursul BNR din data emiterii facturii</strong>.</p>
-</div>
-<div class="section" id="pasul-4-plata-facturii-si-diferentele-de-curs-valutar">
-<h2>Pasul 4 – Plata Facturii și Diferențele de Curs Valutar</h2>
-<p><strong>Acțiune:</strong> Se efectuează plata facturii către furnizor (de obicei
-înainte de sosirea mărfii în vamă).</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Accounting → Bank → Register Payment</tt></p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>401.ext</strong> (Furnizori externi) = <strong>5124</strong> (Banca în valută)</li>
-<li><strong>665</strong> (Diferențe nefavorabile de curs) / <strong>765</strong> (Diferențe
-favorabile de curs)</li>
-</ul>
-<p><strong>Observație:</strong> Acesta este singurul moment în care se înregistrează
-automat diferențele de curs valutar.</p>
-</div>
-<div class="section" id="pasul-5-inregistrarea-dvi-taxe-si-tva-journal-entry">
-<h2>Pasul 5 – Înregistrarea DVI – Taxe și TVA (Journal Entry)</h2>
-<p><strong>Acțiune:</strong> După sosirea mărfii în vamă se înregistrează manual datele
-din DVI.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Accounting → Journal Entries</tt> <strong>Referință:</strong> MRN (Movement
-Reference Number) din DVI</p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>4426</strong> (TVA Deductibil) = <strong>446 / 401.Vama</strong> — suma TVA B00</li>
-<li><strong>371.tranzit</strong> (Taxe Vamale) = <strong>446 / 401.Vama</strong> — suma taxă vamală
-A00</li>
-</ul>
-</div>
-<div class="section" id="pasul-6-plata-datoriei-catre-vama">
-<h2>Pasul 6 – Plata Datoriei către Vamă</h2>
-<p><strong>Acțiune:</strong> Se efectuează plata efectivă a taxelor vamale și a TVA-ului
-la import către organele vamale (stingerea datoriei create la Pasul 5).</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Accounting → Payments → Register Payment</tt> (sau
-<tt class="docutils literal">Accounting → Journal Entries</tt> dacă se face manual)</p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>401.Vama</strong> = <strong>5121</strong> (Banca în RON) — suma totală (taxă vamală A00
-+ TVA B00)</li>
-</ul>
-<p><strong>Observații:</strong></p>
-<ul class="simple">
-<li>Plata se face <strong>exclusiv în RON</strong>.</li>
-<li>Nu generează diferențe de curs valutar.</li>
-<li>După această plată, contul 401.Vama (sau 446) rămâne cu sold zero
-pentru respectivul DVI.</li>
-</ul>
-</div>
-<div class="section" id="pasul-7-repartizarea-costurilor-aditionale-landed-costs">
-<h2>Pasul 7 – Repartizarea Costurilor Adiționale (Landed Costs)</h2>
-<p><strong>Acțiune:</strong> Se repartizează taxele vamale plătite asupra mărfii aflate
-încă în tranzit.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Inventory → Operations → Landed Costs</tt></p>
-<p><strong>Acțiune:</strong> Se selectează nota contabilă din Pasul 5 și recepția din
-Pasul 2.</p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>327</strong> (Mărfuri în curs de aprovizionare) = <strong>371.tranzit</strong> (Cont
-clearing taxe) — suma taxă vamală A00</li>
-</ul>
-<p><strong>Impact:</strong> Valoarea mărfii în tranzit crește cu valoarea taxelor vamale
-(capitalizare în costul de achiziție).</p>
-</div>
-<div class="section" id="pasul-8-transferul-final-in-depozit-internal-transfer">
-<h2>Pasul 8 – Transferul Final în Depozit (Internal Transfer)</h2>
-<p><strong>Acțiune:</strong> După finalizarea vămuirii, se transferă marfa din locația
-de tranzit în depozitul fizic.</p>
-<p><strong>Modul:</strong> <tt class="docutils literal">Inventory → Internal Transfers</tt> (din „Transit” în
-„WH/Stock”)</p>
-<p><strong>Monografie contabilă:</strong></p>
-<ul class="simple">
-<li><strong>371</strong> (Mărfuri în depozit) = <strong>327</strong> (Mărfuri în curs de
-aprovizionare)</li>
-</ul>
-<p><strong>Valoarea transferată include:</strong> Preț marfă (valută la cursul BNR
-recepție) + Taxe vamale A00.</p>
-</div>
-</div>
-<div class="section" id="incoterms-reguli-internationale-de-livrare-in-comertul-exterior">
-<h1>Incoterms – Reguli internaționale de livrare în comerțul exterior</h1>
-<p>Prezentul capitol explică regulile <strong>Incoterms® 2020</strong> (International
-Commercial Terms) emise de Camera Internațională de Comerț (ICC), care
-stabilesc clar <strong>repartizarea costurilor, riscurilor și
-responsabilităților</strong> între vânzător și cumpărător în contractele
-internaționale.</p>
-<p>Cunoașterea Incoterm-ului este esențială pentru:</p>
-<ul class="simple">
-<li>Momentul transferului proprietății și riscului asupra mărfii;</li>
-<li>Stabilirea momentului recepției contabile în Odoo;</li>
-<li>Calculul corect al landed costs;</li>
-<li>Determinarea responsabilităților vamale și de transport.</li>
-</ul>
-<div class="section" id="principalele-incoterms-utilizate-la-import-2020">
-<h2>Principalele Incoterms utilizate la import (2020)</h2>
-<table border="1" class="docutils">
-<colgroup>
-<col width="10%" />
-<col width="16%" />
-<col width="16%" />
-<col width="12%" />
-<col width="10%" />
-<col width="14%" />
-<col width="12%" />
-<col width="12%" />
-</colgroup>
-<thead valign="bottom">
-<tr><th class="head">Incoterm</th>
-<th class="head">Denumire
-completă</th>
-<th class="head">Momentul
-transferului
-riscului</th>
-<th class="head">Transport
-principal
-(pe
-mare/aer)</th>
-<th class="head">Vămuire
-export</th>
-<th class="head">Vămuire
-import</th>
-<th class="head">Asigurare</th>
-<th class="head">Recomandat
-pentru
-importuri
-în România</th>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Procedura general&#259; de operare &#238;n Odoo pentru importuri de marf&#259; cu loca&#539;ie de tranzit &#537;i Declara&#539;ie Vamal&#259; de Import <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(DVI)</span></h2>
+<p>Prezentul capitol descrie fluxul complet, standardizat &#537;i optimizat de operare &#238;n sistemul Odoo pentru un import de marf&#259; din afara Uniunii Europene, &#238;n regim <strong>FOB</strong>, cu recep&#539;ie &#238;n loca&#539;ie virtual&#259; de tranzit &#537;i v&#259;muire prin Declara&#539;ie Vamal&#259; de Import (DVI).</p>
+<p>Fluxul asigur&#259;:
+- Respectarea integral&#259; a regulilor contabile rom&#226;ne&#537;ti (OMFP 1802/2014 &#537;i Legea 82/1991);
+- Capitalizarea corect&#259; a taxelor vamale &#238;n costul de achizi&#539;ie al m&#259;rfurilor;
+- Eviden&#539;a separat&#259; a TVA-ului la import (deductibil);
+- Calculul automat al diferen&#539;elor de curs valutar;
+- Trasabilitate complet&#259; de la comand&#259; p&#226;n&#259; la stocul final.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 1 &#8211; Crearea Comenzii de Achizi&#539;ie (Purchase <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Order)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Se creeaz&#259; o comand&#259; de achizi&#539;ie (PO) c&#259;tre furnizorul extern pentru articolele importate.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Purchasing &#8594; Purchase Orders</code></p>
+<p><strong>Impact:</strong>
+- Rezerv&#259; marfa &#238;n sistem.
+- Nu genereaz&#259; nicio not&#259; contabil&#259;.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 2 &#8211; Recep&#539;ia &#238;n Loca&#539;ia de Tranzit (Inventory <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Receipt)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Deoarece marfa este livrat&#259; &#238;n regim <strong>FOB</strong>, proprietatea se transfer&#259; la plecarea din &#539;ara de origine. Se efectueaz&#259; recep&#539;ia &#238;ntr-o loca&#539;ie virtual&#259;/intermediar&#259; denumit&#259; <strong>&#8222;Transit/In-Coming&#8221;</strong>.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Inventory &#8594; Receipts</code></p>
+<p><strong>Monografie contabil&#259; (automat&#259;):</strong>
+- <strong>327</strong> (M&#259;rfuri &#238;n curs de aprovizionare) = <strong>408</strong> (Furnizori &#8211; facturi nesosite)
+<strong>Suma:</strong> Valoarea total&#259; &#238;n valut&#259; convertit&#259; la cursul BNR din <strong>data recep&#539;iei</strong>.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 3 &#8211; &#206;nregistrarea Facturii de Marf&#259; (Vendor <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Bill)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Se &#238;nregistreaz&#259; factura comercial&#259; primit&#259; de la furnizor &#537;i se asociaz&#259; cu PO-ul creat la Pasul 1.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Accounting &#8594; Vendors &#8594; Bills</code></p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>408</strong> (Furnizori &#8211; facturi nesosite) = <strong>401.ext</strong> (Furnizori externi)</p>
+<p>Se &#238;nchide contul 408 &#537;i se stabile&#537;te datoria ferm&#259; pe contul 401.ext la <strong>cursul BNR din data emiterii facturii</strong>.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 4 &#8211; Plata Facturii &#537;i Diferen&#539;ele de Curs <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Valutar</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Se efectueaz&#259; plata facturii c&#259;tre furnizor (de obicei &#238;nainte de sosirea m&#259;rfii &#238;n vam&#259;).</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Accounting &#8594; Bank &#8594; Register Payment</code></p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>401.ext</strong> (Furnizori externi) = <strong>5124</strong> (Banca &#238;n valut&#259;)
+- <strong>665</strong> (Diferen&#539;e nefavorabile de curs) / <strong>765</strong> (Diferen&#539;e favorabile de curs)</p>
+<p><strong>Observa&#539;ie:</strong> Acesta este singurul moment &#238;n care se &#238;nregistreaz&#259; automat diferen&#539;ele de curs valutar.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 5 &#8211; &#206;nregistrarea DVI &#8211; Taxe &#537;i TVA (Journal <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Entry)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Dup&#259; sosirea m&#259;rfii &#238;n vam&#259; se &#238;nregistreaz&#259; manual datele din DVI.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Accounting &#8594; Journal Entries</code>
+<strong>Referin&#539;&#259;:</strong> MRN (Movement Reference Number) din DVI</p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>4426</strong> (TVA Deductibil) = <strong>446 / 401.Vama</strong> &#8212; suma TVA B00
+- <strong>371.tranzit</strong> (Taxe Vamale) = <strong>446 / 401.Vama</strong> &#8212; suma tax&#259; vamal&#259; A00</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 6 &#8211; Plata Datoriei c&#259;tre <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Vam&#259;</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Se efectueaz&#259; plata efectiv&#259; a taxelor vamale &#537;i a TVA-ului la import c&#259;tre organele vamale (stingerea datoriei create la Pasul 5).</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Accounting &#8594; Payments &#8594; Register Payment</code>
+(sau <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Accounting &#8594; Journal Entries</code> dac&#259; se face manual)</p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>401.Vama</strong> = <strong>5121</strong> (Banca &#238;n RON) &#8212; suma total&#259; (tax&#259; vamal&#259; A00 + TVA B00)</p>
+<p><strong>Observa&#539;ii:</strong>
+- Plata se face <strong>exclusiv &#238;n RON</strong>.
+- Nu genereaz&#259; diferen&#539;e de curs valutar.
+- Dup&#259; aceast&#259; plat&#259;, contul 401.Vama (sau 446) r&#259;m&#226;ne cu sold zero pentru respectivul DVI.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 7 &#8211; Repartizarea Costurilor Adi&#539;ionale (Landed <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Costs)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Se repartizeaz&#259; taxele vamale pl&#259;tite asupra m&#259;rfii aflate &#238;nc&#259; &#238;n tranzit.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Inventory &#8594; Operations &#8594; Landed Costs</code></p>
+<p><strong>Ac&#539;iune:</strong>
+Se selecteaz&#259; nota contabil&#259; din Pasul 5 &#537;i recep&#539;ia din Pasul 2.</p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>327</strong> (M&#259;rfuri &#238;n curs de aprovizionare) = <strong>371.tranzit</strong> (Cont clearing taxe) &#8212; suma tax&#259; vamal&#259; A00</p>
+<p><strong>Impact:</strong>
+Valoarea m&#259;rfii &#238;n tranzit cre&#537;te cu valoarea taxelor vamale (capitalizare &#238;n costul de achizi&#539;ie).</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pasul 8 &#8211; Transferul Final &#238;n Depozit (Internal <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Transfer)</span></h2>
+<p><strong>Ac&#539;iune:</strong>
+Dup&#259; finalizarea v&#259;muirii, se transfer&#259; marfa din loca&#539;ia de tranzit &#238;n depozitul fizic.</p>
+<p><strong>Modul:</strong>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Inventory &#8594; Internal Transfers</code> (din &#8222;Transit&#8221; &#238;n &#8222;WH/Stock&#8221;)</p>
+<p><strong>Monografie contabil&#259;:</strong>
+- <strong>371</strong> (M&#259;rfuri &#238;n depozit) = <strong>327</strong> (M&#259;rfuri &#238;n curs de aprovizionare)</p>
+<p><strong>Valoarea transferat&#259; include:</strong>
+Pre&#539; marf&#259; (valut&#259; la cursul BNR recep&#539;ie) + Taxe vamale A00.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Incoterms &#8211; Reguli interna&#539;ionale de livrare &#238;n comer&#539;ul <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">exterior</span></h2>
+<p>Prezentul capitol explic&#259; regulile <strong>Incoterms&#174; 2020</strong> (International Commercial Terms) emise de Camera Interna&#539;ional&#259; de Comer&#539; (ICC), care stabilesc clar <strong>repartizarea costurilor, riscurilor &#537;i responsabilit&#259;&#539;ilor</strong> &#238;ntre v&#226;nz&#259;tor &#537;i cump&#259;r&#259;tor &#238;n contractele interna&#539;ionale.</p>
+<p>Cunoa&#537;terea Incoterm-ului este esen&#539;ial&#259; pentru:
+- Momentul transferului propriet&#259;&#539;ii &#537;i riscului asupra m&#259;rfii;
+- Stabilirea momentului recep&#539;iei contabile &#238;n Odoo;
+- Calculul corect al landed costs;
+- Determinarea responsabilit&#259;&#539;ilor vamale &#537;i de transport.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Principalele Incoterms utilizate la import <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2020)</span></h2>
+<table class="table table-bordered" style="font-size:14px;">
+<thead>
+<tr>
+<th>Incoterm</th>
+<th>Denumire complet&#259;</th>
+<th>Momentul transferului riscului</th>
+<th>Transport principal (pe mare/aer)</th>
+<th>V&#259;muire export</th>
+<th>V&#259;muire import</th>
+<th>Asigurare</th>
+<th>Recomandat pentru importuri &#238;n Rom&#226;nia</th>
 </tr>
 </thead>
-<tbody valign="top">
-<tr><td><strong>EXW</strong></td>
-<td>Ex Works (La
-fabrica /
-depozitul
-vânzătorului)</td>
-<td>La preluarea
-mărfii de la
-sediul
-vânzătorului</td>
-<td>Cumpărător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Cumpărător</td>
-<td>Doar când
-ai
-logistică
-proprie în
-China</td>
+<tbody>
+<tr>
+<td><strong>EXW</strong></td>
+<td>Ex Works (La fabrica / depozitul v&#226;nz&#259;torului)</td>
+<td>La preluarea m&#259;rfii de la sediul v&#226;nz&#259;torului</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Doar c&#226;nd ai logistic&#259; proprie &#238;n China</td>
 </tr>
-<tr><td><strong>FCA</strong></td>
-<td>Free Carrier
-(Liber la
-transportator)</td>
-<td>Predare la
-transportator
-(de obicei
-depozit)</td>
-<td>Cumpărător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Cumpărător</td>
-<td>Foarte
-folosit
-(mai
-avantajos
-decât EXW)</td>
+<tr>
+<td><strong>FCA</strong></td>
+<td>Free Carrier (Liber la transportator)</td>
+<td>Predare la transportator (de obicei depozit)</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Foarte folosit (mai avantajos dec&#226;t EXW)</td>
 </tr>
-<tr><td><strong>FOB</strong></td>
-<td>Free On Board
-(Liber la
-bordul navei)</td>
-<td>După
-încărcarea pe
-navă (port de
-încărcare)</td>
-<td>Cumpărător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Cumpărător</td>
-<td><strong>Cel mai
-folosit la
-importuri
-maritime
-din
-China</strong></td>
+<tr>
+<td><strong>FOB</strong></td>
+<td>Free On Board (Liber la bordul navei)</td>
+<td>Dup&#259; &#238;nc&#259;rcarea pe nav&#259; (port de &#238;nc&#259;rcare)</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td><strong>Cel mai folosit la importuri maritime din China</strong></td>
 </tr>
-<tr><td><strong>CFR</strong></td>
-<td>Cost and
-Freight (Cost
-+ Freight)</td>
-<td>După
-încărcarea pe
-navă</td>
-<td>Vânzător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Cumpărător</td>
-<td>Bun când
-vrei ca
-vânzătorul
-să se
-ocupe de
-freight</td>
+<tr>
+<td><strong>CFR</strong></td>
+<td>Cost and Freight (Cost + Freight)</td>
+<td>Dup&#259; &#238;nc&#259;rcarea pe nav&#259;</td>
+<td>V&#226;nz&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Bun c&#226;nd vrei ca v&#226;nz&#259;torul s&#259; se ocupe de freight</td>
 </tr>
-<tr><td><strong>CIF</strong></td>
-<td>Cost,
-Insurance and
-Freight (Cost
-+ Asigurare +
-Freight)</td>
-<td>După
-încărcarea pe
-navă</td>
-<td>Vânzător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Vânzător
-(minim)</td>
-<td>Folosit
-când vrei
-asigurare
-inclusă de
-vânzător</td>
+<tr>
+<td><strong>CIF</strong></td>
+<td>Cost, Insurance and Freight (Cost + Asigurare + Freight)</td>
+<td>Dup&#259; &#238;nc&#259;rcarea pe nav&#259;</td>
+<td>V&#226;nz&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>V&#226;nz&#259;tor (minim)</td>
+<td>Folosit c&#226;nd vrei asigurare inclus&#259; de v&#226;nz&#259;tor</td>
 </tr>
-<tr><td><strong>DAP</strong></td>
-<td>Delivered at
-Place (Livrat
-la loc)</td>
-<td>La sosirea în
-locul convenit
-(ex: depozitul
-tău)</td>
-<td>Vânzător</td>
-<td>Vânzător</td>
-<td>Cumpărător</td>
-<td>Vânzător</td>
-<td>Bun pentru
-transport
-rutier /
-aerian</td>
+<tr>
+<td><strong>DAP</strong></td>
+<td>Delivered at Place (Livrat la loc)</td>
+<td>La sosirea &#238;n locul convenit (ex: depozitul t&#259;u)</td>
+<td>V&#226;nz&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td>Bun pentru transport rutier / aerian</td>
 </tr>
-<tr><td><strong>DDP</strong></td>
-<td>Delivered Duty
-Paid (Livrat
-cu taxe vamale
-plătite)</td>
-<td>La sosirea în
-depozitul
-cumpărătorului</td>
-<td>Vânzător</td>
-<td>Vânzător</td>
-<td><strong>Vânzător</strong></td>
-<td>Vânzător</td>
-<td>Vânzătorul
-plătește
-taxa
-vamală +
-TVA</td>
+<tr>
+<td><strong>DDP</strong></td>
+<td>Delivered Duty Paid (Livrat cu taxe vamale pl&#259;tite)</td>
+<td>La sosirea &#238;n depozitul cump&#259;r&#259;torului</td>
+<td>V&#226;nz&#259;tor</td>
+<td>V&#226;nz&#259;tor</td>
+<td><strong>V&#226;nz&#259;tor</strong></td>
+<td>V&#226;nz&#259;tor</td>
+<td>V&#226;nz&#259;torul pl&#259;te&#537;te taxa vamal&#259; + TVA</td>
 </tr>
 </tbody>
 </table>
-<div class="section" id="impactul-incoterm-ului-asupra-procedurii-odoo">
-<h3>Impactul Incoterm-ului asupra procedurii Odoo</h3>
-<table border="1" class="docutils">
-<colgroup>
-<col width="19%" />
-<col width="21%" />
-<col width="23%" />
-<col width="19%" />
-<col width="19%" />
-</colgroup>
-<thead valign="bottom">
-<tr><th class="head">Incoterm</th>
-<th class="head">Momentul
-recepției
-contabile
-(Pasul 2)</th>
-<th class="head">Cine plătește
-taxele vamale
-+ TVA</th>
-<th class="head">Landed
-Costs
-(Pasul 7)</th>
-<th class="head">Observații</th>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Impactul Incoterm-ului asupra procedurii Odoo</h3>
+<table class="table table-bordered" style="font-size:14px;">
+<thead>
+<tr>
+<th>Incoterm</th>
+<th>Momentul recep&#539;iei contabile (Pasul 2)</th>
+<th>Cine pl&#259;te&#537;te taxele vamale + TVA</th>
+<th>Landed Costs (Pasul 7)</th>
+<th>Observa&#539;ii</th>
 </tr>
 </thead>
-<tbody valign="top">
-<tr><td><strong>EXW</strong></td>
-<td>La preluarea
-de la
-furnizor</td>
-<td>Cumpărător</td>
-<td>Include
-transport
-China–RO +
-taxe</td>
-<td>Cel mai
-mare efort
-logistic</td>
+<tbody>
+<tr>
+<td><strong>EXW</strong></td>
+<td>La preluarea de la furnizor</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Include transport China&#8211;RO + taxe</td>
+<td>Cel mai mare efort logistic</td>
 </tr>
-<tr><td><strong>FCA</strong></td>
-<td>La predarea
-către
-transportator</td>
-<td>Cumpărător</td>
-<td>Include
-transport +
-taxe</td>
-<td>Recomandat
-în locul
-EXW</td>
+<tr>
+<td><strong>FCA</strong></td>
+<td>La predarea c&#259;tre transportator</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Include transport + taxe</td>
+<td>Recomandat &#238;n locul EXW</td>
 </tr>
-<tr><td><strong>FOB</strong></td>
-<td>La încărcarea
-pe navă (Bill
-of Lading)</td>
-<td>Cumpărător</td>
-<td>Include
-freight +
-taxe</td>
-<td><strong>Cel mai
-frecvent la
-importuri
-maritime</strong></td>
+<tr>
+<td><strong>FOB</strong></td>
+<td>La &#238;nc&#259;rcarea pe nav&#259; (Bill of Lading)</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Include freight + taxe</td>
+<td><strong>Cel mai frecvent la importuri maritime</strong></td>
 </tr>
-<tr><td><strong>CFR /
-CIF</strong></td>
-<td>La încărcarea
-pe navă</td>
-<td>Cumpărător</td>
-<td>Include
-doar taxe
-(freight
-deja plătit
-de
-vânzător)</td>
-<td>Freight
-inclus în
-preț</td>
+<tr>
+<td><strong>CFR / CIF</strong></td>
+<td>La &#238;nc&#259;rcarea pe nav&#259;</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Include doar taxe (freight deja pl&#259;tit de v&#226;nz&#259;tor)</td>
+<td>Freight inclus &#238;n pre&#539;</td>
 </tr>
-<tr><td><strong>DAP</strong></td>
-<td>La sosirea în
-România
-(depozit)</td>
-<td>Cumpărător</td>
-<td>Doar taxe
-vamale</td>
-<td>Riscul
-rămâne la
-vânzător
-până la
-graniță</td>
+<tr>
+<td><strong>DAP</strong></td>
+<td>La sosirea &#238;n Rom&#226;nia (depozit)</td>
+<td>Cump&#259;r&#259;tor</td>
+<td>Doar taxe vamale</td>
+<td>Riscul r&#259;m&#226;ne la v&#226;nz&#259;tor p&#226;n&#259; la grani&#539;&#259;</td>
 </tr>
-<tr><td><strong>DDP</strong></td>
-<td>La sosirea în
-depozitul tău</td>
-<td><strong>Vânzătorul</strong></td>
-<td>Nu se fac
-landed
-costs
-pentru taxe</td>
-<td>Cel mai
-simplu
-pentru
-cumpărător</td>
+<tr>
+<td><strong>DDP</strong></td>
+<td>La sosirea &#238;n depozitul t&#259;u</td>
+<td><strong>V&#226;nz&#259;torul</strong></td>
+<td>Nu se fac landed costs pentru taxe</td>
+<td>Cel mai simplu pentru cump&#259;r&#259;tor</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section" id="recomandarea-pentru-importuri-din-china-2026">
-<h3>Recomandarea pentru importuri din China (2026)</h3>
-<ul class="simple">
-<li><strong>Cel mai folosit:</strong> <strong>FOB</strong> (echilibru bun între preț și control).</li>
-<li><strong>Cel mai avantajos logistic:</strong> <strong>FCA</strong> (mai modern și mai sigur decât
-FOB).</li>
-<li><strong>Cel mai simplu (dar mai scump):</strong> <strong>DDP</strong> (vânzătorul se ocupă de
-tot, inclusiv vamă).</li>
-<li><strong>De evitat dacă nu ai experiență:</strong> <strong>EXW</strong> (prea multe
-responsabilități pe tine încă din China).</li>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Recomandarea pentru importuri din China (2026)</h3>
+<ul>
+<li><strong>Cel mai folosit:</strong> <strong>FOB</strong> (echilibru bun &#238;ntre pre&#539; &#537;i control).</li>
+<li><strong>Cel mai avantajos logistic:</strong> <strong>FCA</strong> (mai modern &#537;i mai sigur dec&#226;t FOB).</li>
+<li><strong>Cel mai simplu (dar mai scump):</strong> <strong>DDP</strong> (v&#226;nz&#259;torul se ocup&#259; de tot, inclusiv vam&#259;).</li>
+<li><strong>De evitat dac&#259; nu ai experien&#539;&#259;:</strong> <strong>EXW</strong> (prea multe responsabilit&#259;&#539;i pe tine &#238;nc&#259; din China).</li>
 </ul>
-<p><strong>Notă importantă:</strong> Incoterm-ul trebuie menționat explicit în comanda
-de achiziție (PO) și în factura furnizor. El determină direct modul în
-care se face recepția în Odoo și care costuri intră în landed costs.</p>
+<p><strong>Not&#259; important&#259;:</strong>
+Incoterm-ul trebuie men&#539;ionat explicit &#238;n comanda de achizi&#539;ie (PO) &#537;i &#238;n factura furnizor. El determin&#259; direct modul &#238;n care se face recep&#539;ia &#238;n Odoo &#537;i care costuri intr&#259; &#238;n landed costs.</p>
 </div>
 </div>
+
+<div class="row text-center mt-4 mb-1 g-3">
+  <div class="col-md-6">
+    <div class="border rounded-3 px-4 py-2 h-100">
+      <img src="https://www.terrabit.ro/theme_terrabit/apps-count.svg" width="140" height="44" alt="800+" loading="lazy" style="display:block;margin:-4px auto;border:none;"/>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Modules published on Odoo Apps</div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="border rounded-3 px-4 py-2 h-100">
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
+    </div>
+  </div>
 </div>
-<div class="section" id="bug-tracker">
-<h1>Bug Tracker</h1>
-<p>Bugs are tracked on <a class="reference external" href="https://www.terrabit.ro/helpdesk">Terrabit Issues</a>.
-In case of trouble, please check there if your issue has already been reported.</p>
-<p>Do not contact contributors directly about support or help with technical issues.</p>
+
+
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+     the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
+     advantage of building modules that simply work.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
+  <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
-<div class="section" id="credits">
-<h1>Credits</h1>
-<div class="section" id="authors">
-<h2>Authors</h2>
-<ul class="simple">
-<li>Terrabit</li>
-</ul>
+
+
+<section class="rounded-4 p-4 mb-3 border">
+  <h2 class="text-center fw-bold mb-1" style="color:#212529;font-size:24px;border:none;">More apps by Terrabit</h2>
+  <p class="text-center mb-4" style="color:#3d4752;">Other modules from the same publisher, built to work together.
+    <a href="https://apps.odoo.com/apps/browse?author=Terrabit" target="_blank" rel="noopener"
+       class="fw-semibold" style="color:#006F42;">All apps &rarr;</a></p>
+  <div class="row g-3">
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_account_bank_statement_import_mt940_bt" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">MB</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_account_bank_statement_import_mt940_bt/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">MT940 BT Format Bank Statements Import</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Romania - Import bank statements from BT</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_account_bank_statement_import_mt940_cec" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">CB</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_account_bank_statement_import_mt940_cec/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">CEC Bank MT940 Statement Import</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">CEC Bank MT940 Statement Import</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_account_bank_statement_import_mt940_revolut" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RM</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_account_bank_statement_import_mt940_revolut/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Revolut MT940 Statement Import</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Romania - Import bank statements from Revolut</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_account_sequence" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RC</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_account_sequence/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Romania - Cash Journal Numbering</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Romania - Cash Sequence</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_balance_confirmation" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RB</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_balance_confirmation/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Romania - Balance confirmation</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Generate balance confirmation for partners</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_cash_register" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RC</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_cash_register/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Romania - Cash Register</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Romania - Cash Register</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_edi_check" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RE</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_edi_check/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Romania - EDI data check and queue Obsolete</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Romania - EDI data check and queue Obsolete</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/18.0/l10n_ro_edi_ubl_sale_store" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RE</span>
+              <img src="https://apps.odoocdn.com/apps/assets/18.0/l10n_ro_edi_ubl_sale_store/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Romania - e-Factura for Store Sales</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Localization</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Sale from store</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 </div>
-<div class="section" id="contributors">
-<h2>Contributors</h2>
-<ul class="simple">
-<li><a class="reference external" href="https://www.terrabit.ro">Terrabit</a>:<ul>
-<li>Dorin Hongu &lt;<a class="reference external" href="mailto:dhongu&#64;gmail.com">dhongu&#64;gmail.com</a>&gt;</li>
-</ul>
-</li>
-</ul>
-<p>Do not contact contributors directly about support or help with
-technical issues.</p>
-</div>
-<div class="section" id="maintainers">
-<h2>Maintainers</h2>
-<p>This module is part of the <a class="reference external" href="https://github.com/dhongu/l10n-romania/tree/18.0/terrabit_dvi">dhongu/l10n-romania</a> project on GitHub.</p>
-<p>You are welcome to contribute.</p>
-</div>
-</div>
-</div>
-</body>
-</html>
