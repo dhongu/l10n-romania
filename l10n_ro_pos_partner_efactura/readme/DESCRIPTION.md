@@ -31,3 +31,5 @@ typing the CUI in the *Tax ID* of the customer form, as in the back office.
 **The receipt stays a receipt.** Choosing a company as the customer does not tick the invoice: in
 Romania the fiscal receipt settles the sale on its own, and the invoice is issued only when the
 customer asks for it.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).
