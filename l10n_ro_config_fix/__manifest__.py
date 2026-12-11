@@ -7,7 +7,7 @@
     "license": "AGPL-3",
     "countries": ["ro"],
     "consultant_sheet": "full",
-    "version": "19.0.0.0.6",
+    "version": "19.0.0.0.7",
     "author": "Terrabit",
     "website": "https://www.terrabit.ro",
     "category": "Localization",

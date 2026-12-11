@@ -1,0 +1,386 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ro_stock_account_store
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 11:50+0000\n"
+"PO-Revision-Date: 2026-12-11 11:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "%(ref)s - Store revaluation"
+msgstr "%(ref)s - Reevaluare magazin"
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+msgid "%(ref)s - Store valuation"
+msgstr "%(ref)s - Evaluare magazin"
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "A store revaluation with a journal entry cannot be deleted."
+msgstr ""
+"O reevaluare de magazin care are o notă contabilă nu poate fi ștearsă."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_sale_amount
+msgid "Booked sale value, VAT included."
+msgstr "Valoarea de vânzare înregistrată, cu TVA inclus."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__user_id
+msgid "Changed by"
+msgstr "Modificat de"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__date
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Date"
+msgstr "Dată"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__datetime
+msgid "Datetime"
+msgstr "Dată și oră"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template_attribute_value__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template_attribute_value__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_stock_location
+msgid "Inventory Locations"
+msgstr "Locații inventar"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__account_move_id
+msgid "Journal Entry"
+msgstr "Notă contabilă"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__markup_amount
+msgid "Markup Difference"
+msgstr "Diferență de adaos"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_price
+msgid "New Sale Price"
+msgstr "Preț nou de vânzare"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_sale_amount
+msgid "New Sale Value"
+msgstr "Valoare nouă de vânzare"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_tax_amount
+msgid "New Uneligible VAT"
+msgstr "TVA neexigibilă nouă"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_price
+msgid "Old Sale Price"
+msgstr "Preț vânzare vechi"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_sale_amount
+msgid "Old Sale Value"
+msgstr "Valoare veche de vânzare"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_tax_amount
+msgid "Old Uneligible VAT"
+msgstr "TVA neexigibilă veche"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__origin_move_id
+msgid "Origin Move"
+msgstr "Mișcare de origine"
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"Please define a 'Store Markup Account' on the product category '%(categ)s'."
+msgstr ""
+"Definiți un „Cont de adaos comercial magazin” pe categoria de produs "
+"„%(categ)s”."
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"Please define the 'Not Eligible Tax Account' on the company %(company)s."
+msgstr "Definiți „Contul de taxă neexigibilă” pe compania %(company)s."
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "Please define the stock journal on the company %(company)s."
+msgstr "Definiți jurnalul de stoc pe compania %(company)s."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_template
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__product_id
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Product"
+msgstr "Produs"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_category
+msgid "Product Category"
+msgstr "Categorie produs"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr "Valoare atribut șablon produs"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__quantity
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_sale_amount
+msgid "Quantity x new sale price, VAT included."
+msgstr "Cantitate x preț nou de vânzare, cu TVA inclus."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__origin_move_id
+msgid ""
+"Return that brought the stock back to the store price at another price."
+msgstr "Retur care a readus stocul la prețul magazinului, la un alt preț."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__l10n_ro_merchandise_type
+msgid "Romania - Merchandise type"
+msgstr "România - Tip de marfă"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_markup_account_id
+msgid "Romania - Store Markup Account"
+msgstr "România - Cont de adaos comercial magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_l10n_ro_store_revaluation
+msgid "Romania - Store Revaluation"
+msgstr "România - Reevaluare magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_uneligible_tax_account_id
+msgid "Romania - Store Uneligible VAT Account"
+msgstr "România - Cont de TVA neexigibilă magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__sale_amount
+msgid "Sale Value Difference"
+msgstr "Diferență de valoare de vânzare"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_stock_move
+msgid "Stock Move"
+msgstr "Mișcare stoc"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__location_id
+#: model:ir.model.fields.selection,name:l10n_ro_stock_account_store.selection__stock_location__l10n_ro_merchandise_type__store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Store"
+msgstr "Magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_location_search_store
+msgid "Store (sale price)"
+msgstr "Magazin (preț de vânzare)"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_account_move_id
+msgid "Store Journal Entry"
+msgstr "Notă contabilă magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_markup_amount
+msgid "Store Markup"
+msgstr "Adaos comercial magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.actions.act_window,name:l10n_ro_stock_account_store.action_store_revaluation
+#: model:ir.ui.menu,name:l10n_ro_stock_account_store.menu_store_revaluation
+msgid "Store Revaluations"
+msgstr "Reevaluări magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_sale_amount
+msgid "Store Sale Amount"
+msgstr "Valoare de vânzare magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_tax_amount
+msgid "Store Uneligible VAT"
+msgstr "TVA neexigibilă magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_move_form_store
+msgid "Store Valuation"
+msgstr "Evaluare magazin"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_stock_location__l10n_ro_merchandise_type
+msgid ""
+"Store: the goods in this location are kept at sale price, with the trade "
+"markup (378) and the uneligible VAT (4428)."
+msgstr ""
+"Magazin: mărfurile din această locație sunt ținute la preț de vânzare, cu "
+"adaosul comercial (378) și TVA neexigibilă (4428)."
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"The new sale price without VAT of %(product)s (%(price)s) is below its unit "
+"cost (%(cost)s) in the store %(store)s. A price cut below cost is not booked"
+" as a store revaluation: use the impairment procedure (6814 = 397)."
+msgstr ""
+"Noul preț de vânzare fără TVA al produsului %(product)s (%(price)s) este sub"
+" costul unitar (%(cost)s) în magazinul %(store)s. O reducere de preț sub "
+"cost nu se înregistrează ca reevaluare de magazin: folosiți procedura de "
+"depreciere (6814 = 397)."
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"The sale price of %(product)s cannot be changed on %(date)s: the period is "
+"locked, and the stock of the store %(store)s would need a revaluation entry "
+"on that date."
+msgstr ""
+"Prețul de vânzare al produsului %(product)s nu poate fi modificat la "
+"%(date)s: perioada este blocată, iar stocul magazinului %(store)s ar "
+"necesita o notă de reevaluare la acea dată."
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_move_tree_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_list
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_markup_account_id
+msgid ""
+"Trade markup account (378) used when the goods enter or leave a location "
+"valued at sale price (store)."
+msgstr ""
+"Contul de adaos comercial (378) folosit când mărfurile intră sau ies dintr-o"
+" locație evaluată la preț de vânzare (magazin)."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_uneligible_tax_account_id
+msgid ""
+"Uneligible VAT account (4428) for the goods kept at sale price. Use a "
+"dedicated analytic account (e.g. 4428.02) to keep it apart from the VAT on "
+"payment. If empty, the Not Eligible Tax Account of the company is used."
+msgstr ""
+"Contul de TVA neexigibilă (4428) pentru mărfurile ținute la preț de vânzare."
+" Folosiți un cont analitic dedicat (de ex. 4428.02) pentru a-l separa de TVA"
+" la încasare. Dacă este gol, se folosește contul de taxă neexigibilă al "
+"companiei."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_price
+msgid ""
+"Unit sale price, without VAT, at which the stock was booked before the "
+"revaluation."
+msgstr ""
+"Prețul unitar de vânzare, fără TVA, la care a fost înregistrat stocul "
+"înainte de reevaluare."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_price
+msgid "Unit sale price, without VAT."
+msgstr "Prețul unitar de vânzare, fără TVA."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__tax_amount
+msgid "VAT Difference"
+msgstr "Diferență TVA"
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_sale_amount
+msgid ""
+"Value at sale price, VAT included, with which the goods entered or left the "
+"store."
+msgstr ""
+"Valoarea la preț de vânzare, cu TVA inclus, cu care mărfurile au intrat în "
+"magazin sau au ieșit din el."
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields.selection,name:l10n_ro_stock_account_store.selection__stock_location__l10n_ro_merchandise_type__warehouse
+msgid "Warehouse"
+msgstr "Depozit"

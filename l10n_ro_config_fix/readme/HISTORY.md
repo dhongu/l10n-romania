@@ -1,3 +1,7 @@
+## 19.0.0.0.7 (2026-12-11)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.0.6 (2026-12-04)
 
 **Added**
