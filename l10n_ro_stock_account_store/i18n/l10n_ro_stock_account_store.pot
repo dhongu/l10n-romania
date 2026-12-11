@@ -1,0 +1,363 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ro_stock_account_store
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 11:50+0000\n"
+"PO-Revision-Date: 2026-12-11 11:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "%(ref)s - Store revaluation"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+msgid "%(ref)s - Store valuation"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "A store revaluation with a journal entry cannot be deleted."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_sale_amount
+msgid "Booked sale value, VAT included."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__user_id
+msgid "Changed by"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__date
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Date"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__datetime
+msgid "Datetime"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template_attribute_value__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_template_attribute_value__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_stock_location
+msgid "Inventory Locations"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__account_move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__markup_amount
+msgid "Markup Difference"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_price
+msgid "New Sale Price"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_sale_amount
+msgid "New Sale Value"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_tax_amount
+msgid "New Uneligible VAT"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_price
+msgid "Old Sale Price"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_sale_amount
+msgid "Old Sale Value"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_tax_amount
+msgid "Old Uneligible VAT"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__origin_move_id
+msgid "Origin Move"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"Please define a 'Store Markup Account' on the product category '%(categ)s'."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/stock_move.py:0
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"Please define the 'Not Eligible Tax Account' on the company %(company)s."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid "Please define the stock journal on the company %(company)s."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_template
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__product_id
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Product"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_sale_amount
+msgid "Quantity x new sale price, VAT included."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__origin_move_id
+msgid ""
+"Return that brought the stock back to the store price at another price."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_location__l10n_ro_merchandise_type
+msgid "Romania - Merchandise type"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_markup_account_id
+msgid "Romania - Store Markup Account"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_l10n_ro_store_revaluation
+msgid "Romania - Store Revaluation"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_uneligible_tax_account_id
+msgid "Romania - Store Uneligible VAT Account"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__sale_amount
+msgid "Sale Value Difference"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model,name:l10n_ro_stock_account_store.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__location_id
+#: model:ir.model.fields.selection,name:l10n_ro_stock_account_store.selection__stock_location__l10n_ro_merchandise_type__store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_search
+msgid "Store"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_location_search_store
+msgid "Store (sale price)"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_account_move_id
+msgid "Store Journal Entry"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_markup_amount
+msgid "Store Markup"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.actions.act_window,name:l10n_ro_stock_account_store.action_store_revaluation
+#: model:ir.ui.menu,name:l10n_ro_stock_account_store.menu_store_revaluation
+msgid "Store Revaluations"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_sale_amount
+msgid "Store Sale Amount"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_tax_amount
+msgid "Store Uneligible VAT"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_move_form_store
+msgid "Store Valuation"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_stock_location__l10n_ro_merchandise_type
+msgid ""
+"Store: the goods in this location are kept at sale price, with the trade "
+"markup (378) and the uneligible VAT (4428)."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"The new sale price without VAT of %(product)s (%(price)s) is below its unit "
+"cost (%(cost)s) in the store %(store)s. A price cut below cost is not booked"
+" as a store revaluation: use the impairment procedure (6814 = 397)."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_store/models/store_revaluation.py:0
+msgid ""
+"The sale price of %(product)s cannot be changed on %(date)s: the period is "
+"locked, and the stock of the store %(store)s would need a revaluation entry "
+"on that date."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_move_tree_store
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_store.view_store_revaluation_list
+msgid "Total"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_markup_account_id
+msgid ""
+"Trade markup account (378) used when the goods enter or leave a location "
+"valued at sale price (store)."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_product_category__l10n_ro_property_store_uneligible_tax_account_id
+msgid ""
+"Uneligible VAT account (4428) for the goods kept at sale price. Use a "
+"dedicated analytic account (e.g. 4428.02) to keep it apart from the VAT on "
+"payment. If empty, the Not Eligible Tax Account of the company is used."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__old_price
+msgid ""
+"Unit sale price, without VAT, at which the stock was booked before the "
+"revaluation."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__new_price
+msgid "Unit sale price, without VAT."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_store.field_l10n_ro_store_revaluation__tax_amount
+msgid "VAT Difference"
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields,help:l10n_ro_stock_account_store.field_stock_move__l10n_ro_store_sale_amount
+msgid ""
+"Value at sale price, VAT included, with which the goods entered or left the "
+"store."
+msgstr ""
+
+#. module: l10n_ro_stock_account_store
+#: model:ir.model.fields.selection,name:l10n_ro_stock_account_store.selection__stock_location__l10n_ro_merchandise_type__warehouse
+msgid "Warehouse"
+msgstr ""

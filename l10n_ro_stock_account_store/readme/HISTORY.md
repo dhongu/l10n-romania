@@ -1,3 +1,7 @@
+## 19.0.1.1.2 (2026-12-11)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.1 (2026-10-22)
 
 - Odoo Apps banner title: *Stock Accounting Store* (was *Retail Store Stock Accounting*), the same as the module name.

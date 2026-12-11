@@ -1,0 +1,57 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ro_message_spv_self_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 11:50+0000\n"
+"PO-Revision-Date: 2026-12-11 11:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_self_billing.field_account_journal__display_name
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_self_billing.field_l10n_ro_message_spv__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_self_billing.field_account_journal__id
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_self_billing.field_l10n_ro_message_spv__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model,name:l10n_ro_message_spv_self_billing.model_account_journal
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model,name:l10n_ro_message_spv_self_billing.model_l10n_ro_message_spv
+msgid "Message SPV"
+msgstr "Mesaj SPV"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_self_billing.field_account_journal__l10n_ro_spv_number_from_message
+msgid "Number from SPV message"
+msgstr "Număr din mesajul SPV"
+
+#. module: l10n_ro_message_spv_self_billing
+#: model:ir.model.fields,help:l10n_ro_message_spv_self_billing.field_account_journal__l10n_ro_spv_number_from_message
+msgid ""
+"Take the document number from the reference of the matched SPV message "
+"instead of the journal sequence. Meant for a dedicated self-billing journal:"
+" the customer issues the invoice in our name, so the legal number is the one"
+" they allocated, not ours."
+msgstr ""
+"Preia numărul documentului din referința mesajului SPV asociat, în loc de "
+"secvența jurnalului. Este destinat unui jurnal dedicat de autofacturare: "
+"clientul emite factura în numele nostru, deci numărul legal este cel alocat "
+"de el, nu al nostru."
