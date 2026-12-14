@@ -47,7 +47,7 @@ addon | version | maintainers | summary
 [l10n_ro_partner_autocomplete](l10n_ro_partner_autocomplete/) | 19.0.1.5.1 |  | Partner autocomplete answers a Romanian CUI from ANAF and an EU VAT number from VIES, without IAP credits
 [l10n_ro_partner_create_by_vat_button](l10n_ro_partner_create_by_vat_button/) | 19.0.1.1.13 |  | Partner Create by VAT Button
 [l10n_ro_partner_create_by_vat_openapi](l10n_ro_partner_create_by_vat_openapi/) | 19.0.1.0.6 |  | Romania - Partner Create by VAT from OpenAPI
-[l10n_ro_picking_report](l10n_ro_picking_report/) | 19.0.2.0.2 |  | Rapoarte: NIR, aviz, bon consum
+[l10n_ro_picking_report](l10n_ro_picking_report/) | 19.0.2.0.3 |  | Rapoarte: NIR, aviz, bon consum
 [l10n_ro_pos_partner_efactura](l10n_ro_pos_partner_efactura/) | 19.0.1.1.2 |  | Customer by CUI from ANAF at the till, with the data e-Factura (SPV) needs
 [l10n_ro_report_common](l10n_ro_report_common/) | 19.0.1.1.3 | <a href='https://github.com/dhongu'><img src='https://github.com/dhongu.png' width='32' height='32' style='border-radius:50%;' alt='dhongu'/></a> | Common building blocks for Romanian printed reports: company bank accounts, company identification header and amounts in words
 [l10n_ro_sale_order_report](l10n_ro_sale_order_report/) | 19.0.1.0.14 |  | Formular Factura Proformae

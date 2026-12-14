@@ -1,3 +1,13 @@
+## 19.0.2.0.3 (2026-12-14)
+
+- A validated transfer prints every product that was moved, including products added by scanning
+  in the Barcode app. Such a product has no demand, and the internal transfer note, the receptions
+  and the delivery with price left it out of the lines and of the total, so the validated document
+  could come out empty.
+- The delegate of the transfer is printed under *Signature reception > Name* on the internal
+  transfer note (instead of the destination location's user) and under *Name* on the consume
+  voucher.
+
 ## 19.0.2.0.2 (2026-10-22)
 
 - Listed on Odoo Apps as *Romania - Stock Picking Reports* (was *Romania - Terrabit - Picking Reports*). The technical name `l10n_ro_picking_report` does not change.
