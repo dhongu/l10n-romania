@@ -7,5 +7,6 @@
     "Company ID block with bank accounts",
     "RON amounts in words in proper Romanian",
     "No Python: importable on Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_antet_raport.png", "crop": [0, 0, 771]}
 }
