@@ -7,5 +7,6 @@
     "NIR cu TVA, fără TVA sau cu preț de vânzare",
     "Aviz de însoțire, livrare, bon de consum",
     "Fără Python: se importă pe Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/07_nir_pret_vanzare.png", "crop": [0, 0, 1000]}
 }

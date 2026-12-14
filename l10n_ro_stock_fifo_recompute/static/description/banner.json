@@ -7,5 +7,6 @@
     "Recalculare FIFO cronologică pe locație",
     "Rulare de probă, cu control pe conturi",
     "Notă de corecție: cont original sau 1174"
-  ]
+  ],
+  "screenshot": {"file": "static/description/08_nota_corectie.png", "crop": [0, 0, 903]}
 }

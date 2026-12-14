@@ -6,5 +6,6 @@
     "Kanban cards and list with side panel",
     "Invoice shown from the XML, with its lines",
     "Create, accept or reject from the panel"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_document_totaluri.png", "crop": [0, 0, 929]}
 }

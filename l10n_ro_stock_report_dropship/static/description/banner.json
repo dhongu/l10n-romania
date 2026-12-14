@@ -6,5 +6,6 @@
     "Includes supplier to customer moves",
     "Includes dropship returns",
     "Products with only dropship are listed"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_pdf_fisa_dropship.png", "crop": [0, 0, 758]}
 }

@@ -8,5 +8,6 @@
     "Kanban cards and list with side panel",
     "Invoice drawn from its XML, with the lines",
     "Works on Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/01_vedere_impartita.png", "crop": [0, 0, 628]}
 }
