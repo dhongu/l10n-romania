@@ -23,7 +23,8 @@ Romania - Stock Picking Reports
 |badge1| |badge2| |badge3|
 
    - Reports for Reception, Delivery and Internal Transfer
-   - Referinta din comanda de achizitie este copiata in NIR si factura
+   - Referinta furnizorului din comanda de achizitie devine documentul
+     sursa al receptiei si apare pe NIR la "conform documentului nr."
    - Option in settings (Romania) for printing taxes on reception
    - Option in settings (Romania) for printing banks on reports
    - Livrarile marcate ca aviz (``l10n_ro_notice``) se tiparesc cu
@@ -52,6 +53,10 @@ Changelog
 - The delegate of the transfer is printed under *Signature reception >
   Name* on the internal transfer note (instead of the destination
   location's user) and under *Name* on the consume voucher.
+- Romanian labels on the printed documents: *Semnătura de recepție* (was
+  missing the ă), *Locație de plecare* for the source location block
+  (was a second *Sursa*) and *Comisia de recepție* written with ț (comma
+  below).
 
 19.0.2.0.2 (2026-10-22)
 -----------------------

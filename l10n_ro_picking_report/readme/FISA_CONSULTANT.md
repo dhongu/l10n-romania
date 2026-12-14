@@ -72,7 +72,7 @@ Date minime pentru demo:
    ![Locația de gestiune, cu Pricelist și Manager adăugate de modul](screenshots/01_locatie_pret_vanzare.png)
 
 4. **Coloanele de taxe de pe NIR** și **conturile bancare de pe documentele de stoc** se comandă din **Inventar → Configurare → Setări → Documente de stoc (România)**, cu bifele *Afișare TVA în NIR* și *Afișare bănci în rapoartele de stoc* (ambele implicit **active**, per companie). Dacă vreți NIR fără taxe pentru un singur document, folosiți raportul dedicat **Recepie fără tva** (denumirea conține o greșeală de tipar în traducere, de corectat în `i18n/ro.po`), nu comutatorul global.
-5. **Completați Referința furnizorului pe comanda de achiziție.** Modulul suprascrie documentul sursă al recepției cu referința furnizorului (`models/purchase.py`); dacă aceasta e goală, recepția rămâne fără document sursă, iar pe NIR rubrica legală **„conform documentului nr. ______"** iese necompletată. Referința furnizorului — numărul facturii sau al avizului — este cea care ajunge acolo, nu numărul comenzii de achiziție.
+5. **Completați Referința furnizorului pe comanda de achiziție.** Modulul suprascrie documentul sursă al recepției cu referința furnizorului (`models/purchase.py`). Dacă aceasta e goală, se ia **Documentul sursă al comenzii de achiziție**: gol la comenzile create manual — atunci rubrica legală **„conform documentului nr. ______"** de pe NIR iese necompletată —, iar la comenzile generate automat, numărul regulii de reaprovizionare sau al comenzii de vânzare, care nu e un document al furnizorului. Referința furnizorului — numărul facturii sau al avizului — este cea care ajunge acolo, nu numărul comenzii de achiziție.
 6. Pentru recepțiile în **unități de ambalare** (cutii, baxuri, paleți), verificați parametrul de sistem `stock.propagate_uom`. Pe `1`, mișcarea de stoc păstrează unitatea de pe comanda de achiziție (cutia); implicit (`0`), Odoo o convertește în unitatea de referință a produsului (kg). Parametrul **schimbă felul în care se citesc cifrele de pe NIR** — vezi Pasul 6.
 7. Emiteți o comandă de achiziție de test și validați recepția, ca să aveți un document pe care să verificați toate cele trei variante de NIR.
 
@@ -84,7 +84,7 @@ Recepția vine din comanda de achiziție: **Achiziții → Comenzi → Comenzi d
 
 Completați-le **înainte** de validare și apăsați **Validare**. Butonul de tipărire apare doar pe transferurile în stare *Efectuat*.
 
-⚠️ Pe o **recepție**, cele două câmpuri rămân evidență internă: NIR-ul nu are rubrici de delegat și de mijloc de transport. Ele se tipăresc pe **aviz/livrare** (Pasul 7). Completați-le totuși pe recepție dacă documentul furnizorului le menționează — sunt utile la control și rămân pe transfer.
+⚠️ Pe o **recepție**, cele două câmpuri rămân evidență internă: NIR-ul nu are rubrici de delegat și de mijloc de transport. Delegatul și mijlocul de transport se tipăresc pe **aviz/livrare** (Pasul 7); delegatul singur apare și pe **bonul de consum** (Pasul 8) și pe **nota de transfer** (Pasul 9). Completați-le totuși pe recepție dacă documentul furnizorului le menționează — sunt utile la control și rămân pe transfer.
 
 ![Recepția validată, cu Delegat și Mijloc transport completate](screenshots/02_receptie_delegat.png)
 
@@ -96,6 +96,8 @@ Pe transferul validat există **două** căi de tipărire, iar distincția conte
 - roata dințată **⚙** din breadcrumb, submeniul **Tipăriți**, listează toate rapoartele disponibile pe transfer și lasă alegerea operatorului. Cele șapte ale modulului sunt: **Aviz**, **Aviz cu preț**, **Bon de Consum**, **Recepție (NIR)**, **Recepie fără tva**, **Recepție cu preț de vânzare** și **Notă de Transfer**. Deasupra lor apar rapoartele standard din Odoo (Operații ridicare, Tipărire Livrare, Borderou de returnare, Etichete).
 
 Varianta de NIR **cu preț de vânzare** nu se obține niciodată prin butonul automat: el o alege doar pentru locațiile marcate ca magazin, iar indicatorul respectiv este dezactivat în modul. Deci pentru NIR-ul cu preț de vânzare folosiți întotdeauna submeniul.
+
+**Ce rânduri apar pe un transfer validat.** NIR-urile (Pașii 3–5), avizul cu preț (Pasul 7) și nota de transfer (Pasul 9) listează pe un transfer *Efectuat* **toate mișcările efectuate**, iar totalul le adună pe aceleași. Intră aici și produsele adăugate prin **scanare în aplicația Cod de bare**: o asemenea linie nu are cantitate cerută (coloana **Necesar** e 0,00 în tabul *Operații*), dar mișcarea e efectuată, deci produsul apare pe document și în total. Până în 19.0.2.0.2, rapoartele păstrau doar mișcările cu cantitate cerută, așa că un transfer făcut numai prin scanare se tipărea **gol**, cu total 0,00. Mișcările anulate nu apar.
 
 ![Submeniul Tipăriți din roata dințată, cu cele șapte rapoarte ale modulului](screenshots/03_meniu_tiparire.png)
 
@@ -115,7 +117,7 @@ Aceeași notă de recepție, fără coloanele **Taxe** și **Valoare cu TVA** ș
 
 **Verificați** că totalul e identic cu totalul fără taxe de pe NIR-ul complet — este același calcul, doar cu mai puține coloane afișate.
 
-![NIR fără coloanele de taxe](screenshots/05_nir_fara_taxe.png)
+![NIR-ul fără taxe: doar Produs, Cantitate, Preț unitar și Valoare, cu un singur total, egal cu totalul fără taxe de pe NIR-ul complet](screenshots/05_nir_fara_taxe.png)
 
 ### Pasul 5 — NIR cu preț de vânzare
 
@@ -152,7 +154,7 @@ Validați recepția ca la Pasul 1.
 
 ### Pasul 7 — Avizul de însoțire a mărfii (cod 14-3-6A)
 
-Livrarea bifată ca **aviz** se tipărește cu titlul **Aviz de însoțire a mărfii** în loc de „Livrare"; restul documentului rămâne același. Raportul **Aviz cu preț** adaugă coloanele de preț și valoare. Rubricile **Delegat** și **Mijloc de transport** completate la Pasul 1 se tipăresc pe **ambele** variante de aviz — și pe cea simplă, cea pe care o alege butonul automat — și sunt singurele documente ale modulului care le poartă.
+Livrarea bifată ca **aviz** se tipărește cu titlul **Aviz de însoțire a mărfii** în loc de „Livrare"; restul documentului rămâne același. Raportul **Aviz cu preț** adaugă coloanele de preț și valoare. Rubricile **Delegat** și **Mijloc de transport** completate la Pasul 1 se tipăresc pe **ambele** variante de aviz — și pe cea simplă, cea pe care o alege butonul automat. Avizul este singurul document al modulului cu **mijlocul de transport**; **delegatul** apare și pe bonul de consum (Pasul 8) și pe nota de transfer (Pasul 9), la semnătura de primire.
 
 Pe livrările **fără comandă de vânzare** — aviz simplu, custodie, consignație — prețul nu poate veni de pe o linie de comandă, așa că raportul îl ia din **lista de prețuri a partenerului**, iar dacă nu găsește acolo, din **prețul de listă** al produsului.
 
@@ -162,7 +164,7 @@ Pe livrările **fără comandă de vânzare** — aviz simplu, custodie, consign
 
 ### Pasul 8 — Bonul de consum (cod 14-3-4A)
 
-Pentru eliberarea materialelor din magazie. Documentul poartă titlul **Bon de consum**, numărul și data transferului, blocul sursă / locație de plecare / locație de destinație, tabelul **Produs · Cantitate · Preț unitar · Valoare**, totalul fără taxe și rubrica de semnătură.
+Pentru eliberarea materialelor din magazie. Documentul poartă titlul **Bon de consum**, numărul și data transferului, blocul sursă / locație de plecare / locație de destinație, tabelul **Produs · Cantitate · Preț unitar · Valoare**, totalul fără taxe și rubrica de semnătură. Dacă transferul are **Delegat** (completat pe transfer, ca la Pasul 1), numele lui se tipărește la **Nume**, în blocul de semnătură cu antetul **„Comisia de recepție”** — ține locul Primitorului din 14-3-4A, fără eticheta acestuia; fără delegat, rândul rămâne gol, de completat de mână.
 
 ⚠️ **Prețul de pe bonul de consum este valoarea de stoc a mișcării împărțită la cantitate** (`move.value`) — nu vine nici din comanda de vânzare, nici din vreo listă de prețuri. Fără o sursă care să scrie în `move.value`, coloana rămâne 0, așa că pe un consum din magazie **Preț unitar și Valoare ies 0,00**, ca în captura de mai jos. Nu încercați să „reparați" asta completând o listă de prețuri: nu e citită aici.
 
@@ -178,13 +180,13 @@ Există o singură sursă care populează `move.value` pentru mișcări interne:
 
 ### Pasul 9 — Nota de transfer intern
 
-Pentru mișcările între gestiuni. Titlul documentului este **numele tipului de operațiune** urmat de numărul transferului — deci apare așa cum e denumit tipul de operațiune în baza clientului („Internal Transfers", dacă nu a fost redenumit). Sub el: **Sursa** și **Destinația** ca blocuri distincte, apoi tabelul cu produs, cantitate, preț și valoare, și rubricile de predare/recepție, unde la „Primit" apare *Manager*-ul locației de destinație. Codul de bare din colțul dreapta-sus identifică transferul la scanare — nota de transfer este singurul raport al modulului care îl are. Șablonul prevede și coloane de preț/valoare de vânzare pentru locațiile marcate ca magazin, dar indicatorul respectiv este dezactivat în modul (același motiv ca la Pasul 2), deci **aceste coloane nu apar niciodată**.
+Pentru mișcările între gestiuni. Titlul documentului este **numele tipului de operațiune** urmat de numărul transferului — deci apare așa cum e denumit tipul de operațiune în baza clientului („Internal Transfers", dacă nu a fost redenumit). Sub el: **Sursa** și **Destinația** ca blocuri distincte, apoi tabelul cu produs, cantitate, preț și valoare, și rubricile de predare/recepție. La **Semnătura de recepție → Nume** apare **delegatul** transferului, dacă e completat (pe transfer, ca la Pasul 1) — de exemplu cel care ridică materialele scanate în Cod de bare; fără delegat, apare *Manager*-ul locației de destinație. Cu delegat completat, numele gestionarului primitor **nu se mai tipărește**; dacă procedura internă cere și semnătura lui, se completează de mână. Codul de bare din colțul dreapta-sus identifică transferul la scanare — nota de transfer este singurul raport al modulului care îl are. Șablonul prevede și coloane de preț/valoare de vânzare pentru locațiile marcate ca magazin, dar indicatorul respectiv este dezactivat în modul (același motiv ca la Pasul 2), deci **aceste coloane nu apar niciodată**.
 
 ⚠️ La fel ca la bonul de consum, **coloanele valorice ies 0,00 pe transferurile interne** fără o sursă de valorizare — prețul se obține din valoarea mișcării împărțită la cantitate (`move.value`), iar Odoo 19 core nu valorizează mișcările care nu intră și nu ies din patrimoniu. Singura sursă care scrie `move.value` este `l10n_ro_stock_account` (OCA); pachetul CMP al Terrabit **nu** o face, deși postează propria notă de transfer (vezi Pasul 8). Fără vreuna dintre ele, nota de transfer este un document cantitativ.
 
-**Verificați** că sursa și destinația sunt gestiunile reale și că tipul de operațiune are un nume lizibil în română — el devine titlul documentului.
+**Verificați** că sursa și destinația sunt gestiunile reale și că tipul de operațiune are un nume lizibil în română — el devine titlul documentului. Pe un transfer făcut prin scanare în Cod de bare, verificați că produsele scanate apar pe nota validată (vezi Pasul 2).
 
-![Nota de transfer intern, cu sursa și destinația](screenshots/11_transfer_intern.png)
+![Nota de transfer intern, cu sursa, destinația, produsul adăugat prin scanare alături de cel cerut și delegatul la Semnătura de recepție → Nume](screenshots/11_transfer_intern.png)
 
 ### Pasul 10 — Rapoartele cumulative
 
@@ -196,9 +198,9 @@ Completați în dialog: **Picking Type** (tipul de operațiune — recepție, tr
 
 **Găsiți pe ecran**, pe documentul generat: toate mișcările **efectuate** din intervalul ales, pentru tipul de operațiune selectat, pe un singur tabel, cu aceleași coloane ca varianta pe document. Documentul cumulativ **nu are număr propriu și nu are furnizor** — titlul rămâne „NIR:" fără număr, iar textul comisiei de recepție nu numește niciun furnizor, pentru că raportul adună mișcări de la parteneri diferiți.
 
-**Verificați** înainte de a-l arhiva că: intervalul acoperă exact perioada dorită; apar doar mișcările în stare *Efectuat*; numărul de rânduri corespunde numărului de transferuri din perioadă. Butonul **Show** generează direct documentul — nu există o listă intermediară de verificat, deci verificarea se face pe document.
+**Verificați** înainte de a-l arhiva că: intervalul acoperă exact perioada dorită; apar doar mișcările în stare *Efectuat*; numărul de rânduri corespunde numărului de linii de produs efectuate din perioadă (un rând = o mișcare, nu un transfer). Butonul **Show** generează direct documentul — nu există o listă intermediară de verificat, deci verificarea se face pe document.
 
-![Recepția cumulativă cu preț de vânzare](screenshots/13_receptie_cumulativa.png)
+![Recepția cumulativă cu preț de vânzare: titlul „NIR:” fără număr și fără furnizor, câte un rând pentru fiecare mișcare de recepție din interval și totalurile la preț de achiziție și la preț de vânzare](screenshots/13_receptie_cumulativa.png)
 
 ### Note de monografie și raportare
 
@@ -208,7 +210,7 @@ Modulul **nu generează note contabile**. Documentele pe care le tipărește sun
 - **gestiune la preț de vânzare** — la aceeași intrare se înregistrează suplimentar adaosul comercial, Cr 378, și TVA-ul neexigibil, Cr 4428. Atenție la ce se ia din NIR: **adaosul = Total vânzare fără TVA − Total fără TVA** (în exemplul din fișă, 1.180,00 − 620,00 = **560,00**), iar **Cr 4428 = TVA vânzare** (247,80). Coloana „Valoare vânzare" de pe linie este cu TVA și **nu** este baza adaosului;
 - **consumul din magazie** — Dr 601/602/603 = Cr 301/302/303, după natura bunului. **Bonul de consum (14-3-4A) este justificativul descărcării**;
 - **transferul între gestiuni** — Dr 371.gestiune-primitoare = Cr 371.gestiune-predătoare, la costul din evidență. Justificativul este bonul de predare-transfer-restituire (14-3-3A), rolul acoperit de nota de transfer;
-- **livrarea pe aviz** — Dr 418 = Cr 701/707 și Cr 4428, plus descărcarea Dr 607 = Cr 371; la emiterea facturii, Dr 4111 = Cr 418 și Dr 4428 = Cr 4427. **Avizul (14-3-6A) justifică ieșirea până la facturare**.
+- **livrarea pe aviz** — Dr 418 = Cr 707 (mărfuri) / Cr 701 (produse finite) și Cr 4428, plus descărcarea: Dr 607 = Cr 371 pentru mărfuri, respectiv Dr 711 = Cr 345 pentru produse finite; la emiterea facturii, Dr 4111 = Cr 418 și Dr 4428 = Cr 4427. **Avizul (14-3-6A) justifică ieșirea până la facturare**.
 
 Niciunul dintre aceste documente nu intră direct într-o declarație ANAF; ele sunt justificative de gestiune, cerute la control și la inventariere.
 
@@ -228,11 +230,11 @@ Niciunul dintre aceste documente nu intră direct într-o declarație ANAF; ele 
 | `l10n_ro_stock_account` (OCA, suita `l10n-romania-oca`) | dacă e instalat și compania e pe planul de conturi RO, valorizează mișcările interne — bonul de consum și nota de transfer arată automat prețul și valoarea reale. **Nu se instalează împreună cu pachetul CMP** (`l10n_ro_stock_gestiune` îi dezactivează automat view-ul de picking) | complementar, fără dependență, incompatibil cu pachetul CMP |
 | `l10n_ro_stock_pack_cmp` / `l10n_ro_stock_gestiune` (Terrabit, suita `l10n_ro_ent`) | valorizează transferurile pe cont propriu, cu notă contabilă separată (gestiune→gestiune prin cont de transfer) — dar **nu** scrie în `move.value`, deci bonul de consum și nota de transfer rămân 0,00 chiar dacă nota contabilă corectă există | complementar, fără dependență |
 
-**Ce este automat:** alegerea titlului documentului după tipul transferului și după indicatorul de aviz; înghețarea prețului de vânzare la validarea recepției; preluarea mijlocului de transport din fișa delegatului; conversia prețurilor în unitatea de pe document; preluarea referinței furnizorului ca document sursă al recepției.
+**Ce este automat:** alegerea titlului documentului după tipul transferului și după indicatorul de aviz; înghețarea prețului de vânzare la validarea recepției; preluarea mijlocului de transport din fișa delegatului; conversia prețurilor în unitatea de pe document; preluarea referinței furnizorului ca document sursă al recepției; copierea delegatului și a mijlocului de transport pe factura creată din comanda de vânzare (butonul **Creare factură**) — se iau de pe **prima livrare efectuată** a comenzii, iar dacă nu există, de pe prima neanulată.
 
-**Ce rămâne manual:** completarea Referinței furnizorului pe comanda de achiziție; completarea delegatului și a mijlocului de transport pe transfer; alegerea variantei de NIR din submeniul de tipărire; completarea comisiei de recepție și a semnăturilor pe exemplarul tipărit; setarea listei de prețuri și a Managerului pe locațiile de gestiune; decizia asupra parametrului `stock.propagate_uom`.
+**Ce rămâne manual:** completarea Referinței furnizorului pe comanda de achiziție; completarea delegatului și a mijlocului de transport pe transfer; alegerea variantei de NIR din submeniul de tipărire; completarea comisiei de recepție și a semnăturilor pe exemplarul tipărit; setarea listei de prețuri și a Managerului pe locațiile de gestiune; decizia asupra parametrului `stock.propagate_uom`; delegatul și mijlocul de transport pe facturile create direct, fără comandă de vânzare.
 
-**Ce nu mai funcționează:** preluarea automată a delegatului și a mijlocului de transport pe factura emisă din livrare. Ea trece prin `_get_invoice_vals`, o metodă care nu mai există în nucleul Odoo 19 — codul a rămas, dar nu se mai apelează. Pe factură, cele două câmpuri se completează manual.
+⚠️ Pe o comandă de vânzare cu **mai multe livrări**, factura primește delegatul și mijlocul de transport ale primei livrări efectuate. Dacă livrările au avut delegați diferiți, verificați rubricile pe factură înainte de validare.
 
 ## 8. Verificări pentru consultant
 
@@ -252,6 +254,8 @@ Niciunul dintre aceste documente nu intră direct într-o declarație ANAF; ele 
 - [ ] Livrarea marcată ca aviz se tipărește cu titlul **Aviz de însoțire a mărfii**; livrarea obișnuită, cu „Livrare".
 - [ ] Pe o livrare **fără** comandă de vânzare, raportul **Aviz cu preț** afișează prețul din lista de prețuri a partenerului, iar în lipsa ei prețul de listă al produsului.
 - [ ] Nota de transfer afișează sursa și destinația, iar titlul poartă numele tipului de operațiune — verificați că acesta e denumit lizibil în română.
+- [ ] Pe un transfer cu **Delegat** completat, numele lui apare la **Semnătura de recepție → Nume** pe nota de transfer și la **Nume** pe bonul de consum; fără delegat, nota de transfer arată Manager-ul locației de destinație.
+- [ ] Pe un transfer făcut prin **scanare în Cod de bare** (produs adăugat fără cantitate cerută), documentul validat — nota de transfer, NIR-ul, avizul cu preț — listează produsul scanat și îl include în total.
 - [ ] Ați spus clientului, înainte de semnarea procesului-verbal, că **bonul de consum și nota de transfer ies cu 0,00 pe coloanele valorice** la mișcările interne. Dacă i se cer documente valorice de consum/transfer, este o dezvoltare, nu o configurare.
 - [ ] Recepția într-o locație care are **Pricelist** completat se validează fără eroare (până în 19.0.1.3.5 cădea cu `TypeError` la validare și la tipărire).
 - [ ] Raportul cumulativ conține doar mișcările **efectuate** din intervalul ales, pentru tipul de operațiune selectat.
@@ -275,6 +279,8 @@ Niciunul dintre aceste documente nu intră direct într-o declarație ANAF; ele 
 | Bonul de consum sau nota de transfer ies cu **0,00** la Preț unitar și Valoare | Ambele citesc valoarea de stoc a mișcării (`move.value`), dar niciun modul instalat nu scrie în ea. Odoo 19 core nu o face; nici pachetul CMP al Terrabit — valorizează transferul doar pentru propria notă contabilă, fără să scrie pe mișcare | Comportament normal fără sursă de cost, nu o limitare a acestui modul — completarea unei liste de prețuri nu ajută. **Doar** `l10n_ro_stock_account` (OCA) scrie `move.value`; raportul îl citește deja, fără nicio modificare de cod aici — dar nu-l instalați dacă există deja pachetul CMP, cele două nu sunt compatibile |
 | „Valoare vânzare" de pe NIR nu e egal cu cantitate × preț de vânzare | Coloana e cu TVA, prețul de vânzare e fără | Comportament corect; folosiți totalurile *Total vânzare fără TVA* / *TVA vânzare* |
 | Etichetele „Pricelist", „Manager", „Picking Type", „Report", „Start Date", „Show", „Picking cumulative Report", „Cumulative Reception with sale price" apar în engleză | Traducerile lipsesc din `i18n/ro.po` | Completați traducerea sau redenumiți în baza clientului |
+| Documentul validat — NIR (toate cele trei variante), avizul cu preț sau nota de transfer — iese **gol**, cu total 0,00, sau lipsește un produs scanat în Cod de bare | Versiune anterioară lui 19.0.2.0.3: pe transferul validat, aceste rapoarte păstrau doar mișcările cu cantitate cerută, iar o linie scanată are cererea 0. Avizul simplu și bonul de consum nu aveau problema | Actualizați modulul la 19.0.2.0.3; documentul se retipărește corect, fără nicio modificare pe transfer |
+| Delegatul nu apare pe nota de transfer sau pe bonul de consum | Versiune anterioară lui 19.0.2.0.3, sau câmpul **Delegat** e gol pe transfer. Pe nota de transfer **cumulativă** nu apare niciodată: raportul adună mai multe transferuri și nu are delegat | Actualizați modulul; completați Delegatul pe transfer, în tabul **Informații suplimentare** (Pasul 1) |
 | Raportul de transfer intern crapă cu `ZeroDivisionError` | Versiune anterioară lui 19.0.1.3.1, pe o mișcare fără cantitate cerută | Actualizați modulul |
 | NIR-ul crapă cu `AttributeError: 'stock.picking' object has no attribute 'group_id'` | Versiune anterioară lui 19.0.1.2.10 pe Odoo 19, unde `group_id` a fost înlocuit de `reference_ids` | Actualizați modulul |
 | Titlul documentului tipărit rămâne „Livrare" deși e aviz | Livrarea nu e bifată ca aviz — „Aviz" e doar numele raportului din meniu, nu titlul de pe hârtie. Câmpul e declarat chiar în acest modul, deci există întotdeauna — nu e o problemă de module lipsă | Bifați indicatorul de aviz pe livrare |
@@ -296,7 +302,7 @@ Capturile (`readme/screenshots/`) sunt **generate automat** din `tests/test_scre
 8. `08_nir_unitate_ambalare.png` — NIR pe recepția în unități de ambalare: cantitate, preț unitar și valoare, toate pe cutie.
 9. `09_aviz_insotire.png` — avizul de însoțire a mărfii (cod 14-3-6A), cu prețuri și valori.
 10. `10_bon_consum.png` — bonul de consum (cod 14-3-4A) pe un consum intern, cu coloanele valorice la 0,00.
-11. `11_transfer_intern.png` — nota de transfer intern, cu sursa, destinația și rubricile de predare/recepție.
+11. `11_transfer_intern.png` — nota de transfer intern, cu sursa, destinația, un produs adăugat prin scanare (fără cantitate cerută) și delegatul la Semnătura de recepție → Nume.
 12. `12_wizard_cumulativ.png` — dialogul raportului cumulativ.
 13. `13_receptie_cumulativa.png` — recepția cumulativă cu preț de vânzare.
 
@@ -318,7 +324,7 @@ Patru lucruri merită păstrate explicit în manualul de utilizare, pentru că f
 3. **Unitatea de pe NIR este unitatea de pe document.** Dacă recepția s-a făcut în cutii, toate coloanele — cantitate, preț unitar, valoare, preț de vânzare — sunt pe cutie. Verificarea pe care o poate face oricine, fără să știe nimic despre configurare, este că **Cantitate × Preț unitar = Valoare**. Atenție: regula se oprește aici — coloana „Valoare vânzare" este cu TVA și nu se verifică așa.
 4. **Bonul de consum și nota de transfer sunt, azi, documente cantitative.** Coloanele de preț și valoare ies 0,00 la mișcările interne. Merită spus în manual la locul lor, nu lăsat să fie descoperit de gestionar la prima tipărire.
 
-Pentru cine întreține modulul: toate variantele de NIR și nota de transfer trec prin aceeași funcție de calcul al liniei (`_get_line` din `report/picking.py`), iar totalurile prin `_get_totals`. O sumă greșită pe una dintre ele e greșită pe toate — se caută acolo, nu în șabloane.
+Pentru cine întreține modulul: toate variantele de NIR și nota de transfer trec prin aceeași funcție de calcul al liniei (`_get_line` din `report/picking.py`), iar totalurile prin `_get_totals`. O **valoare** greșită pe una dintre ele e greșită pe toate — se caută acolo. **Ce rânduri apar** pe un document validat se decide însă în șabloane (filtrul pe mișcările efectuate, repetat în cinci șabloane), iar totalul în cele două `_get_totals`: cele două filtre se schimbă împreună, altfel rândurile și totalul nu se mai potrivesc.
 
 ---
 
