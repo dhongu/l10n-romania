@@ -6,5 +6,6 @@
     "Find or create a purchase order",
     "Purchase reference read from the XML",
     "SPV XML attached to the order"
-  ]
+  ],
+  "screenshot": "abstract"
 }

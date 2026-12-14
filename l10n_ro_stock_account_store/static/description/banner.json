@@ -4,5 +4,6 @@
   "lang": "en",
   "features": ["Trade markup booked automatically", "Non-exigible VAT booked automatically", "Returns reversed in red"],
   "icon": "bag",
-  "module_icon": false
+  "module_icon": false,
+  "screenshot": "abstract"
 }

@@ -6,5 +6,6 @@
     "Account taken from the vendor bill line",
     "Pickings suggested from the purchase",
     "Service product accounts on bill lines"
-  ]
+  ],
+  "screenshot": "abstract"
 }

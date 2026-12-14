@@ -7,5 +7,6 @@
     "Coloana Data expirării lângă lot",
     "Doar când lotul are dată de expirare",
     "Fără Python: se importă pe Odoo Online"
-  ]
+  ],
+  "screenshot": "abstract"
 }

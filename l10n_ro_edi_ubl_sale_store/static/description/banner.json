@@ -6,5 +6,6 @@
     "Type 751 when a receipt was printed",
     "Skips the UBL XML for receipt-only invoices",
     "Works with the CIUS-RO export"
-  ]
+  ],
+  "screenshot": "abstract"
 }

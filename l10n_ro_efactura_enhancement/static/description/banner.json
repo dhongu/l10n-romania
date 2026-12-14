@@ -6,5 +6,6 @@
     "Automatic sending and status sync",
     "Address checks before posting",
     "UBL fields kept within size limits"
-  ]
+  ],
+  "screenshot": "abstract"
 }
