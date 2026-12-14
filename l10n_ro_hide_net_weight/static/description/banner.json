@@ -2,5 +2,6 @@
   "title": "Hide Net Weight",
   "summary": "Removes a confusing field from the product form",
   "lang": "en",
-  "features": ["Hides the Net Weight field", "Fewer misreadings on the product form", "No other product data changed"]
+  "features": ["Hides the Net Weight field", "Fewer misreadings on the product form", "No other product data changed"],
+  "screenshot": "abstract"
 }

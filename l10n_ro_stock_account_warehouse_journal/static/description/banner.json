@@ -6,5 +6,6 @@
     "Stock Journal field on the warehouse",
     "Works on the native stock valuation",
     "Blocks mixed-journal transfers"
-  ]
+  ],
+  "screenshot": "abstract"
 }

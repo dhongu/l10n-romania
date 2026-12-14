@@ -6,5 +6,6 @@
     "Unit price, VAT and totals per line",
     "Delegate and transport details",
     "Receipts and cash payment orders"
-  ]
+  ],
+  "screenshot": "abstract"
 }

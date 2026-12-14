@@ -6,5 +6,6 @@
     "One numbered document per cashier and day",
     "Daily closing freezes the balance",
     "Cash count by denomination"
-  ]
+  ],
+  "screenshot": "abstract"
 }

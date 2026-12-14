@@ -6,5 +6,6 @@
     "Company ID block with bank accounts",
     "Up to 3 bank accounts per document",
     "Amounts in words in proper Romanian"
-  ]
+  ],
+  "screenshot": "abstract"
 }
