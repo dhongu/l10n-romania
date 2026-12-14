@@ -7,5 +7,6 @@
     "Unit price and VAT per line, deliveries",
     "Cash receipt (chitanta) with amount in words",
     "No Python: importable on Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/07_factura_tiparita.png", "crop": [0, 0, 1000]}
 }

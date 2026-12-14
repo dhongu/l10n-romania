@@ -8,5 +8,6 @@
     "O singură autorizare cu certificatul digital",
     "Token scris și reînnoit de Terrabit",
     "Fără Python: se importă pe Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/06_autorizare_server_terrabit.png", "crop": [0, 0, 860]}
 }

@@ -6,5 +6,6 @@
     "One file, one statement per currency",
     "Each wallet goes to its own journal",
     "Skips wallets with no matching journal"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_tablou_bord_import.png", "crop": [0, 0, 853]}
 }

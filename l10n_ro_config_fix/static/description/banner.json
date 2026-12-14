@@ -6,5 +6,6 @@
     "Shows l10n_ro settings by fiscal country",
     "Fixes settings hidden without the RO chart",
     "Auto-installs, no OCA code changed"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/01_setari_ascunse_fara_modul.png", "crop": [0, 0, 854]}
 }
