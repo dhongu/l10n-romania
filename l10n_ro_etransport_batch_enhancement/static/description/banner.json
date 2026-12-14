@@ -6,5 +6,6 @@
     "Carrier and transport partner on batch",
     "Weights spread across batch lines",
     "UIT number on the batch delivery report"
-  ]
+  ],
+  "screenshot": "abstract"
 }
