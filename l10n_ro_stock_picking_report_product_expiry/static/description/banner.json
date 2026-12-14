@@ -6,5 +6,6 @@
     "Expiry date column on delivery slips",
     "Taken from the lot or serial number",
     "Extends the Romanian delivery report"
-  ]
+  ],
+  "screenshot": "abstract"
 }

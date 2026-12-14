@@ -8,5 +8,6 @@
     "Search ANAF by CUI at the till",
     "Requires the data e-Factura needs",
     "Receipt stays a receipt, no forced invoice"
-  ]
+  ],
+  "screenshot": "abstract"
 }

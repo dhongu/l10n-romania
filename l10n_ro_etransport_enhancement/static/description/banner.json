@@ -6,5 +6,6 @@
     "Configurable ANAF API timeout",
     "Network errors handled, no duplicate UIT",
     "Border crossing to customs office route"
-  ]
+  ],
+  "screenshot": "abstract"
 }

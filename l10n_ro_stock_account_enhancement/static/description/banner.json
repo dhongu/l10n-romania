@@ -6,5 +6,6 @@
     "Blocks zero cost on stock moves",
     "Stockable invoices need an SO or PO",
     "Restriction can be switched off"
-  ]
+  ],
+  "screenshot": "abstract"
 }

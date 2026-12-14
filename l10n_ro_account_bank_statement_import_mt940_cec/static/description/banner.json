@@ -6,5 +6,6 @@
     "Imports CEC Bank MT940 files",
     "Creates bank statements automatically",
     "Built on the shared MT940 importer"
-  ]
+  ],
+  "screenshot": "abstract"
 }
