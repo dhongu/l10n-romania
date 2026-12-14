@@ -204,9 +204,17 @@ class TestPickingReportScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         cls.picking_consum = cls._make_internal_picking(
             cls.picking_type_int, cls.faina, 30.0, cls.faina.uom_id, location_dest=cls.location_magazin
         )
+        # Transferul are delegat și o linie adăugată prin scanare în Cod de bare (fără cantitate
+        # cerută): amândouă trebuie să apară pe nota validată (19.0.2.0.3)
         cls.picking_transfer = cls._make_internal_picking(
-            cls.picking_type_int, cls.faina, 45.0, cls.faina.uom_id, location_dest=cls.location_magazin
+            cls.picking_type_int,
+            cls.faina,
+            45.0,
+            cls.faina.uom_id,
+            location_dest=cls.location_magazin,
+            scanned=(cls.zahar, 13.0),
         )
+        cls.picking_transfer.delegate_id = cls.delegat
 
         # 5. Raportul cumulativ pe recepții (pasul 10)
         cls.report_cumulativ = env.ref("l10n_ro_picking_report.action_report_c_recep_sale_price")
@@ -264,8 +272,12 @@ class TestPickingReportScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         return picking
 
     @classmethod
-    def _make_internal_picking(cls, picking_type, product, qty, uom, partner=None, location_dest=None):
-        """Transfer validat (livrare, consum sau transfer intern)."""
+    def _make_internal_picking(cls, picking_type, product, qty, uom, partner=None, location_dest=None, scanned=None):
+        """Transfer validat (livrare, consum sau transfer intern).
+
+        `scanned` = (produs, cantitate): o linie fără mișcare, ca la scanarea în Cod de bare;
+        Odoo îi creează mișcarea cu cererea 0.
+        """
         vals = {
             "picking_type_id": picking_type.id,
             "location_id": cls.stock_location.id,
@@ -289,6 +301,18 @@ class TestPickingReportScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         for move in picking.move_ids:
             move.quantity = move.product_uom_qty
             assert move.quantity, "mișcarea s-a validat cu cantitate 0 — verificați stocul din seed"
+        if scanned:
+            scanned_product, scanned_qty = scanned
+            cls.env["stock.move.line"].create(
+                {
+                    "picking_id": picking.id,
+                    "product_id": scanned_product.id,
+                    "product_uom_id": scanned_product.uom_id.id,
+                    "quantity": scanned_qty,
+                    "location_id": picking.location_id.id,
+                    "location_dest_id": picking.location_dest_id.id,
+                }
+            )
         picking.move_ids.picked = True
         picking._action_done()
         return picking

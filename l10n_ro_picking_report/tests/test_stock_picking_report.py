@@ -270,6 +270,57 @@ class TestL10nRoStockPickingReport(TransactionCase):
         self.assertIn("Consume", html)  # generic text in section ids/titles
         self.assertIn("Signature", html)  # signature block wording
 
+    def _render_internal_transfer(self, picking):
+        try:
+            return self._render_report_html("l10n_ro_picking_report.action_report_internal_transfer", picking)
+        except Exception as e:
+            if "rlPyCairo" in str(e) or "_rl_renderPM" in str(e) or "barcode" in str(e).lower():
+                self.skipTest("rlPyCairo not installed, skipping barcode render test")
+            raise
+
+    def test_internal_transfer_scanned_product_is_printed(self):
+        """Un produs adăugat prin scanare apare pe documentul validat și intră în total.
+
+        Linia scanată fără mișcare creează o mișcare cu cererea 0 (`product_qty` 0). Filtrul
+        pe cerere scotea produsul de pe documentul validat, care ieșea gol, cu total 0.
+        """
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.picking_type_int.id,
+                "location_id": self.picking_type_int.default_location_src_id.id,
+                "location_dest_id": self.picking_type_int.default_location_dest_id.id,
+            }
+        )
+        self.env["stock.move.line"].create(
+            {
+                "picking_id": picking.id,
+                "product_id": self.product.id,
+                "product_uom_id": self.product.uom_id.id,
+                "quantity": 3.0,
+                "location_id": picking.location_id.id,
+                "location_dest_id": picking.location_dest_id.id,
+            }
+        )
+        picking.move_ids.picked = True
+        picking._action_done()
+        move = picking.move_ids
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.product_qty, 0.0, "precondiție: mișcarea scanată nu are cerere")
+
+        html = self._render_internal_transfer(picking)
+        self.assertIn(self.product.display_name, html)
+
+        handler = self.env["report.l10n_ro_picking_report.report_internal_transfer"]
+        self.assertAlmostEqual(handler._get_totals(picking.move_ids)["amount"], handler._get_line(move)["amount"])
+
+    def test_delegate_on_internal_transfer_and_consume_voucher(self):
+        """Delegatul apare la semnătura de recepție pe nota de transfer și pe bonul de consum."""
+        picking = self._create_picking(self.picking_type_int, qty=1.0)
+        picking.delegate_id = self.env["res.partner"].create({"name": "Ion Delegat"})
+        self.assertIn("Ion Delegat", self._render_internal_transfer(picking))
+        html = self._render_report_html("l10n_ro_picking_report.action_report_consume_voucher", picking)
+        self.assertIn("Ion Delegat", html)
+
     # -----------------------------
     # Cumulative reports
     # -----------------------------

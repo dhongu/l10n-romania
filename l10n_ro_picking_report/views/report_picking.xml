@@ -594,10 +594,12 @@
                             </thead>
                             <tbody>
                                 <t t-set="moves" t-value="o.move_ids" />
+                                <!-- pe documentul validat, doar ce s-a mutat: un produs adăugat prin scanare
+                                     are cererea (product_qty) 0, dar mișcarea e efectuată -->
                                 <t t-if="o.state == 'done'">
                                     <t
                                         t-set="moves"
-                                        t-value="o.move_ids.filtered(lambda record: record.product_qty > 0.0)"
+                                        t-value="o.move_ids.filtered(lambda record: record.state == 'done')"
                                     />
                                 </t>
 
@@ -707,7 +709,13 @@
                                     </td>
                                     <td>
                                         <span>Name:</span>
-                                        <t f-if="o.location_id.user_id.name">
+                                        <!-- delegatul primește marfa (ex. consumul din Cod de bare); altfel
+                                             responsabilul locației de destinație. Raportul cumulat refolosește
+                                             șablonul pe stock.picking.cumulative, fără delegat -->
+                                        <t t-if="'delegate_id' in o and o.delegate_id">
+                                            <span t-field="o.delegate_id" />
+                                        </t>
+                                        <t t-else="">
                                             <span t-field="o.location_dest_id.user_id" />
                                         </t>
                                     </td>
@@ -758,7 +766,7 @@
                                 <t t-if="o.state == 'done'">
                                     <t t-foreach="o.move_ids" t-as="move">
                                         <t t-set="line" t-value="get_line(move)" />
-                                        <t t-if="move.product_qty > 0.0">
+                                        <t t-if="move.state == 'done'">
                                             <tr>
                                                 <td>
                                                     <span t-field="move.product_id" />
@@ -853,7 +861,9 @@
             <tbody>
                 <tr>
                     <td>Name</td>
-                    <td />
+                    <td>
+                        <span t-if="'delegate_id' in o and o.delegate_id" t-field="o.delegate_id" />
+                    </td>
                 </tr>
                 <tr>
                     <td>Signature</td>
@@ -998,7 +1008,7 @@
                             <tbody>
                                 <t t-if="o.state == 'done'">
                                     <t t-foreach="o.move_ids" t-as="move">
-                                        <t t-if="move.product_qty > 0.0">
+                                        <t t-if="move.state == 'done'">
                                             <tr>
                                                 <t t-set="line" t-value="get_line(move)" />
                                                 <td>
@@ -1144,7 +1154,7 @@
                             <tbody>
                                 <t t-if="o.state == 'done'">
                                     <t t-foreach="o.move_ids" t-as="move">
-                                        <t t-if="move.product_qty > 0.0">
+                                        <t t-if="move.state == 'done'">
                                             <tr>
                                                 <t t-set="line" t-value="get_line(move)" />
                                                 <td>
@@ -1282,7 +1292,7 @@
                                 <t t-if="o.state == 'done'">
                                     <t
                                         t-set="moves"
-                                        t-value="o.move_ids.filtered(lambda record: record.product_qty > 0.0)"
+                                        t-value="o.move_ids.filtered(lambda record: record.state == 'done')"
                                     />
                                 </t>
 
