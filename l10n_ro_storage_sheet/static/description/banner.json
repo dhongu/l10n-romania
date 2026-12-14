@@ -4,5 +4,6 @@
   "lang": "en",
   "features": ["Per-product storage sheet", "Stock value by account and location", "PDF output and pivot analysis"],
   "icon": "clipboard",
-  "module_icon": false
+  "module_icon": false,
+  "screenshot": {"file": "static/description/en/04_pdf_fisa_magazie.png", "crop": [0, 0, 964]}
 }

@@ -6,5 +6,6 @@
     "Facturi stocabile doar din SO sau PO",
     "Restricție activabilă din setări"
   ],
-  "lang": "ro"
+  "lang": "ro",
+  "screenshot": false
 }
