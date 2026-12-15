@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import patch
 
+import requests
+
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -230,6 +232,23 @@ class TestAnafPartnerLookup(TransactionCase):
     def test_not_found_and_unavailable(self):
         self.assertEqual(self._lookup({})[0]["state"], "not_found")
         self.assertEqual(self._lookup(None)[0]["state"], "unavailable")
+
+    def test_http_404(self):
+        """ANAF answers 404 for an unknown CUI, with the usual body; any other 404 is an error"""
+        response = requests.Response()
+        response.status_code = 404
+        response._content = b'{"found":[],"notFound":[30834857]}'
+        with patch.object(requests, "post", return_value=response):
+            self.assertEqual(self.Lookup.lookup(CUI)["state"], "not_found")
+        for status_code, content in ((404, b"<html>Not Found</html>"), (404, b"{}"), (500, b"")):
+            response = requests.Response()
+            response.status_code = status_code
+            response._content = content
+            with (
+                patch.object(requests, "post", return_value=response),
+                self.assertLogs("odoo.addons.l10n_ro_anaf_partner_lookup", "WARNING"),
+            ):
+                self.assertEqual(self.Lookup.lookup(CUI)["state"], "unavailable")
 
 
 @tagged("post_install", "-at_install")
