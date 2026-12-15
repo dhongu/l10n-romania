@@ -1,3 +1,8 @@
+## 20.0.1.4.2 (2026-12-15)
+
+- A CUI unknown to ANAF is reported as `not_found` instead of `unavailable`: ANAF answers 404 in this
+  case, with the usual body.
+
 ## 20.0.1.4.1 (2026-11-16)
 
 **Changed**
