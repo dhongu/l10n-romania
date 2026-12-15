@@ -1,3 +1,8 @@
+## 19.0.1.3.2 (2026-12-15)
+
+- A CUI unknown to ANAF is reported as `not_found` instead of `unavailable`: ANAF answers 404 in this
+  case, with the usual body.
+
 ## 19.0.1.3.1 (2026-11-14)
 
 - Documentation: the Usage and Configuration sections, with the screenshots, now appear in the README

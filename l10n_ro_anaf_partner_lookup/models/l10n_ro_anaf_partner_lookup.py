@@ -149,8 +149,11 @@ class L10nRoAnafPartnerLookup(models.AbstractModel):
                 json=[{"cui": int(cui), "data": fields.Date.to_string(fields.Date.context_today(self))}],
                 timeout=timeout or int(get_param("l10n_ro_anaf_partner_lookup.timeout", ANAF_TIMEOUT)),
             )
-            response.raise_for_status()
-            found = response.json().get("found") or []
+            # 404 with "notFound" in the body: ANAF answered, it does not know the CUI
+            data = response.json() if response.ok or response.status_code == 404 else {}
+            if "notFound" not in data:
+                response.raise_for_status()
+            found = data.get("found") or []
         except (requests.RequestException, ValueError) as error:
             _logger.warning("ANAF did not answer for the CUI %s: %s", cui, error)
             return None
