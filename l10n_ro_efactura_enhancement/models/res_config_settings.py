@@ -17,6 +17,14 @@ class ResCompany(models.Model):
         "fiecare rulare a cronului de trimitere in SPV. Daca e gol, raportul nu se "
         "trimite.",
     )
+    # Loturi consecutive ale cronului de trimitere oprite de o eroare neasteptata.
+    # Revine la 0 dupa primul lot dus la capat (vezi MAX_SPV_BATCH_CRASHES).
+    l10n_ro_spv_batch_crashes = fields.Integer(
+        string="Loturi SPV cazute consecutiv",
+        default=0,
+        readonly=True,
+        copy=False,
+    )
     # Implicit activat: fluxul de referinta e factura introdusa din comanda de
     # achizitie (sau creata din mesajul SPV, cu legarea la comanda), iar ciornele
     # aduse in paralel de cronul nativ se dubleaza cu ea. Dedup-ul nativ compara

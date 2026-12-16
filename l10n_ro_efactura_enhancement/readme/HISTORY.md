@@ -1,3 +1,18 @@
+## 20.0.0.5.14 (2026-12-16)
+
+- **Un lot căzut nu mai oprește trimiterea automată în SPV.** Lotul următor se programa abia
+  la finalul lotului curent. Dacă acesta cădea cu o eroare (de exemplu o comandă importată
+  modifica în aceeași secundă o factură sau un client din lot), facturile rămase așteptau până
+  a doua zi. Acum eroarea se scrie în log, iar cron-ul se reia după 5 minute. După 5 loturi
+  căzute la rând nu se mai reia, iar rularea apare ca eșuată în Odoo, până la rularea zilnică
+  următoare (tichet #10211).
+- **Indexul ANAF nu se mai pierde dacă salvarea pică imediat după încărcare.** Factura era la
+  ANAF, dar în Odoo rămânea netrimisă, pleca din nou la lotul următor și era refuzată ca
+  dublură. Acum indexul se salvează separat, cu până la 3 încercări.
+- O eroare la citirea stării facturilor, la începutul lotului, nu mai împiedică trimiterea.
+- **Trimiterea automată pornește din nou pe Odoo 20.** Cron-ul dădea metodele de trimitere ca
+  `set`, iar Odoo 20 cere o listă, deci fiecare lot cădea înainte de prima încărcare.
+
 ## 20.0.0.5.13 (2026-12-04)
 
 - **Factura pe un contact al firmei: `PartyLegalEntity` e al firmei, nu al persoanei.**
