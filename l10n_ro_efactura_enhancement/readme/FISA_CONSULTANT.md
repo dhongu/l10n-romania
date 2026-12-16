@@ -305,7 +305,12 @@ Reguli de selecție la trimiterea automată:
 - dacă **un lot întreg cade** cu o eroare (de exemplu o factură din lot e modificată în aceeași
   secundă de importul de comenzi), cron-ul se reia după 5 minute. Facturile deja încărcate nu se
   retrimit. După **5 loturi căzute la rând** nu se mai reia până la rularea zilnică următoare, iar
-  eroarea se vede în logul serverului;
+  rularea cron-ului apare ca eșuată în Odoo. Eroarea fiecărui lot se vede în logul serverului;
+- dacă salvarea în Odoo cade **imediat după ce factura a ajuns la ANAF**, încărcarea se salvează
+  separat (cel mult 3 încercări): factura rămâne „Trimis", cu index, sau „Neindexat", dacă indexul nu
+  s-a primit, și nu pleacă a doua oară;
+- o eroare la **citirea stării** facturilor, la începutul rulării, nu oprește trimiterea: facturile
+  pleacă, iar stările se citesc la următoarea rulare a cron-ului „e-Factura: Preluare din SPV";
 - o factură readusă în ciornă și reconfirmată primește din nou toate cele 3 încercări;
 - o factură **respinsă de ANAF** („Respins") **nu** este retrimisă automat: corectați-o și folosiți
   „Retrimite în SPV" (Pasul 9);
@@ -348,6 +353,10 @@ Când ANAF nu întoarce indexul de încărcare la timp, Odoo nu știe dacă fact
 Standardul trece factura în starea **„Neindexat"**, scrie în istoric „SPV nu a reușit să returneze un
 index la timp..." și nu o mai trimite: nici cron-ul modulului, nici „Trimite în SPV" nu o iau. În
 pagina **E- Factură** documentul apare cu starea „Trimis".
+
+Factura ajunge în aceeași stare, dar fără mesajul din istoric, și când trimiterea cade după
+încărcarea la ANAF, înainte ca Odoo să fi primit indexul. Modulul salvează separat încărcarea, ca
+factura să nu fie trimisă din nou și refuzată ca dublură. Pașii de mai jos sunt aceiași.
 
 1. Verificați în SPV (portalul ANAF) dacă factura a fost primită.
 2. Sincronizarea standard cu ANAF (cron-ul „E-Factura: Sincronizare cu ANAF") regăsește factura
@@ -432,7 +441,8 @@ Importul unei facturi 380 cu total negativ (Pasul 11) produce o notă de credit 
 monografia standard; modulul nu schimbă conturile sau sumele, doar nu preia contul bancar din XML,
 care se completează manual de utilizator dacă e cazul.
 
-Trimiterea în SPV, citirea stării și emailul nu modifică înregistrările contabile. Raportarea
+Trimiterea în SPV, citirea stării și emailul nu modifică înregistrările contabile, nici când un lot
+cade și încărcarea se salvează separat: se scriu doar documentul, indexul și starea e-Factura. Raportarea
 modulului este operațională: raportul pe email (Pasul 7), tabloul de bord (Pasul 10), starea
 e-Factura a fiecărei facturi și istoricul ei. Starea se poate afișa ca coloană opțională în lista
 de facturi și filtra cu filtrele standard de stare e-Factura.
@@ -502,6 +512,12 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] O factură deja trimisă/validată, selectată din nou la „Trimite în SPV", nu creează un al doilea index.
 - [ ] O factură respinsă de ANAF, corectată, se retrimite cu „Retrimite în SPV".
 - [ ] O factură „Neindexat" nu este retrimisă nici de cron, nici din „Trimite în SPV".
+- [ ] După un lot căzut (eroarea „SPV batch crashed for ..." în log), cron-ul se reia după 5 minute,
+      iar facturile deja încărcate au un singur document „Trimis" și nu sunt retrimise.
+- [ ] O factură salvată separat după o cădere („saved after a failed transaction" în log) are starea
+      „Trimis", cu index, sau „Neindexat", iar lotul următor nu o mai ia.
+- [ ] După „SPV status fetch failed before the send; sending anyway" în log, facturile din lot sunt
+      totuși trimise.
 - [ ] Cron-ul „e-Factura: Trimitere în SPV" nu ia facturile cu data de azi (la rularea de noapte nici pe cele de ieri — fereastra e în UTC) și nici facturile către clienți externi.
 - [ ] După validarea în SPV, clientul primește factura pe email o singură dată; o factură trimisă
       manual pe email înainte nu se mai trimite.
@@ -529,6 +545,10 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 | Raportul pe email nu sosește | „Email raport cron SPV" gol sau nicio factură de procesat la rulare | completați destinatarii; raportul se trimite doar când există facturi |
 | Aceeași factură apare la „Eșuate", apoi la „Sărite" | cauza erorii nu a fost corectată; după 3 eșecuri cron-ul nu o mai trimite | citiți eroarea din istoric, corectați partenerul sau factura, apoi „Trimite în SPV" |
 | Toate facturile din lot apar la „Eșuate" și cron-ul nu se reia | ANAF indisponibil sau token expirat: fără nicio factură încărcată, cron-ul așteaptă rularea următoare | verificați conexiunea SPV (token); facturile sunt reluate la rularea următoare, în limita celor 3 încercări |
+| „SPV batch crashed for ..." în logul serverului; după 5 loturi la rând, rularea cron-ului „e-Factura: Trimitere în SPV" apare eșuată în Odoo | un lot întreg a căzut, de obicei pentru că alt proces a modificat în aceeași secundă o factură sau un client din lot | nimic la primele căderi: cron-ul se reia după 5 minute. Dacă rularea apare eșuată, citiți eroarea din log și corectați cauza; trimiterea se reia la rularea zilnică următoare sau prin rularea manuală a cron-ului |
+| „SPV upload of invoice id ... saved after a failed transaction" în logul serverului | factura a ajuns la ANAF, dar salvarea în Odoo a căzut; încărcarea a fost salvată separat | nu retrimiteți factura; la „Neindexat", Pasul 8 |
+| „Invoice id ... was uploaded to the SPV with index ..., but Odoo could not save it" în logul serverului, apoi factura e refuzată de ANAF ca dublură | nici salvarea separată nu a reușit, după 3 încercări; factura a rămas netrimisă în Odoo și a plecat din nou | nu duplicați și nu retrimiteți factura: prima încărcare este în SPV, cu indexul din log; verificați-o în portalul ANAF și anunțați administratorul |
+| „SPV status fetch failed before the send; sending anyway" în logul serverului | citirea stării facturilor a eșuat la începutul rulării | nimic: facturile se trimit, iar stările se citesc la următoarea rulare „e-Factura: Preluare din SPV" |
 | Facturile nu pleacă deloc automat | compania nu are conexiune SPV (token ANAF) sau cron-ul e inactiv | configurați conexiunea SPV; activați cron-ul |
 | Clientul nu primește emailul după validare — opțiunea „Trimite în SPV fără email (cron)" e bifată | opțiunea oprește cron-ul de email pentru companie | debifați opțiunea: cron-ul trimite apoi emailul pentru **toate** facturile validate și netrimise din ultimele 30 de zile |
 | Clientul nu primește emailul după validare — fără adresă de email sau cu altă metodă de trimitere | cron-ul marchează și aceste facturi ca procesate și nu le mai reia | completați emailul clientului **și** trimiteți factura manual (butonul Trimite) |
