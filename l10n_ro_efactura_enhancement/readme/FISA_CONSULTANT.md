@@ -303,6 +303,10 @@ Reguli de selecție la trimiterea automată:
   cron-ul o sare și o raportează la *Sărite*. Eroarea se vede în istoricul facturii, iar eșecurile
   se numără pe factură, în câmpul „Trimiteri SPV eșuate (cron)";
 - în lot intră întâi facturile netrimise încă, apoi cele care au mai eșuat;
+- dacă **un lot întreg cade** cu o eroare (de exemplu o factură din lot e modificată în aceeași
+  secundă de importul de comenzi), cron-ul se reia după 5 minute. Facturile deja încărcate nu se
+  retrimit. După **5 loturi căzute la rând** nu se mai reia până la rularea zilnică următoare, iar
+  eroarea se vede în logul serverului;
 - **înainte de fiecare lot**, cron-ul completează adresa lipsă a clienților persoane fizice din lot
   (strada „Principala", orașul „SECTOR1", aceleași condiții ca la Pasul 5), pe fiecare partener, cu
   salvare imediată și până la 3 reîncercări dacă partenerul e modificat în același timp de alt proces
@@ -482,6 +486,8 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] Cu „Email raport cron SPV" gol, după o rulare cu facturi **nu** se creează niciun email de raport.
 - [ ] Cu „Email raport cron SPV" completat, după o rulare cu facturi apare emailul „Raport e-Factura
       SPV" cu cele cinci rânduri.
+- [ ] După o noapte cu volum mare nu rămân facturi din ziua trimisă fără stare e-Factura, în afara
+      celor cu eroare în istoric.
 - [ ] Confirmarea unei facturi către un client din România fără stradă (sau fără județ/oraș) este
       refuzată cu mesaj care numește partenerul.
 - [ ] Confirmarea unei facturi este refuzată pentru orice client fără țară.

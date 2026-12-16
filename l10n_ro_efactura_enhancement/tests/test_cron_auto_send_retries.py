@@ -4,12 +4,17 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from psycopg2.errors import SerializationFailure
+
 from odoo import fields
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
 
-from odoo.addons.l10n_ro_efactura_enhancement.models.account_move import MAX_SPV_SEND_RETRIES
+from odoo.addons.l10n_ro_efactura_enhancement.models.account_move import (
+    MAX_SPV_BATCH_CRASHES,
+    MAX_SPV_SEND_RETRIES,
+)
 
 SEND_PATH = "odoo.addons.l10n_ro_edi.models.account_move._request_ciusro_send_invoice"
 FETCH_PATH = "odoo.addons.l10n_ro_edi.models.account_move._request_ciusro_fetch_status"
@@ -27,6 +32,7 @@ class TestCronAutoSendRetries(TransactionCase):
         cls.company = cls.env.ref("base.main_company")
         cls.company.l10n_ro_edi_access_token = "TESTTOKEN"
         cls.company.l10n_ro_spv_cron_report_email = False
+        cls.company.l10n_ro_spv_batch_crashes = 0
         cls.partner = cls.env["res.partner"].create(
             {
                 "name": "Client Persoana Fizica",
@@ -164,3 +170,97 @@ class TestCronAutoSendRetries(TransactionCase):
         invoice.l10n_ro_spv_send_failures = MAX_SPV_SEND_RETRIES
         invoice.button_draft()
         self.assertEqual(invoice.l10n_ro_spv_send_failures, 0)
+
+    def _run_crashing_cron(self, error=None):
+        with (
+            patch(FETCH_PATH, return_value={}),
+            patch.object(
+                type(self.env["account.move.send"]),
+                "_generate_and_send_invoices",
+                side_effect=error or SerializationFailure("could not serialize access"),
+            ),
+            patch.object(type(self.cron), "_trigger", autospec=True) as mock_trigger,
+        ):
+            self.trigger_mock = mock_trigger
+            self.env["account.move"]._cron_l10n_ro_edi_auto_send(limit=2)
+        return [c for c in mock_trigger.call_args_list if c.args[0] == self.cron]
+
+    @mute_logger(LOGGER)
+    def test_crashed_batch_is_resumed(self):
+        """Un lot căzut reprogramează cron-ul și nu consumă reîncercările facturilor."""
+        invoice = self._create_invoice()
+        self.assertEqual(len(self._run_crashing_cron()), 1)
+        self.assertEqual(self.company.l10n_ro_spv_batch_crashes, 1)
+        self.assertFalse(invoice.l10n_ro_edi_state)
+        self.assertEqual(invoice.l10n_ro_spv_send_failures, 0)
+
+        sent, _mock_send, _triggers = self._run_cron(ANAF_OK)
+        self.assertEqual(sent, invoice)
+        self.assertEqual(self.company.l10n_ro_spv_batch_crashes, 0)
+
+    @mute_logger(LOGGER)
+    def test_repeated_crashes_stop_and_fail(self):
+        """După limita de loturi căzute la rând, cron-ul nu se mai reia și eșuează vizibil."""
+        self._create_invoice()
+        for _i in range(MAX_SPV_BATCH_CRASHES - 1):
+            self.assertEqual(len(self._run_crashing_cron()), 1)
+        with self.assertRaises(SerializationFailure):
+            self._run_crashing_cron()
+        self.assertFalse([c for c in self.trigger_mock.call_args_list if c.args[0] == self.cron])
+
+    @mute_logger(LOGGER)
+    def test_fetch_failure_does_not_block_the_send(self):
+        invoice = self._create_invoice()
+        with patch.object(
+            type(self.env["account.move"]), "_cron_l10n_ro_edi_fetch_status", side_effect=ValueError("ANAF")
+        ):
+            sent, _mock_send, _triggers = self._run_cron(ANAF_OK)
+        self.assertEqual(sent, invoice)
+
+    def _upload_with_failing_commit(self, answer):
+        """Încărcarea reușește la ANAF, dar primul commit (cel din l10n_ro_edi) pică."""
+        invoice = self._create_invoice()
+        self.env.flush_all()
+        savepoint = self.env.cr.savepoint(flush=False)
+        commits = []
+
+        def commit():
+            self.env.flush_all()
+            commits.append(True)
+            if len(commits) == 1:
+                raise SerializationFailure("could not serialize access")
+
+        def rollback():
+            savepoint.rollback()
+            self.env.invalidate_all(flush=False)
+
+        with (
+            patch(SEND_PATH, return_value=answer),
+            patch.object(type(invoice), "_can_commit", return_value=True),
+            patch.object(self.env.cr, "commit", side_effect=commit),
+            patch.object(self.env.cr, "rollback", side_effect=rollback),
+        ):
+            # Not assertRaises: it would roll back what the test checks below.
+            error = None
+            try:
+                invoice._l10n_ro_edi_send_invoice(b"<Invoice/>")
+            except SerializationFailure as exc:
+                error = exc
+        self.assertTrue(error, "the original error must reach the caller")
+        self.assertEqual(len(commits), 2)
+        self.assertEqual(len(invoice.l10n_ro_edi_document_ids), 1)
+        return invoice
+
+    @mute_logger(LOGGER)
+    def test_index_survives_a_failed_commit(self):
+        """Indexul ANAF se salvează, deci factura nu se mai încarcă a doua oară."""
+        invoice = self._upload_with_failing_commit(ANAF_OK)
+        self.assertEqual(invoice.l10n_ro_edi_index, "IDX")
+        self.assertEqual(invoice.l10n_ro_edi_state, "invoice_sent")
+        sent, _mock_send, _triggers = self._run_cron(ANAF_OK)
+        self.assertNotIn(invoice, sent)
+
+    @mute_logger(LOGGER)
+    def test_missing_index_survives_a_failed_commit(self):
+        invoice = self._upload_with_failing_commit({"key_loading": False})
+        self.assertEqual(invoice.l10n_ro_edi_state, "invoice_not_indexed")
