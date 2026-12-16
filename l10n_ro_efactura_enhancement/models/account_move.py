@@ -1,8 +1,11 @@
 import logging
 from datetime import timedelta
 
+from psycopg2 import OperationalError
+
 from odoo import api, fields, models, tools
 from odoo.exceptions import UserError
+from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -11,6 +14,10 @@ _logger = logging.getLogger(__name__)
 # error in the chatter), so the auto-send cron counts its own failures in
 # ``l10n_ro_spv_send_failures``.
 MAX_SPV_SEND_RETRIES = 3
+# Consecutive batches of the auto-send cron that may crash (concurrent update,
+# unexpected error) and still be resumed after 5 minutes. Beyond it, the cron
+# fails visibly and waits for its next regular run.
+MAX_SPV_BATCH_CRASHES = 5
 
 # Currency used to decide the destination of an invoice whose customer has no
 # country set: an invoice issued in RON is considered domestic. See
@@ -274,154 +281,200 @@ class AccountMove(models.Model):
         """Trimiterea automata a facturilor din ziua precedenta in SPV"""
         _logger.info("⏱️ Cron job for sending invoices to SPV")
 
+        in_test = tools.config["test_enable"]
         need_retrigger = False
-        self._cron_l10n_ro_edi_fetch_status(limit=limit, days=days, delay_days=delay_days)
+        crash = None
+        try:
+            self._cron_l10n_ro_edi_fetch_status(limit=limit, days=days, delay_days=delay_days)
+        except Exception:
+            # Reading the statuses is not a prerequisite of the send: the
+            # fetch-status cron reads them again on its own schedule.
+            _logger.exception("⚠️ SPV status fetch failed before the send; sending anyway")
+            if not in_test:
+                self.env.cr.rollback()
 
         domain = [("l10n_ro_edi_access_token", "!=", False)]
         ro_companies = self or self.env["res.company"].sudo().search(domain)
         for company in ro_companies:
-            # Both never-sent invoices and previously failed ones have
-            # l10n_ro_edi_state = False: a failed upload creates no e-Factura
-            # document. We select them together and filter out failed invoices
-            # that exceeded the retry limit, so a transient failure is retried
-            # automatically on the next runs. Invoices refused by the SPV
-            # ('invoice_refused') are not retried: they need a correction first.
-            domain = [
-                ("move_type", "in", ("out_invoice", "out_refund")),
-                ("state", "=", "posted"),
-                ("date", "<", fields.Date.today() - timedelta(days=delay_days)),
-                ("date", ">=", fields.Date.today() - timedelta(days=days + delay_days)),
-                *self._l10n_ro_spv_target_domain(),
-                ("l10n_ro_edi_state", "=", False),
-                ("company_id", "=", company.id),
-            ]
-
-            # Never-attempted invoices first, so a batch full of failing
-            # invoices can't hold back the others until they exhaust their retries.
-            candidates = self.search(domain, order="l10n_ro_spv_send_failures, date desc")
-
-            # Skip invoices whose send already failed MAX_SPV_SEND_RETRIES times
-            # to avoid hammering SPV with the same broken document forever.
-            exhausted = candidates.filtered(lambda inv: inv.l10n_ro_spv_send_failures >= MAX_SPV_SEND_RETRIES)
-            if exhausted:
-                _logger.info(
-                    "❌ Invoices skipped (retry limit %d reached): %s",
-                    MAX_SPV_SEND_RETRIES,
-                    exhausted.mapped("name"),
-                )
-            candidates = candidates - exhausted
-
-            retrying = candidates.filtered("l10n_ro_spv_send_failures")
-            if retrying:
-                _logger.info("🔁 Retrying previously failed invoices: %s", retrying.mapped("name"))
-
-            _logger.info(f"📤 Invoices to send to SPV: {candidates.mapped('name')}")
-
-            invoices = candidates[:limit]
-
-            # daca au fost deja generate PDF-uri pentru facturi, le stergem
-            invoice_pdf_report_ids = invoices.mapped("invoice_pdf_report_id")
-            invoice_pdf_report_ids.unlink()
-
-            if invoices:
-                invoices_name = invoices.mapped("name")
-                _logger.info(f"📨 Sending invoices to SPV: {invoices_name}")
-                _logger.info(f"Count of invoices to send in SPV: {len(invoices)}")
-
-                # Never email the customer at upload time. The customer invoice
-                # email is sent later, only after the SPV validates the invoice
-                # (see _cron_l10n_ro_edi_fetch_status). This avoids emailing the
-                # customer again on every retry of a rejected invoice. "manual"
-                # generates/uploads to the SPV without sending any email.
-                kwargs = {"sending_methods": {"manual"}}
-
-                # Attribute the send to OdooBot instead of whoever happens to run
-                # the cron, so the chatter/tracking shows a stable system author.
-                odoobot = self.env.ref("base.user_root")
-                kwargs["author_user_id"] = odoobot.id
-                kwargs["author_partner_id"] = odoobot.partner_id.id
-
-                # allow_raising=False: errors are logged on each move's chatter
-                # instead of raising, so one broken invoice no longer aborts the
-                # batch. We must NOT use from_cron=True here: that branch reads
-                # move.sending_data (a Json field), which is only populated by the
-                # Send & Print wizard. Since this cron sends invoices directly,
-                # sending_data stays False and from_cron=True would crash with
-                # "'bool' object has no attribute 'get'".
-                self.env["account.move.send"]._generate_and_send_invoices(
-                    invoices,
-                    allow_raising=False,
-                    **kwargs,
-                )
-
-            # Recompute states after the send to build the run report.
-            # NB: 'invoice_sent' only means the XML was uploaded to the SPV and is
-            # awaiting validation — the SPV can still reject it later (async, via
-            # the fetch-status cron). Only 'invoice_validated' is a confirmed
-            # success, so we report the two separately instead of lumping them as
-            # "sent successfully".
-            invoices.invalidate_recordset(["l10n_ro_edi_state"])
-            validated = invoices.filtered(lambda inv: inv.l10n_ro_edi_state == "invoice_validated")
-            pending = invoices.filtered(lambda inv: inv.l10n_ro_edi_state == "invoice_sent")
-            failed_now = invoices - validated - pending
-            # Count the failed uploads (no e-Factura state at all). A
-            # not-indexed invoice did reach the SPV: it is reported as failed but
-            # is neither counted nor resent by this cron.
-            send_failed = failed_now.filtered(lambda inv: not inv.l10n_ro_edi_state)
-            for invoice in send_failed:
-                invoice.l10n_ro_spv_send_failures += 1
-
-            # Persist the SPV sends immediately, before the (decoupled) report
-            # email below. The report is a non-critical internal notification:
-            # a failure there (SMTP error, serialization conflict during the
-            # mail's flush/unlink, …) must never roll back the actual uploads
-            # or the cron retrigger. The failure counter above is committed
-            # with them, so a later crash can't lose a counted attempt.
-            if not tools.config["test_enable"]:
-                self.env.cr.commit()  # pylint: disable=invalid-commit
-
-            # Retrigger only on real progress: more candidates wait beyond the
-            # limit AND at least one invoice of this batch reached the SPV. When
-            # every send fails (ANAF down, expired token, broken invoices) a
-            # retrigger would just fail again in 5 minutes; the failures are
-            # counted above and the next daily run retries them.
-            if len(candidates) > limit and invoices - send_failed:
-                need_retrigger = True
-                _logger.info("🔁 More invoices to send to SPV, retriggering cron...")
-            elif len(candidates) > limit:
-                _logger.info(
-                    "No retrigger for %s: all %d invoices of the batch failed",
-                    company.name,
-                    len(invoices),
-                )
-            # Report email fully decoupled from the SPV send: isolated in a
-            # savepoint so any failure is logged instead of aborting the cron
-            # (the sends are already committed above).
             try:
-                with self.env.cr.savepoint():
-                    self._l10n_ro_spv_send_cron_report(
-                        company,
-                        {
-                            "candidates": candidates,
-                            "attempted": invoices,
-                            "validated": validated,
-                            "pending": pending,
-                            "failed_now": failed_now,
-                            "retrying": retrying,
-                            "exhausted": exhausted,
-                        },
-                    )
-            except Exception:
-                _logger.exception(
-                    "⚠️ SPV cron report failed for %s; sends unaffected",
-                    company.name,
-                )
+                if self._l10n_ro_spv_send_company_batch(company, limit, days, delay_days):
+                    need_retrigger = True
+                if company.l10n_ro_spv_batch_crashes:
+                    company.l10n_ro_spv_batch_crashes = 0
+            except Exception as error:
+                # A crash (typically a concurrent update of an invoice or of its
+                # customer by another job) must not end the whole chain of
+                # batches until the next daily run. Invoices already uploaded were
+                # committed one by one, so they are not selected again.
+                # Rollback first: nothing can be read in a failed transaction.
+                if not in_test:
+                    self.env.cr.rollback()
+                _logger.exception("⚠️ SPV batch crashed for %s", company.name)
+                crashes = company.l10n_ro_spv_batch_crashes + 1
+                if crashes < MAX_SPV_BATCH_CRASHES:
+                    need_retrigger = True
+                else:
+                    crash = error
+                    crashes = 0
+                company.l10n_ro_spv_batch_crashes = crashes
+            if not in_test:
+                self.env.cr.commit()  # pylint: disable=invalid-commit
 
         if need_retrigger:
             at = fields.Datetime.now() + timedelta(minutes=5)
             # asteapata ca sa se termine trimiterea facturilor in SPV prin job-ul de mai sus
             _logger.info("⏳ Retrigger cron scheduled in 5 minutes")
             self.env.ref("l10n_ro_efactura_enhancement.ir_cron_l10n_ro_edi_auto_send")._trigger(at)
+
+        if crash:
+            # Too many crashes in a row: let Odoo record the failure of the cron.
+            if not in_test:
+                self.env.cr.commit()  # pylint: disable=invalid-commit
+            raise crash
+
+    def _l10n_ro_spv_send_company_batch(self, company, limit, days, delay_days):
+        """Send one batch of invoices of ``company`` to the SPV.
+
+        :return: True when more invoices wait and the cron must be retriggered
+        """
+        need_retrigger = False
+        # Both never-sent invoices and previously failed ones have
+        # l10n_ro_edi_state = False: a failed upload creates no e-Factura
+        # document. We select them together and filter out failed invoices
+        # that exceeded the retry limit, so a transient failure is retried
+        # automatically on the next runs. Invoices refused by the SPV
+        # ('invoice_refused') are not retried: they need a correction first.
+        domain = [
+            ("move_type", "in", ("out_invoice", "out_refund")),
+            ("state", "=", "posted"),
+            ("date", "<", fields.Date.today() - timedelta(days=delay_days)),
+            ("date", ">=", fields.Date.today() - timedelta(days=days + delay_days)),
+            *self._l10n_ro_spv_target_domain(),
+            ("l10n_ro_edi_state", "=", False),
+            ("company_id", "=", company.id),
+        ]
+
+        # Never-attempted invoices first, so a batch full of failing
+        # invoices can't hold back the others until they exhaust their retries.
+        candidates = self.search(domain, order="l10n_ro_spv_send_failures, date desc")
+
+        # Skip invoices whose send already failed MAX_SPV_SEND_RETRIES times
+        # to avoid hammering SPV with the same broken document forever.
+        exhausted = candidates.filtered(lambda inv: inv.l10n_ro_spv_send_failures >= MAX_SPV_SEND_RETRIES)
+        if exhausted:
+            _logger.info(
+                "❌ Invoices skipped (retry limit %d reached): %s",
+                MAX_SPV_SEND_RETRIES,
+                exhausted.mapped("name"),
+            )
+        candidates = candidates - exhausted
+
+        retrying = candidates.filtered("l10n_ro_spv_send_failures")
+        if retrying:
+            _logger.info("🔁 Retrying previously failed invoices: %s", retrying.mapped("name"))
+
+        _logger.info(f"📤 Invoices to send to SPV: {candidates.mapped('name')}")
+
+        invoices = candidates[:limit]
+
+        # daca au fost deja generate PDF-uri pentru facturi, le stergem
+        invoice_pdf_report_ids = invoices.mapped("invoice_pdf_report_id")
+        invoice_pdf_report_ids.unlink()
+
+        if invoices:
+            invoices_name = invoices.mapped("name")
+            _logger.info(f"📨 Sending invoices to SPV: {invoices_name}")
+            _logger.info(f"Count of invoices to send in SPV: {len(invoices)}")
+
+            # Never email the customer at upload time. The customer invoice
+            # email is sent later, only after the SPV validates the invoice
+            # (see _cron_l10n_ro_edi_fetch_status). This avoids emailing the
+            # customer again on every retry of a rejected invoice. "manual"
+            # generates/uploads to the SPV without sending any email.
+            kwargs = {"sending_methods": ["manual"]}
+
+            # Attribute the send to OdooBot instead of whoever happens to run
+            # the cron, so the chatter/tracking shows a stable system author.
+            odoobot = self.env.ref("base.user_root")
+            kwargs["author_user_id"] = odoobot.id
+            kwargs["author_partner_id"] = odoobot.partner_id.id
+
+            # allow_raising=False: errors are logged on each move's chatter
+            # instead of raising, so one broken invoice no longer aborts the
+            # batch. We must NOT use from_cron=True here: that branch reads
+            # move.sending_data (a Json field), which is only populated by the
+            # Send & Print wizard. Since this cron sends invoices directly,
+            # sending_data stays False and from_cron=True would crash with
+            # "'bool' object has no attribute 'get'".
+            self.env["account.move.send"]._generate_and_send_invoices(
+                invoices,
+                allow_raising=False,
+                **kwargs,
+            )
+
+        # Recompute states after the send to build the run report.
+        # NB: 'invoice_sent' only means the XML was uploaded to the SPV and is
+        # awaiting validation — the SPV can still reject it later (async, via
+        # the fetch-status cron). Only 'invoice_validated' is a confirmed
+        # success, so we report the two separately instead of lumping them as
+        # "sent successfully".
+        invoices.invalidate_recordset(["l10n_ro_edi_state"])
+        validated = invoices.filtered(lambda inv: inv.l10n_ro_edi_state == "invoice_validated")
+        pending = invoices.filtered(lambda inv: inv.l10n_ro_edi_state == "invoice_sent")
+        failed_now = invoices - validated - pending
+        # Count the failed uploads (no e-Factura state at all). A
+        # not-indexed invoice did reach the SPV: it is reported as failed but
+        # is neither counted nor resent by this cron.
+        send_failed = failed_now.filtered(lambda inv: not inv.l10n_ro_edi_state)
+        for invoice in send_failed:
+            invoice.l10n_ro_spv_send_failures += 1
+
+        # Persist the SPV sends immediately, before the (decoupled) report
+        # email below. The report is a non-critical internal notification:
+        # a failure there (SMTP error, serialization conflict during the
+        # mail's flush/unlink, …) must never roll back the actual uploads
+        # or the cron retrigger. The failure counter above is committed
+        # with them, so a later crash can't lose a counted attempt.
+        if not tools.config["test_enable"]:
+            self.env.cr.commit()  # pylint: disable=invalid-commit
+
+        # Retrigger only on real progress: more candidates wait beyond the
+        # limit AND at least one invoice of this batch reached the SPV. When
+        # every send fails (ANAF down, expired token, broken invoices) a
+        # retrigger would just fail again in 5 minutes; the failures are
+        # counted above and the next daily run retries them.
+        if len(candidates) > limit and invoices - send_failed:
+            need_retrigger = True
+            _logger.info("🔁 More invoices to send to SPV, retriggering cron...")
+        elif len(candidates) > limit:
+            _logger.info(
+                "No retrigger for %s: all %d invoices of the batch failed",
+                company.name,
+                len(invoices),
+            )
+        # Report email fully decoupled from the SPV send: isolated in a
+        # savepoint so any failure is logged instead of aborting the cron
+        # (the sends are already committed above).
+        try:
+            with self.env.cr.savepoint():
+                self._l10n_ro_spv_send_cron_report(
+                    company,
+                    {
+                        "candidates": candidates,
+                        "attempted": invoices,
+                        "validated": validated,
+                        "pending": pending,
+                        "failed_now": failed_now,
+                        "retrying": retrying,
+                        "exhausted": exhausted,
+                    },
+                )
+        except Exception:
+            _logger.exception(
+                "⚠️ SPV cron report failed for %s; sends unaffected",
+                company.name,
+            )
+        return need_retrigger
 
     def _l10n_ro_spv_send_cron_report(self, company, stats):
         """Send a statistics email summarizing one SPV auto-send cron run.
@@ -540,7 +593,56 @@ class AccountMove(models.Model):
         return errors
 
     def _l10n_ro_edi_send_invoice(self, xml_data):
-        return super(AccountMove, self.with_context(active_id=self.id))._l10n_ro_edi_send_invoice(xml_data)
+        """Keep the SPV index when the transaction fails right after the upload.
+
+        l10n_ro_edi commits after each upload. If that commit (or a flush before
+        it) fails on a concurrent update, ANAF has the invoice but Odoo forgets
+        it, and the next run uploads it again: ANAF refuses it as a duplicate.
+        The upload is then saved in a new, short transaction, and the original
+        error goes on to the caller.
+        """
+        upload = {}
+        move = self.with_context(active_id=self.id, l10n_ro_spv_upload=upload)
+        try:
+            return super(AccountMove, move)._l10n_ro_edi_send_invoice(xml_data)
+        except Exception:
+            if upload and self._can_commit():
+                self._l10n_ro_spv_save_lost_upload(xml_data, upload.get("index"))
+            raise
+
+    def _l10n_ro_spv_save_lost_upload(self, xml_data, index, retries=3):
+        """Save an upload whose transaction failed, in a transaction of its own."""
+        self.ensure_one()
+        for _attempt in range(retries):
+            self.env.cr.rollback()
+            try:
+                self.env["l10n_ro_edi.document"].sudo().create(
+                    {
+                        "invoice_id": self.id,
+                        "state": "invoice_sent",
+                        "attachment": BinaryBytes(xml_data),
+                    }
+                )
+                self.l10n_ro_edi_index = index
+                if not index:
+                    # Recovered by name at the next synchronization with ANAF.
+                    self.l10n_ro_edi_state = "invoice_not_indexed"
+                self.env.cr.commit()  # pylint: disable=invalid-commit
+                _logger.warning("⚠️ SPV upload of invoice id %s saved after a failed transaction: %s", self.id, index)
+                return True
+            except OperationalError:
+                _logger.warning("⚠️ SPV upload of invoice id %s not saved yet, retrying", self.id)
+        self.env.cr.rollback()
+        _logger.error(
+            "❌ Invoice id %s was uploaded to the SPV with index %s, but Odoo could not save it", self.id, index
+        )
+        return False
+
+    def write(self, vals):
+        upload = self.env.context.get("l10n_ro_spv_upload")
+        if upload and vals.get("l10n_ro_edi_index"):
+            upload["index"] = vals["l10n_ro_edi_index"]
+        return super().write(vals)
 
     @api.model
     def _cron_account_move_send(self, job_count=10):
@@ -607,3 +709,16 @@ class AccountMoveLine(models.Model):
                 line.l10n_ro_product_length = len(line.product_id.display_name)
             else:
                 line.l10n_ro_product_length = 0
+
+
+class L10nRoEdiDocument(models.Model):
+    _inherit = "l10n_ro_edi.document"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # l10n_ro_edi creates the document only after ANAF accepted the upload
+        # (see AccountMove._l10n_ro_edi_send_invoice).
+        upload = self.env.context.get("l10n_ro_spv_upload")
+        if upload is not None:
+            upload["uploaded"] = True
+        return super().create(vals_list)
