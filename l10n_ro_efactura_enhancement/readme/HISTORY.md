@@ -1,3 +1,20 @@
+## 20.0.0.5.15 (2026-12-16)
+
+- **„Trimite în SPV” și emailul de după validare funcționează din nou pe Odoo 20.** Ambele
+  dădeau metodele de trimitere ca `set`, iar Odoo 20 cere o listă: acțiunea din lista de
+  facturi se oprea cu `TypeError`, iar emailul către client nu pleca, eroarea fiind scrisă
+  doar în log (issue #913).
+- **Cron-ul „e-Factura: Preluare din SPV” nu mai ia facturile încărcate în ultimele 10
+  minute.** Când rula în paralel cu trimiterea automată, citea și scria pe facturile
+  lotului aflat în trimitere, iar salvarea trimiterii pica cu „could not serialize access
+  due to concurrent update” (tichet #10006). Portat de pe 19.0.
+- **Adresa lipsă a clienților persoane fizice se completează înainte de lot, în
+  tranzacții scurte.** Generarea XML-ului scria strada „Principala” și orașul „SECTOR1” pe
+  partener în tranzacția lungă a lotului, cu același risc de conflict. Acum cron-ul le scrie
+  înainte de lot, pe fiecare partener, cu salvare imediată și până la 3 încercări; dacă
+  nu reușește, lotul continuă, iar scrierea se mai încearcă o dată la generarea XML-ului.
+  Condițiile și trimiterea manuală nu se schimbă (tichet #10006). Portat de pe 19.0.
+
 ## 20.0.0.5.14 (2026-12-16)
 
 - **Un lot căzut nu mai oprește trimiterea automată în SPV.** Lotul următor se programa abia

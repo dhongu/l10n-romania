@@ -280,8 +280,10 @@ Alte corecții la generare, fără acțiune din partea operatorului:
   ajung în XML.
 
 Atenție — modulul scrie și pe fișa partenerului, nu doar în XML: la o persoană fizică din România
-fără stradă completează strada „Principala"; la o persoană fizică din București fără sector în oraș
-scrie orașul „SECTOR1".
+fără stradă completează strada „Principala"; la o persoană fizică din București fără oraș sau cu un
+oraș fără „SECTOR" scrie orașul „SECTOR1". La trimiterea automată, aceste valori sunt completate de
+cron-ul de trimitere, înainte de lot (Pasul 6); la trimiterea manuală, la generarea XML-ului. Codul
+`0000000000000` al clientului fără CUI apare doar în XML, nu și pe fișa partenerului.
 
 ### Pasul 6 — Cron-urile de trimitere, status și email
 
@@ -292,7 +294,7 @@ Accesați **Setări → Tehnic → Automatizare → Acțiuni planificate** (mod 
 | Cron | Orar implicit | Ce face |
 |---|---|---|
 | **e-Factura: Trimitere în SPV** | zilnic (prima rulare la 22:00 UTC, adică 00:00/01:00 ora României) | citește întâi starea facturilor trimise, apoi trimite în SPV facturile de vânzare confirmate, destinate SPV, cu data contabilă din ultimele 30 de zile **anterioare zilei curente în UTC** (la rularea de la 00:00/01:00 ora României se trimit facturile cu data de până **alaltăieri** inclusiv; cele de ieri pleacă la rularea din noaptea următoare), încă netrimise sau cu trimiterea eșuată; câte 20 pe rulare (dacă sunt mai multe, se reia după 5 minute, dar numai dacă cel puțin o factură din lot a ajuns în SPV); trimite raportul pe email |
-| **e-Factura: Preluare din SPV** | la 4 ore | citește din SPV starea facturilor aflate „Trimis", cu data contabilă din ultimele 30 de zile anterioare zilei curente, câte 20 pe rulare; se reia după 2 minute **numai** dacă lotul a fost plin (20) și ANAF a răspuns pentru cel puțin o factură; altfel, la următoarea rulare (4 ore) |
+| **e-Factura: Preluare din SPV** | la 4 ore | citește din SPV starea facturilor aflate „Trimis", cu data contabilă din ultimele 30 de zile anterioare zilei curente, câte 20 pe rulare; **sare facturile încărcate în SPV cu mai puțin de 10 minute în urmă**, ca să nu scrie pe aceleași facturi cu trimiterea automată aflată în lucru; se reia după 2 minute **numai** dacă lotul a fost plin (20) și ANAF a răspuns pentru cel puțin o factură; altfel, la următoarea rulare (4 ore) |
 | **E-Factura: Trimite email facturi validate** | la 15 minute | trimite clientului factura pe email, o singură dată, după ce SPV a validat-o (aceeași fereastră: ultimele 30 de zile, fără ziua curentă) |
 
 Reguli de selecție la trimiterea automată:
@@ -302,6 +304,11 @@ Reguli de selecție la trimiterea automată:
   cron-ul o sare și o raportează la *Sărite*. Eroarea se vede în istoricul facturii, iar eșecurile
   se numără pe factură, în câmpul „Trimiteri SPV eșuate (cron)";
 - în lot intră întâi facturile netrimise încă, apoi cele care au mai eșuat;
+- **înainte de fiecare lot**, cron-ul completează adresa lipsă a clienților persoane fizice din lot
+  (strada „Principala", orașul „SECTOR1", aceleași condiții ca la Pasul 5), pe fiecare partener, cu
+  salvare imediată și până la 3 încercări dacă partenerul e modificat în același timp de alt proces
+  (de exemplu importul de comenzi). Dacă nu reușește, lotul continuă, iar valorile se mai încearcă
+  o dată la generarea XML-ului;
 - dacă **un lot întreg cade** cu o eroare (de exemplu o factură din lot e modificată în aceeași
   secundă de importul de comenzi), cron-ul se reia după 5 minute. Facturile deja încărcate nu se
   retrimit. După **5 loturi căzute la rând** nu se mai reia până la rularea zilnică următoare, iar
@@ -491,6 +498,9 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] Confirmarea unei facturi este refuzată pentru orice client fără țară.
 - [ ] Coloanele opționale „Lungime prod." / „Lungime desc." arată lungimea corectă pe linii.
 - [ ] Un client persoană fizică fără CUI apare în XML cu `0000000000000`.
+- [ ] La o rulare a cron-ului „e-Factura: Trimitere în SPV", un client persoană fizică din România
+      fără stradă sau din București cu orașul fără sector primește pe fișă strada „Principala",
+      respectiv orașul „SECTOR1"; la a doua rulare nu se mai modifică nimic.
 - [ ] Un client plătitor de TVA (bifat) apare în XML cu CUI-ul cu prefix „RO"; unul nebifat, fără.
 - [ ] O factură de furnizor importată cu BaseQuantity greșită are linia recalculată și mesajul în istoric.
 - [ ] O factură emisă pe un contact persoană al unei firme cu NRC are în XML, la `PartyLegalEntity`,
@@ -519,6 +529,7 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] După „SPV status fetch failed before the send; sending anyway" în log, facturile din lot sunt
       totuși trimise.
 - [ ] Cron-ul „e-Factura: Trimitere în SPV" nu ia facturile cu data de azi (la rularea de noapte nici pe cele de ieri — fereastra e în UTC) și nici facturile către clienți externi.
+- [ ] Cron-ul „e-Factura: Preluare din SPV" nu citește starea unei facturi încărcate în SPV cu mai puțin de 10 minute în urmă; una încărcată de mai mult de 10 minute este luată.
 - [ ] După validarea în SPV, clientul primește factura pe email o singură dată; o factură trimisă
       manual pe email înainte nu se mai trimite.
 - [ ] Cu „Trimite în SPV fără email (cron)" bifat, facturile validate nu se trimit pe email.
@@ -592,6 +603,7 @@ Extrasul XML din Pasul 5 este text inline, nu fișier în folderul capturilor.
   mare. Operatorul are astfel cel puțin o zi pentru corecturi. Pentru o factură urgentă folosiți
   „Trimite în SPV", apoi, după câteva minute, „Preia starea E-Factura" (meniul Acțiuni) și
   trimiteți-o manual pe email: cron-urile de stare și de email nu iau factura din ziua curentă.
+  „Preia starea E-Factura" acționează direct pe factura selectată; limita de 10 minute se aplică doar cron-ului.
 - Pe Odoo 20, o încărcare eșuată nu lasă nicio urmă în starea e-Factura, așa că modulul numără
   eșecurile pe factură („Trimiteri SPV eșuate (cron)"). Spuneți utilizatorilor să urmărească
   rândul *Sărite* din raport: acolo ajung facturile pe care cron-ul nu le mai încearcă.

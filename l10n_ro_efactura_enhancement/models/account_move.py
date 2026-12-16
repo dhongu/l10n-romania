@@ -2,6 +2,7 @@ import logging
 from datetime import timedelta
 
 from psycopg2 import OperationalError
+from psycopg2.errors import SerializationFailure
 
 from odoo import api, fields, models, tools
 from odoo.exceptions import UserError
@@ -14,6 +15,10 @@ _logger = logging.getLogger(__name__)
 # error in the chatter), so the auto-send cron counts its own failures in
 # ``l10n_ro_spv_send_failures``.
 MAX_SPV_SEND_RETRIES = 3
+# Invoices uploaded to the SPV less than this many minutes ago are left out of
+# the fetch-status cron: the send cron may still be flushing the same rows, and
+# a concurrent write makes its commit fail with a serialization error.
+SPV_FETCH_MIN_AGE_MINUTES = 10
 # Consecutive batches of the auto-send cron that may crash (concurrent update,
 # unexpected error) and still be resumed after 5 minutes. Beyond it, the cron
 # fails visibly and waits for its next regular run.
@@ -159,6 +164,7 @@ class AccountMove(models.Model):
         _logger.info("⏱️ Cron job for fetch status from SPV")
         domain = [("l10n_ro_edi_access_token", "!=", False)]
         ro_companies = self or self.env["res.company"].sudo().search(domain)
+        fetch_cutoff = fields.Datetime.now() - timedelta(minutes=SPV_FETCH_MIN_AGE_MINUTES)
         for company in ro_companies:
             date_to = fields.Date.today() - timedelta(days=delay_days)
             date_from = fields.Date.today() - timedelta(days=days + delay_days)
@@ -168,6 +174,11 @@ class AccountMove(models.Model):
                 ("date", "<", date_to),
                 ("date", ">=", date_from),
                 ("l10n_ro_edi_state", "=", "invoice_sent"),
+                (
+                    "l10n_ro_edi_document_ids",
+                    "any",
+                    [("state", "=", "invoice_sent"), ("datetime", "<", fetch_cutoff)],
+                ),
                 ("company_id", "=", company.id),
             ]
 
@@ -224,7 +235,7 @@ class AccountMove(models.Model):
         if to_mail:
             self.env["account.move.send"]._generate_and_send_invoices(
                 to_mail,
-                sending_methods={"email"},
+                sending_methods=["email"],
                 allow_raising=False,
             )
         # Flag every processed invoice (emailed or skipped) so it isn't requeried.
@@ -275,6 +286,52 @@ class AccountMove(models.Model):
                 _logger.exception(
                     "⚠️ Customer validated-email failed for %s; will retry next run",
                     company.name,
+                )
+
+    def _l10n_ro_prepare_partners_for_spv(self, retries=3):
+        """Completeaza adresa lipsa a clientilor (persoane fizice) inainte de lotul SPV.
+
+        Generarea XML-ului scria aceste valori pe partener in tranzactia lotului, care
+        sta deschisa zeci de secunde (randarea PDF); daca alta tranzactie rescria intre
+        timp acelasi partener, commit-ul pica cu SerializationFailure si tot lotul se
+        anula. Aici fiecare partener e scris si commit-uit imediat, intr-o tranzactie
+        scurta, cu reincercari. Daca tot nu reuseste, lotul continua: generarea XML-ului
+        mai incearca o data scrierea, ca inainte.
+
+        Inainte de bucla se face commit pentru tot ce a scris deja cron-ul (starea citita
+        din SPV, companiile procesate anterior): rollback-ul de la reincercare anuleaza
+        toata tranzactia, deci trebuie sa nu poata pierde altceva decat scrierea pe
+        partener. Commit-ul da si un snapshot nou, fara de care reincercarea ar pica la fel.
+        """
+        in_test = tools.config["test_enable"]
+        partners = self.commercial_partner_id.filtered(lambda p: p._l10n_ro_spv_address_defaults())
+        if partners and not in_test:
+            self.env.cr.commit()  # pylint: disable=invalid-commit
+        for partner in partners:
+            defaults = partner._l10n_ro_spv_address_defaults()
+            for _attempt in range(retries):
+                if not defaults:
+                    break
+                try:
+                    partner.write(defaults)
+                    if not in_test:
+                        self.env.cr.commit()  # pylint: disable=invalid-commit
+                    break
+                except SerializationFailure:
+                    _logger.warning(
+                        "⚠️ Partner %s was changed concurrently, retrying the address completion",
+                        partner.id,
+                    )
+                    if not in_test:
+                        self.env.cr.rollback()
+                    partner.invalidate_recordset(["street", "city"])
+                    defaults = partner._l10n_ro_spv_address_defaults()
+                    if not defaults:  # completat intre timp de altcineva
+                        break
+            else:
+                _logger.warning(
+                    "⚠️ Address of partner %s not completed before the SPV batch (concurrent updates)",
+                    partner.id,
                 )
 
     def _cron_l10n_ro_edi_auto_send(self, limit=20, days=30, delay_days=0):
@@ -376,6 +433,10 @@ class AccountMove(models.Model):
         _logger.info(f"📤 Invoices to send to SPV: {candidates.mapped('name')}")
 
         invoices = candidates[:limit]
+
+        # Adresa lipsa a clientilor se completeaza acum, in tranzactii scurte, nu in
+        # tranzactia lunga a lotului (vezi _l10n_ro_prepare_partners_for_spv).
+        invoices._l10n_ro_prepare_partners_for_spv()
 
         # daca au fost deja generate PDF-uri pentru facturi, le stergem
         invoice_pdf_report_ids = invoices.mapped("invoice_pdf_report_id")
@@ -580,7 +641,7 @@ class AccountMove(models.Model):
 
         self.env["account.move.send"]._generate_and_send_invoices(
             invoices,
-            sending_methods={"manual"},
+            sending_methods=["manual"],
         )
 
     def _l10n_ro_edi_get_pre_send_errors(self, xml_data):

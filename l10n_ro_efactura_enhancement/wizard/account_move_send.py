@@ -34,7 +34,7 @@ class AccountMoveSend(models.AbstractModel):
         # time after the SPV validates it. This covers the operator's manual
         # "Send & Print" (email at posting time) as well as our own
         # post-validation email. The SPV upload path uses
-        # sending_methods={"manual"} (no email), so it never reaches here and
+        # sending_methods=["manual"] (no email), so it never reaches here and
         # the cron still emails those invoices once, after validation.
         # We mirror the recipient condition used by the core loop above so we
         # only flag invoices that truly had an email sent.

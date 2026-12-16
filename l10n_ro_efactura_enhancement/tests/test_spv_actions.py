@@ -109,7 +109,7 @@ class TestSpvActions(TransactionCase):
             draft_invoice.action_send_to_spv_only()
 
     def test_action_send_to_spv_only_calls_generate_and_send(self):
-        """Test că action_send_to_spv_only apelează _generate_and_send_invoices cu sending_methods={'manual'}."""
+        """Test că action_send_to_spv_only apelează _generate_and_send_invoices cu sending_methods=['manual']."""
         invoice = self._create_posted_invoice()
         with patch.object(
             type(self.env["account.move.send"]),
@@ -118,7 +118,7 @@ class TestSpvActions(TransactionCase):
             invoice.action_send_to_spv_only()
             mock_send.assert_called_once()
             args, kwargs = mock_send.call_args
-            self.assertEqual(kwargs.get("sending_methods"), {"manual"})
+            self.assertEqual(kwargs.get("sending_methods"), ["manual"])
 
     def test_action_send_to_spv_only_ignores_email_setting(self):
         """Test că acțiunea ignoră setarea email a partenerului (invoice_sending_method='email')."""
@@ -131,9 +131,43 @@ class TestSpvActions(TransactionCase):
             invoice.action_send_to_spv_only()
             args, kwargs = mock_send.call_args
             # Trebuie să fie 'manual', nu 'email'
-            self.assertEqual(kwargs.get("sending_methods"), {"manual"})
+            self.assertEqual(kwargs.get("sending_methods"), ["manual"])
         # Partenerul nu trebuie modificat
         self.assertEqual(self.partner.invoice_sending_method, "email")
+
+    def _send_with_real_settings(self, action):
+        """Ruleaza ``action`` prin fluxul real din account, fara PDF, ANAF si email.
+
+        Intoarce setarile calculate de ``_get_default_sending_settings`` si apelurile
+        catre ``_send_mails``.
+        """
+        send_model = type(self.env["account.move.send"])
+        with (
+            patch.object(send_model, "_generate_invoice_documents") as documents,
+            patch.object(send_model, "_send_mails") as send_mails,
+        ):
+            action()
+        documents.assert_called_once()
+        return documents.call_args.args[0], send_mails
+
+    def test_action_send_to_spv_only_real_sending_settings(self):
+        """Trimiterea manuala trece prin calculul real de setari (lista, nu set) si nu trimite email."""
+        self.partner.email = "client@example.com"
+        invoice = self._create_posted_invoice()
+        moves_data, send_mails = self._send_with_real_settings(invoice.action_send_to_spv_only)
+        self.assertEqual(moves_data[invoice]["sending_methods"], ["manual"])
+        # account apeleaza mereu _send_mails; fara metoda "email" primeste zero facturi.
+        self.assertFalse(send_mails.call_args.args[0])
+
+    def test_validated_email_real_sending_settings(self):
+        """Emailul de dupa validare trece prin calculul real de setari si ajunge la trimitere."""
+        self.partner.email = "client@example.com"
+        invoice = self._create_posted_invoice()
+        moves_data, send_mails = self._send_with_real_settings(invoice._l10n_ro_spv_send_validated_email)
+        self.assertEqual(moves_data[invoice]["sending_methods"], ["email"])
+        send_mails.assert_called_once()
+        self.assertIn(invoice, send_mails.call_args.args[0])
+        self.assertTrue(invoice.l10n_ro_spv_validated_email_sent)
 
     def test_action_send_to_spv_only_excludes_non_ro(self):
         """Test că facturile catre clienti non-RO sunt excluse de la trimiterea in SPV."""
