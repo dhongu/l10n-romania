@@ -305,8 +305,15 @@ Reguli de selecție la trimiterea automată:
 - în lot intră întâi facturile netrimise încă, apoi cele care au mai eșuat;
 - dacă **un lot întreg cade** cu o eroare (de exemplu o factură din lot e modificată în aceeași
   secundă de importul de comenzi), cron-ul se reia după 5 minute. Facturile deja încărcate nu se
-  retrimit. După **5 loturi căzute la rând** nu se mai reia până la rularea zilnică următoare, iar
-  eroarea se vede în logul serverului;
+  retrimit. După **5 loturi căzute la rând** nu se mai reia până la rularea zilnică următoare: rularea
+  apare ca eșuată în Odoo, pe acțiunea planificată, iar eroarea completă e în logul serverului. Un
+  lot dus la capăt resetează numărătoarea. Loturile căzute nu consumă cele 3 reîncercări ale
+  facturilor;
+- dacă **salvarea pică imediat după încărcarea la ANAF**, indexul primit se salvează separat:
+  factura rămâne „Trimis" (sau „Neindexat", dacă ANAF nu a dat index – Pasul 8) și nu se mai
+  încarcă o dată, deci nu e refuzată ca dublură;
+- o eroare la **citirea stării** facturilor, la începutul rulării, nu oprește trimiterea; starea se
+  citește din nou la rularea cron-ului „Preluare din SPV";
 - **înainte de fiecare lot**, cron-ul completează adresa lipsă a clienților persoane fizice din lot
   (strada „Principala", orașul „SECTOR1", aceleași condiții ca la Pasul 5), pe fiecare partener, cu
   salvare imediată și până la 3 reîncercări dacă partenerul e modificat în același timp de alt proces
@@ -488,6 +495,8 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
       SPV" cu cele cinci rânduri.
 - [ ] După o noapte cu volum mare nu rămân facturi din ziua trimisă fără stare e-Factura, în afara
       celor cu eroare în istoric.
+- [ ] Nicio factură nu e refuzată de ANAF cu mesajul „Factura a mai fost transmisa anterior" după o
+      rulare întreruptă a cron-ului de trimitere.
 - [ ] Confirmarea unei facturi către un client din România fără stradă (sau fără județ/oraș) este
       refuzată cu mesaj care numește partenerul.
 - [ ] Confirmarea unei facturi este refuzată pentru orice client fără țară.
@@ -545,6 +554,7 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 | Raportul pe email nu sosește | „Email raport cron SPV" gol sau nicio factură de procesat la rulare | completați destinatarii; raportul se trimite doar când există facturi |
 | Aceeași factură apare la „Eșuate", apoi la „Sărite" | cauza erorii nu a fost corectată; după 3 eșecuri cron-ul nu o mai trimite | citiți eroarea din istoric, corectați partenerul sau factura, apoi „Trimite în SPV" |
 | Toate facturile din lot apar la „Eșuate" și cron-ul nu se reia | ANAF indisponibil sau token expirat: fără nicio factură încărcată, cron-ul așteaptă rularea următoare | verificați conexiunea SPV (token); facturile sunt reluate la rularea următoare, în limita celor 3 încercări |
+| Acțiunea planificată „E-Factura: Trimitere în SPV" apare ca eșuată, iar o parte din facturi sunt netrimise | 5 loturi au căzut la rând | citiți eroarea din logul serverului, remediați cauza și rulați manual acțiunea planificată |
 | Facturile nu pleacă deloc automat | compania nu are conexiune SPV (token ANAF) sau cron-ul e inactiv | configurați conexiunea SPV; activați cron-ul |
 | Clientul nu primește emailul după validare — opțiunea „Trimite în SPV fără email (cron)" e bifată | opțiunea oprește cron-ul de email pentru companie | debifați opțiunea: cron-ul trimite apoi emailul pentru **toate** facturile validate și netrimise din ultimele 30 de zile |
 | Clientul nu primește emailul după validare — fără adresă de email sau cu altă metodă de trimitere | cron-ul marchează și aceste facturi ca procesate și nu le mai reia | completați emailul clientului **și** trimiteți factura manual (butonul Trimite) |
