@@ -1,3 +1,9 @@
+## 19.0.1.6.0 (2026-12-17)
+
+- New button *Invoice* in the panel: it opens the linked invoice.
+- New button *Order* in the panel, when *l10n_ro_message_spv_purchase* is installed: it opens the
+  purchase order of the message.
+
 ## 19.0.1.5.0 (2026-12-03)
 
 - The invoice box of the document shows the purchase order (BT-13, *OrderReference*) and the
