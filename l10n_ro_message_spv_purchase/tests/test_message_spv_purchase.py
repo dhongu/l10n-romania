@@ -287,8 +287,8 @@ class TestMessageSPVPurchase(TransactionCase):
         msg = self._make_spv_message(ref="PO-SHOW-001")
         self.assertFalse(msg.purchase_order_ids)
 
-        po_invoice = self._make_purchase_order(partner_ref="PO-SHOW-INV")
-        po_invoice.button_confirm()
+        # fără taxe: cele implicite pot fi din altă țară decât compania de test
+        po_invoice = self._confirmed_po(partner_ref="PO-SHOW-INV")
         po_invoice.action_create_invoice()
         msg.invoice_id = po_invoice.invoice_ids
         self.assertEqual(msg.purchase_order_ids, po_invoice)
