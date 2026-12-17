@@ -4,7 +4,7 @@
 
 {
     "name": "e-Transport UIT Actions",
-    "version": "20.0.1.2.0",
+    "version": "20.0.1.2.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "summary": "Delete, confirm or change the vehicle of an ANAF eTransport UIT",
