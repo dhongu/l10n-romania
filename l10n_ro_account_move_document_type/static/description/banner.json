@@ -8,5 +8,5 @@
     "Auto-filled on invoices, payments, DVI",
     "Editable by the accountant"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/03_note_grupate_tip.png", "crop": [0, 0, 520]}
 }

@@ -9,5 +9,5 @@
     "Filters for refused and errors",
     "XML, signature and PDF in one click"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/01_lista_mesaje.png", "crop": [0, 100, 560]}
 }

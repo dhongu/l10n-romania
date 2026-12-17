@@ -7,5 +7,5 @@
     "Weights spread across batch lines",
     "UIT number on the batch delivery report"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/06_corectie_uit_lot.png", "crop": [0, 98, 490]}
 }
