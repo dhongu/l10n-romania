@@ -7,6 +7,7 @@ import math
 import zipfile
 
 from lxml import etree
+from lxml.builder import E
 
 from odoo import api, fields, models
 from odoo.tools.misc import format_date, formatLang
@@ -170,6 +171,27 @@ class L10nRoMessageSpv(models.Model):
             "total": money(total("PayableAmount") or with_tax),
             "note": _text(root, "./{*}Note"),
         }
+
+    @api.model
+    def _get_view(self, view_id=None, view_type="form", **options):
+        """Add the button of the purchase order to the panel when `l10n_ro_message_spv_purchase`
+        is installed: this module does not depend on it."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        quick_view = self.env.ref("l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_quick", False)
+        if quick_view and view == quick_view and "purchase_order_ids" in self._fields:
+            for button in arch.xpath("//header/button[@name='show_invoice']"):
+                button.addnext(
+                    E.button(
+                        name="show_purchase_order",
+                        string=self.env._("Order"),
+                        type="object",
+                        icon="shopping_cart",
+                        title=self.env._("Open the purchase order"),
+                        invisible="not purchase_order_ids",
+                    )
+                )
+                button.addnext(E.field(name="purchase_order_ids", invisible="1"))
+        return arch, view
 
     @api.model
     def _spv_read_party(self, party):

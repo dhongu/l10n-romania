@@ -118,6 +118,14 @@
                         invisible="not review_required or review_state in (False, 'pending')"
                     />
                     <button
+                        name="show_invoice"
+                        string="Invoice"
+                        type="object"
+                        icon="description"
+                        invisible="not invoice_id"
+                        title="Open the invoice"
+                    />
+                    <button
                         name="action_download_xml"
                         string="XML"
                         type="object"
