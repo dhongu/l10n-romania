@@ -27,6 +27,11 @@
 
    ![The action buttons of the panel](static/description/en/05_actiuni_panou.png)
 
+   *Invoice* opens the invoice linked to the message. *Order* opens its purchase order, when
+   *l10n_ro_message_spv_purchase* is installed. Each button is shown only when the document exists.
+
+   ![The buttons of the invoice and of the order](static/description/en/08_factura_si_comanda.png)
+
 4. The *List* view keeps all the columns, the grouping and the sorting; the panel works there too.
 
    ![The list with the side panel](static/description/en/06_lista_cu_panou.png)

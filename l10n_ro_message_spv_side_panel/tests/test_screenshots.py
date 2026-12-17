@@ -53,6 +53,7 @@ OPEN_INVOICE_ROW = (
     "  await new Promise((r) => setTimeout(r, 3000));"
     "})()"
 )
+OPEN_LINKED_CARD = OPEN_INVOICE_CARD.replace("TID 4521", "EA 00917")
 OPEN_TOTALS = (
     "(async () => {"
     "  const card = [...document.querySelectorAll('.o_kanban_record')].find((c) => c.innerText.includes('TID 4521'));"
@@ -114,6 +115,8 @@ class TestSpvSidePanelScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
             message.get_xml_fom_zip()
             if ref == "TID 4521":
                 cls.invoice_message = message
+            elif ref == "EA 00917":
+                cls.linked_message = message
         # a message whose archive has not been downloaded: a draft, with no data from the XML
         messages.create(
             {
@@ -198,10 +201,45 @@ class TestSpvSidePanelScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
             },
         ]
 
+    def _capture_linked(self, **options):
+        """Butoanele „Factură" și „Comandă", pe un mesaj cu ambele documente."""
+        message = self.linked_message
+        if "purchase_order_id" not in message._fields:
+            return
+        if not self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1):
+            self.env["stock.warehouse"].create({"name": "Depozit", "code": "DPZ", "company_id": self.env.company.id})
+        partner = self.env["res.partner"].create({"name": message.partner_name, "is_company": True})
+        message.write(
+            {
+                "partner_id": partner.id,
+                "state": "invoice",
+                "invoice_id": self.env["account.move"]
+                .create({"move_type": "in_invoice", "partner_id": partner.id, "ref": message.ref})
+                .id,
+                "purchase_order_id": self.env["purchase.order"].create({"partner_id": partner.id}).id,
+            }
+        )
+        self.env.flush_all()
+        shot = {
+            "url": self._url("kanban"),
+            "name": "08_factura_si_comanda.png",
+            "wait": ".o_kanban_record",
+            "eval": OPEN_LINKED_CARD,
+            "eval_wait": 1500,
+            "highlight": [
+                ".o_side_panel button[name='show_invoice']",
+                ".o_side_panel button[name='show_purchase_order']",
+            ],
+            "settle": 2000,
+        }
+        self.capture_screenshots([shot], **options)
+
     def test_capture_fise(self):
         """RO: capturile fișei consultant."""
         self.capture_screenshots(self._shots(), viewport=(1920, 1100))
+        self._capture_linked(viewport=(1920, 1100))
 
     def test_capture_usage(self):
         """EN: capturile pentru readme/USAGE.md."""
         self.capture_screenshots(self._shots(), lang="en_US", viewport=(1920, 1100))
+        self._capture_linked(lang="en_US", viewport=(1920, 1100))
