@@ -49,7 +49,8 @@
             <xpath expr="//field[@name='invoice_id']" position="after">
                 <field name="purchase_order_ids" widget="many2many_tags" optional="hide" />
             </xpath>
-            <xpath expr="//list/button[@name='action_download_pdf']" position="before">
+            <!-- la sfârșitul listei: butoanele de descărcare lipsesc din versiunile mai vechi ale modulului de bază -->
+            <xpath expr="//list" position="inside">
                 <button
                     name="show_purchase_order"
                     type="object"

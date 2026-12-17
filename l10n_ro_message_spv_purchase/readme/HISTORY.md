@@ -2,6 +2,9 @@
 
 **Fixed**
 
+- The module no longer fails to update with an older version of *l10n_ro_message_spv*, whose list has
+  no download buttons ("cannot be located in parent view"). The *Order* button is now the last one of
+  the row.
 - The test of the *Order* button no longer fails on a database whose default taxes belong to another
   country than the test company. No functional change.
 
