@@ -7,5 +7,5 @@
     "Configurable aging intervals",
     "Pivot and list views per warehouse"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/03_pivot_vechime.png", "crop": [0, 0, 520]}
 }

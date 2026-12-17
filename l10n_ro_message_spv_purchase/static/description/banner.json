@@ -7,5 +7,5 @@
     "Purchase reference read from the XML",
     "SPV XML attached to the order"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/02_notificare_import_direct.png", "crop": [0, 110, 520]}
 }

@@ -7,5 +7,5 @@
     "Fix entries and valuation in one click",
     "Flags receptions without vendor bill"
   ],
-  "screenshot": {"file": "static/description/en/05_note_contabile.png", "crop": [0, 0, 854]}
+  "screenshot": {"file": "static/description/08_nota_ajustare.png", "crop": [0, 0, 520]}
 }
