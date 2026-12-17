@@ -3,5 +3,5 @@
   "summary": "Delete, confirm or change vehicle on batch UITs",
   "lang": "en",
   "features": ["Delete or confirm a batch UIT", "Change the vehicle on a batch", "ANAF status tracked in the chatter"],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/banner_uit.png", "crop": [0, 166, 1245]}
 }
