@@ -44,7 +44,10 @@ prezente `l10n_ro_etransport_uit_actions` și `l10n_ro_edi_stock_batch`.
 
 **Inventar → Operațiuni → Transferuri în lot**, deschideți lotul. Cu notificarea **Validat**, antetul
 arată **Șterge UIT**, **Confirmă UIT** și **Schimbă vehiculul**. Dialogul și regulile sunt aceleași ca
-pe transfer (vezi fișa `l10n_ro_etransport_uit_actions`, pasul 2).
+pe transfer (vezi fișa `l10n_ro_etransport_uit_actions`, pasul 2). Codul UIT al lotului se vede în fila
+**Documente eTransport**.
+
+![Lot cu UIT validat și butoanele de acțiune](../static/description/01_lot_uit_butoane.png)
 
 ### Pasul 2 — Urmărirea evenimentelor
 
@@ -94,14 +97,14 @@ Nu se generează note contabile.
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**, fără capturi (`consultant_sheet: "simple"`). Dacă se vor adăuga, capturile
-planificate, în ordinea pașilor:
+Fișa are captura pasului 1; celelalte sunt planificate, în ordinea pașilor. `banner_uit.png` este același
+ecran, mărit și fără marcaje, folosit în bannerul Apps Store.
 
-| # | Fișier planificat | Conținut |
-|---|---|---|
-| 1 | `01_lot_uit_butoane.png` | Lotul cu notificarea Validat și butoanele de acțiune |
-| 2 | `02_lot_evenimente_uit.png` | Tab-ul eTransport al lotului cu Evenimente UIT |
-| 3 | `03_lot_anulare_stergere.png` | Dialogul deschis de Anulează pe lot |
+| # | Fișier | Conținut | Stare |
+|---|---|---|---|
+| 1 | `01_lot_uit_butoane.png` | Lotul cu notificarea Validat și butoanele de acțiune | realizată |
+| 2 | `02_lot_evenimente_uit.png` | Tab-ul eTransport al lotului cu Evenimente UIT | planificată |
+| 3 | `03_lot_anulare_stergere.png` | Dialogul deschis de Anulează pe lot | planificată |
 
 Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
 `ScreenshotCase` din `l10n_ro_doc_screenshots`), în română.

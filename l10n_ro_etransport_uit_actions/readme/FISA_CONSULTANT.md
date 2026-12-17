@@ -55,7 +55,10 @@ Nu se generează note contabile. Date pentru demo:
 
 **Inventar → Operațiuni → Transferuri**, deschideți transferul. Cât timp notificarea are starea
 **Validat**, UIT-ul nu e șters și niciun alt eveniment nu așteaptă răspunsul ANAF, antetul arată
-butoanele **Șterge UIT**, **Confirmă UIT** și **Schimbă vehiculul**.
+butoanele **Șterge UIT**, **Confirmă UIT** și **Schimbă vehiculul**. Codul UIT se vede în fila
+**Documente eTransport**.
+
+![Transfer cu UIT validat și butoanele de acțiune](../static/description/01_transfer_uit_butoane.png)
 
 ### Pasul 2 — Trimiterea unui eveniment
 
@@ -150,15 +153,15 @@ avertizare la ștergerea refuzată pe un transfer anulat.
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**, fără capturi (`consultant_sheet: "simple"`). Dacă se vor adăuga, capturile
-planificate, în ordinea pașilor:
+Fișa are captura pasului 1; celelalte sunt planificate, în ordinea pașilor. `banner_uit.png` este același
+ecran, mărit și fără marcaje, folosit în bannerul Apps Store.
 
-| # | Fișier planificat | Conținut |
-|---|---|---|
-| 1 | `01_transfer_uit_butoane.png` | Transferul cu notificarea Validat și butoanele de acțiune |
-| 2 | `02_dialog_actiune.png` | Dialogul Acțiune UIT eTransport, pe Modificare vehicul |
-| 3 | `03_evenimente_uit.png` | Tab-ul eTransport cu tabelul Evenimente UIT |
-| 4 | `04_anulare_stergere.png` | Dialogul deschis de Anulează, cu Ștergere blocată |
+| # | Fișier | Conținut | Stare |
+|---|---|---|---|
+| 1 | `01_transfer_uit_butoane.png` | Transferul cu notificarea Validat și butoanele de acțiune | realizată |
+| 2 | `02_dialog_actiune.png` | Dialogul Acțiune UIT eTransport, pe Modificare vehicul | planificată |
+| 3 | `03_evenimente_uit.png` | Tab-ul eTransport cu tabelul Evenimente UIT | planificată |
+| 4 | `04_anulare_stergere.png` | Dialogul deschis de Anulează, cu Ștergere blocată | planificată |
 
 Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
 `ScreenshotCase` din `l10n_ro_doc_screenshots`), în română.
