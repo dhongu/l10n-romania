@@ -81,6 +81,16 @@ class TestMessageSpvPurchaseScreenshots(ScreenshotCase or object):
                 "state": "draft",
             }
         )
+        # Mesaj deja legat de o comandă: pe el apare butonul „Comandă".
+        cls.message_linked = cls.message.copy(
+            {
+                "name": "5138472919",
+                "ref": "FMS-2026-00422",
+                "purchase_ref": "CMD-2026-0422",
+                "details": "Factura FMS-2026-00422 emisă de Furnizor Materiale SRL",
+                "purchase_order_id": cls.purchase.copy({"partner_ref": "CMD-2026-0422"}).id,
+            }
+        )
         cls.env.flush_all()
 
     def test_capture_fise(self):
@@ -103,6 +113,14 @@ class TestMessageSpvPurchaseScreenshots(ScreenshotCase or object):
                         "button[name='action_create_purchase']",
                         "div[name='purchase_ref']",
                     ],
+                    "settle": 2500,
+                    "full": True,
+                },
+                {
+                    "url": f"id={self.message_linked.id}&model=l10n.ro.message.spv&view_type=form",
+                    "name": "04_buton_comanda.png",
+                    "wait": ".o_form_view",
+                    "highlight": ["button[name='show_purchase_order']", "div[name='purchase_order_id']"],
                     "settle": 2500,
                     "full": True,
                 },

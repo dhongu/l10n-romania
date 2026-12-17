@@ -1,3 +1,20 @@
+## 20.0.0.1.0 (2026-12-17)
+
+**Added**
+
+- Button *Order* on the form of the SPV message and on each row of the list, plus the column
+  *Purchase Orders* (hidden by default). It opens the order linked to the message or, when there is
+  none, the order of the invoice lines.
+
+**Changed**
+
+- *Find Order* and *Create Order* on a message already linked to an order open that order, without
+  importing the XML again, instead of showing an error (#9055).
+
+**Fixed**
+
+- The list shown when several orders match the reference failed to open in Odoo 20.
+
 ## 20.0.0.0.14 (2026-12-03)
 
 **Changed**

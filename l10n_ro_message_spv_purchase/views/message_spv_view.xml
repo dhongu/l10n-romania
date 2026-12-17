@@ -8,6 +8,15 @@
         <field name="arch" type="xml">
             <!-- butoane separate: găsește și creează (crează caută mai întâi) -->
             <xpath expr="//form/header" position="inside">
+                <field name="purchase_order_ids" invisible="1" />
+                <button
+                    name="show_purchase_order"
+                    string="Order"
+                    type="object"
+                    icon="shopping_cart"
+                    title="Open the purchase order"
+                    invisible="not purchase_order_ids"
+                />
                 <button
                     name="action_find_purchase"
                     string="Găsește Comanda"
@@ -28,6 +37,26 @@
             <xpath expr="//field[@name='ref']" position="after">
                 <field name="purchase_ref" />
                 <field name="purchase_order_id" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_l10n_ro_message_spv_tree_inherit_purchase" model="ir.ui.view">
+        <field name="name">l10n.ro.message.spv.list.inherit.purchase</field>
+        <field name="model">l10n.ro.message.spv</field>
+        <field name="inherit_id" ref="l10n_ro_message_spv.view_l10n_ro_message_spv_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_id']" position="after">
+                <field name="purchase_order_ids" widget="many2many_tags" optional="hide" />
+            </xpath>
+            <xpath expr="//list/button[@name='action_download_pdf']" position="before">
+                <button
+                    name="show_purchase_order"
+                    type="object"
+                    icon="shopping_cart"
+                    title="Open the purchase order"
+                    invisible="not purchase_order_ids"
+                />
             </xpath>
         </field>
     </record>
