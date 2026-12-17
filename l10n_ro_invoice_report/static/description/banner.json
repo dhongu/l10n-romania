@@ -7,5 +7,5 @@
     "Delegate and transport details",
     "Receipts and cash payment orders"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/04_dispozitie_plata.png", "crop": [0, 210, 760]}
 }

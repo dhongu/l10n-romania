@@ -7,5 +7,5 @@
     "Works on the native stock valuation",
     "Blocks mixed-journal transfers"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/03_nota_in_jurnalul_depozitului.png", "crop": [0, 0, 520]}
 }

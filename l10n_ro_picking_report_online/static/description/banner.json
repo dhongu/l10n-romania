@@ -8,5 +8,5 @@
     "Aviz de însoțire, livrare, bon de consum",
     "Fără Python: se importă pe Odoo Online"
   ],
-  "screenshot": {"file": "static/description/07_nir_pret_vanzare.png", "crop": [0, 0, 1000]}
+  "screenshot": {"file": "static/description/05_nir.png", "crop": [0, 330, 520]}
 }

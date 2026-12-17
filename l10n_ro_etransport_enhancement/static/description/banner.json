@@ -7,5 +7,5 @@
     "Network errors handled, no duplicate UIT",
     "Border crossing to customs office route"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/08_corectie_uit.png", "crop": [0, 98, 434]}
 }

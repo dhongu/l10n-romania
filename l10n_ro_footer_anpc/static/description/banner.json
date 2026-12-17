@@ -4,5 +4,5 @@
   "summary": "Pictograma ANPC SAL în subsolul site-ului",
   "lang": "ro",
   "features": ["Pictograma SAL de 250 x 50 px", "Link către reclamatiisal.anpc.ro", "Merge și pe Odoo Online"],
-  "screenshot": {"file": "static/description/01_import_modul.png", "crop": [0, 0, 549]}
+  "screenshot": {"file": "static/description/03_subsol_mobil.png", "crop": [130, 10, 520]}
 }

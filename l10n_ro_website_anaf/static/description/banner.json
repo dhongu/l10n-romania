@@ -8,5 +8,5 @@
     "Warnings for inactive or struck-off firms",
     "Cached, rate-limited public look-up"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/10_adresa_salvata.png", "crop": [0, 0, 700]}
 }

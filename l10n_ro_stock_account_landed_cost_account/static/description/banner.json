@@ -7,5 +7,5 @@
     "Pickings suggested from the purchase",
     "Service product accounts on bill lines"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/08_note_intermediary.png", "crop": [0, 0, 520]}
 }

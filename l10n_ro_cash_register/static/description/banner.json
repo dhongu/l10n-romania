@@ -7,5 +7,5 @@
     "Daily closing freezes the balance",
     "Cash count by denomination"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/05_raport_pdf.png", "crop": [0, 0, 880]}
 }

@@ -7,5 +7,5 @@
     "Address checks before posting",
     "UBL fields kept within size limits"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/10_dashboard_efactura_spv.png", "crop": [0, 0, 520]}
 }
