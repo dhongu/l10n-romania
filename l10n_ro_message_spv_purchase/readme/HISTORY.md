@@ -1,3 +1,10 @@
+## 19.0.0.1.1 (2026-12-17)
+
+**Fixed**
+
+- The test of the *Order* button no longer fails on a database whose default taxes belong to another
+  country than the test company. No functional change.
+
 ## 19.0.0.1.0 (2026-12-17)
 
 **Added**
