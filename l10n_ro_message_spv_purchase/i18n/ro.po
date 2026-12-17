@@ -28,16 +28,6 @@ msgstr ""
 
 #. module: l10n_ro_message_spv_purchase
 #. odoo-python
-#: code:addons/l10n_ro_message_spv_purchase/models/message_spv.py:0
-msgid ""
-"Acest mesaj SPV este deja legat de comanda de achiziție %(po)s. Documentul a"
-" fost deja procesat — nu-l reprocesați din nou."
-msgstr ""
-"Acest mesaj SPV este deja legat de comanda de achiziție %(po)s. Documentul a"
-" fost deja procesat — nu-l reprocesați din nou."
-
-#. module: l10n_ro_message_spv_purchase
-#. odoo-python
 #: code:addons/l10n_ro_message_spv_purchase/models/account_move.py:0
 msgid ""
 "Atenție duplicat: a fost importată din SPV factura %(inv)s pentru aceeași "
@@ -197,6 +187,7 @@ msgstr "Comandă de achiziție"
 #. module: l10n_ro_message_spv_purchase
 #. odoo-python
 #: code:addons/l10n_ro_message_spv_purchase/models/message_spv.py:0
+#: model:ir.model.fields,field_description:l10n_ro_message_spv_purchase.field_l10n_ro_message_spv__purchase_order_ids
 msgid "Purchase Orders"
 msgstr "Comenzi de achiziție"
 
@@ -204,3 +195,19 @@ msgstr "Comenzi de achiziție"
 #: model:ir.model.fields,field_description:l10n_ro_message_spv_purchase.field_l10n_ro_message_spv__purchase_ref
 msgid "Purchase Reference"
 msgstr "Referință achiziție"
+
+#. module: l10n_ro_message_spv_purchase
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_purchase.view_l10n_ro_message_spv_form_inherit_purchase
+msgid "Order"
+msgstr "Comandă"
+
+#. module: l10n_ro_message_spv_purchase
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_purchase.view_l10n_ro_message_spv_form_inherit_purchase
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_purchase.view_l10n_ro_message_spv_tree_inherit_purchase
+msgid "Open the purchase order"
+msgstr "Deschide comanda de achiziție"
+
+#. module: l10n_ro_message_spv_purchase
+#: model:ir.model.fields,help:l10n_ro_message_spv_purchase.field_l10n_ro_message_spv__purchase_order_ids
+msgid "The order linked to the message or, when there is none, the orders of the invoice lines."
+msgstr "Comanda legată de mesaj sau, dacă nu există, comenzile din liniile facturii."

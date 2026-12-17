@@ -12,6 +12,27 @@ class MessageSPV(models.Model):
 
     purchase_ref = fields.Char(string="Purchase Reference")
     purchase_order_id = fields.Many2one("purchase.order")
+    purchase_order_ids = fields.Many2many(
+        "purchase.order",
+        string="Purchase Orders",
+        compute="_compute_purchase_order_ids",
+        compute_sudo=True,
+        help="The order linked to the message or, when there is none, the orders of the invoice lines.",
+    )
+
+    @api.depends("purchase_order_id", "invoice_id.invoice_line_ids.purchase_line_id.order_id")
+    def _compute_purchase_order_ids(self):
+        for message in self:
+            message.purchase_order_ids = (
+                message.purchase_order_id or message.invoice_id.invoice_line_ids.purchase_line_id.order_id
+            )
+
+    def show_purchase_order(self):
+        """Open the purchase order of the messages: the form for one order, the list for several."""
+        orders = self.purchase_order_ids
+        if len(orders) == 1:
+            return self._action_open_purchase_form(orders)
+        return self._action_open_purchase_list([("id", "in", orders.ids)])
 
     def process_xml(self, xml_tree, attachment_xml):
         values = super().process_xml(xml_tree, attachment_xml)
@@ -110,13 +131,7 @@ class MessageSPV(models.Model):
                 )
             )
             return wizard.action_preview_or_import()
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": "purchase.order",
-            "res_id": purchase.id,
-            "view_mode": "form",
-            "target": "current",
-        }
+        return self._action_open_purchase_form(purchase)
 
     def _clone_xml_attachment_for_purchase(self, purchase):
         """Creează o COPIE a atașamentului XML SPV pe comanda de achiziție.
@@ -181,6 +196,15 @@ class MessageSPV(models.Model):
             _logger.error(e)
 
         return Attachment.create(vals)
+
+    def _action_open_purchase_form(self, purchase):
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "purchase.order",
+            "res_id": purchase.id,
+            "view_mode": "form",
+            "target": "current",
+        }
 
     def _action_open_purchase_list(self, domain):
         return {
@@ -265,8 +289,8 @@ class MessageSPV(models.Model):
         - Dacă găsește exact una: o leagă, postează nota și deschide formularul.
         - Dacă găsește mai multe: deschide lista cu domeniul de căutare.
         - Dacă nu găsește: ridică un mesaj informativ (nu creează nimic).
-        - Dacă mesajul e deja legat de comanda găsită (al doilea click pe același
-          mesaj): ridică UserError în loc să reproceseze XML-ul - reprocesarea
+        - Dacă mesajul e deja legat de o comandă (al doilea click pe același
+          mesaj): doar deschide comanda, fără să reproceseze XML-ul - reprocesarea
           declanșează importul automat din `deltatech_purchase_ubl`, care poate crea
           produse/linii/recepție/factură duplicate (vezi tichet #9055).
         """
@@ -275,6 +299,9 @@ class MessageSPV(models.Model):
             raise UserError(
                 self.env._("Această acțiune este disponibilă doar pentru facturile de achiziție primite prin SPV.")
             )
+        if self.purchase_order_id:
+            # deja legat: doar deschidem comanda, fără să reimportăm XML-ul (tichet #9055)
+            return self._action_open_purchase_form(self.purchase_order_id)
         ref_to_use = self._get_purchase_ref()
         if not ref_to_use:
             raise UserError(
@@ -286,14 +313,6 @@ class MessageSPV(models.Model):
         found = self._purchase_search_from_ref(ref_to_use)
 
         if len(found) == 1:
-            if self.purchase_order_id == found:
-                raise UserError(
-                    self.env._(
-                        "Acest mesaj SPV este deja legat de comanda de achiziție %(po)s. "
-                        "Documentul a fost deja procesat — nu-l reprocesați din nou.",
-                        po=found.display_name,
-                    )
-                )
             self.purchase_order_id = found.id
             xml_attachment = self._post_spv_xml_on_purchase(found)
             return self._action_review_purchase_import(found, xml_attachment)
@@ -332,8 +351,8 @@ class MessageSPV(models.Model):
         - >1 rezultate: deschide lista de comenzi pentru alegere (nu creează).
         - 0 rezultate: creează un PO draft pe partenerul setat, îl leagă și deschide,
           apoi postează nota cu XML. Dacă lipsește partenerul, ridică eroare.
-        - Dacă mesajul e deja legat de comanda găsită (al doilea click pe același
-          mesaj): ridică UserError în loc să reproceseze XML-ul - reprocesarea
+        - Dacă mesajul e deja legat de o comandă (al doilea click pe același
+          mesaj): doar deschide comanda, fără să reproceseze XML-ul - reprocesarea
           declanșează importul automat din `deltatech_purchase_ubl`, care poate crea
           produse/linii/recepție/factură duplicate (vezi tichet #9055).
         """
@@ -342,6 +361,9 @@ class MessageSPV(models.Model):
             raise UserError(
                 self.env._("Această acțiune este disponibilă doar pentru facturile de achiziție primite prin SPV.")
             )
+        if self.purchase_order_id:
+            # deja legat: doar deschidem comanda, fără să reimportăm XML-ul (tichet #9055)
+            return self._action_open_purchase_form(self.purchase_order_id)
         ref_to_use = self._get_purchase_ref()
         if not ref_to_use:
             raise UserError(
@@ -353,14 +375,6 @@ class MessageSPV(models.Model):
         found = self._purchase_search_from_ref(ref_to_use)
 
         if len(found) == 1:
-            if self.purchase_order_id == found:
-                raise UserError(
-                    self.env._(
-                        "Acest mesaj SPV este deja legat de comanda de achiziție %(po)s. "
-                        "Documentul a fost deja procesat — nu-l reprocesați din nou.",
-                        po=found.display_name,
-                    )
-                )
             self.purchase_order_id = found.id
             xml_attachment = self._post_spv_xml_on_purchase(found)
             return self._action_review_purchase_import(found, xml_attachment)

@@ -48,6 +48,7 @@ Modulul **nu generează note contabile**. Datele cu care lucrează:
 |---|---|---|
 | **Referință achiziție** | formularul mesajului SPV, sub *Referință* | citită din XML (`OrderReference/ID`) la procesarea mesajului |
 | **Comandă de achiziție** | formularul mesajului SPV | completată de butoanele modulului |
+| **Comenzi de achiziție** | lista *Mesaje SPV*, coloană ascunsă implicit (se bifează din selectorul de coloane) | comanda legată de mesaj sau, dacă nu există, comenzile din liniile facturii |
 | Copia XML-ului facturii | atașament și notă în jurnalul comenzii | XML-ul facturii sau, dacă factura nu e creată încă, arhiva ZIP descărcată de la ANAF |
 | Cantitatea facturată pe liniile comenzii | comanda de achiziție | legarea liniilor facturii de liniile comenzii |
 
@@ -84,9 +85,9 @@ prima legare).
    furnizor și ale companiei mesajului.
 2. **Referință achiziție** are valoare. Dacă e goală, se caută după **Referință**; dacă și aceasta
    lipsește, butoanele dau eroare.
-3. **Comandă de achiziție** e goală. Dacă e deja completată, mesajul a fost procesat: nu apăsați din
-   nou butoanele (al doilea clic pe aceeași comandă e blocat, ca să nu se dubleze produsele, liniile
-   sau factura).
+3. **Comandă de achiziție** e goală. Dacă e deja completată, mesajul a fost procesat: ambele butoane
+   deschid doar comanda legată, fără să importe din nou XML-ul, ca să nu se dubleze produsele, liniile
+   sau factura. Ca să legați altă comandă, goliți întâi câmpul.
 
 ![Formularul mesajului SPV 5138472916 de tip Factură achiziție, partener Furnizor Materiale SRL: în antet sunt evidențiate butoanele Găsește Comanda (1) și Creează Comanda (2), iar în grupul Referință câmpul Referință achiziție CMD-2026-0418 (3); câmpul Comandă de achiziție este încă gol, starea Ciornă](screenshots/01_mesaj_spv_butoane.png)
 
@@ -97,6 +98,9 @@ doar la furnizorul și compania mesajului, și doar între comenzile care **nu s
 
 Când referința din XML are doar cifre (de exemplu „1857”), se găsește și comanda al cărei număr se
 termină cu aceleași cifre, fără zerourile din față: „1857” găsește „P01857”, dar nu și „P11857”.
+
+Dacă mesajul este deja legat de o comandă, ambele butoane deschid acea comandă, fără altă căutare și
+fără să importe din nou XML-ul.
 
 - **Găsește Comanda** — nu creează nimic:
   - o singură comandă găsită: o leagă de mesaj și continuă cu importul (mai jos);
@@ -157,6 +161,22 @@ Apăsați **Importă** abia după ce ați trecut prin toate liniile roșii și g
 
 ![Fereastra Importă UBL deschisă peste mesajul SPV 5138472918: linia FM-COT-110 Cot PVC 110 mm este verde, cu acțiunea Folosește produsul și potrivire după cod furnizor; linia FM-RED-063 Reductie PVC 110/63 mm este roșie, cu tipul de potrivire Negăsit și acțiunea Ignoră evidențiată; dedesubt sunt bifate Actualizează prețurile furnizorului și Creează factură furnizor, cu butoanele Importă și Închide](screenshots/03_preview_decizie_linii.png)
 
+### Pasul 4 — Deschideți comanda din mesaj
+
+Butonul **Comandă** (cu iconița de coș) deschide comanda de achiziție a mesajului. Îl găsiți în două locuri:
+
+- în antetul formularului mesajului SPV;
+- pe fiecare rând din lista *Mesaje SPV*, doar ca iconiță, cu textul „Deschide comanda de achiziție”.
+
+Butonul apare doar când mesajul are o comandă:
+
+- dacă **Comandă de achiziție** e completată pe mesaj, se deschide acea comandă;
+- dacă nu, se deschide comanda din liniile facturii legate de mesaj (de exemplu, o factură creată din
+  comandă și legată apoi de mesaj);
+- dacă liniile facturii țin de mai multe comenzi, se deschide lista lor.
+
+![Formularul mesajului SPV 5138472919, legat de o comandă: în antet este evidențiat butonul Comandă (1), iar în grupul Referință câmpul Comandă de achiziție este completat (2)](screenshots/04_buton_comanda.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu intră în nicio declarație. Factura de furnizor se creează
@@ -197,7 +217,13 @@ de duplicat din jurnal.
 - [ ] **Referință achiziție** se completează din XML când furnizorul a trecut referința comenzii.
 - [ ] **Găsește Comanda** cu o singură comandă deschisă la furnizor, cu aceeași referință: comanda se
       leagă, iar în jurnalul ei apare nota „Legat din mesajul SPV ..." cu XML-ul atașat.
-- [ ] A doua apăsare pe același mesaj, după legare, dă mesajul că documentul a fost deja procesat.
+- [ ] A doua apăsare pe **Găsește Comanda** sau **Creează Comanda**, după legare, deschide comanda legată;
+      în jurnalul comenzii nu apare o notă nouă, iar liniile nu se dublează.
+- [ ] Butonul **Comandă** apare în formular și pe rândul din listă doar la mesajele cu comandă și
+      deschide comanda legată.
+- [ ] Pe un mesaj fără **Comandă de achiziție**, dar cu o factură creată dintr-o comandă, butonul
+      **Comandă** deschide comanda din liniile facturii.
+- [ ] Coloana **Comenzi de achiziție** se poate afișa din selectorul de coloane al listei.
 - [ ] **Găsește Comanda** cu **Referință achiziție** „1857”, cu comenzile „P01857” și „P11857” deschise la
       același furnizor: se leagă „P01857”, iar „P11857” nu.
 - [ ] **Găsește Comanda** pe o referință care există doar pe o comandă facturată complet: mesajul
@@ -219,7 +245,7 @@ de duplicat din jurnal.
 | „Nu există o referință pentru a căuta comanda de achiziție..." (la **Găsește Comanda**) sau „Nu există o referință pentru a căuta sau crea comanda de achiziție..." (la **Creează Comanda**) | mesajul nu are nici **Referință achiziție**, nici **Referință** (mesajul le numește cu etichetele englezești *Purchase Reference* și *Reference*) | completați unul dintre câmpuri, apoi apăsați din nou |
 | „Nu a fost găsită nicio comandă de achiziție după referința '...'." | nicio comandă a furnizorului (și a companiei) nu are referința | verificați **Referință furnizor** pe comandă sau folosiți **Creează Comanda** |
 | „Comanda de achiziție ... are referința '...', dar este deja facturată complet (...)." | referința e pe o comandă deja facturată complet: fie factura e un duplicat, fie furnizorul a reutilizat referința | deschideți facturile numite în mesaj: dacă una dintre ele este chiar factura din SPV, completați-o în câmpul **Factură** din grupul *Referință* al mesajului SPV (mesajul trece astfel la factura existentă, fără o factură nouă); dacă e o factură nouă, cu referință reutilizată, folosiți **Creează Comanda** |
-| „Acest mesaj SPV este deja legat de comanda de achiziție ... Documentul a fost deja procesat..." | butonul a fost apăsat a doua oară pe același mesaj | nu reprocesați; deschideți comanda din câmpul **Comandă de achiziție** |
+| **Găsește Comanda** sau **Creează Comanda** deschide direct comanda, fără import | mesajul este deja legat de acea comandă (nu e o eroare) | continuați în comandă; pentru altă comandă, goliți **Comandă de achiziție** și apăsați din nou |
 | „Nu există un partener setat pe mesaj..." | **Creează Comanda** fără partener pe mesaj | completați **Partener** pe mesaj |
 | „Această acțiune este disponibilă doar pentru facturile de achiziție primite prin SPV." | mesajul nu e o factură sau un bon de achiziție | butoanele nu se aplică mesajelor de vânzare |
 | Se deschide o listă de comenzi în loc de una | mai multe comenzi deschise au aceeași referință | corectați **Referință furnizor** pe comenzile care nu corespund facturii, apoi apăsați din nou **Găsește Comanda** pe mesaj |
@@ -241,6 +267,7 @@ Capturile 02 și 03 se generează doar cu `deltatech_purchase_ubl` instalat. Reg
 | `01_mesaj_spv_butoane.png` | mesajul SPV cu butoanele Găsește Comanda / Creează Comanda și Referință achiziție |
 | `02_notificare_import_direct.png` | comanda creată, cu liniile importate direct și notificarea |
 | `03_preview_decizie_linii.png` | previzualizarea importului, cu o linie neidentificată pe Ignoră |
+| `04_buton_comanda.png` | butonul Comandă pe un mesaj legat de o comandă |
 
 ## 11. Observații pentru manual
 
