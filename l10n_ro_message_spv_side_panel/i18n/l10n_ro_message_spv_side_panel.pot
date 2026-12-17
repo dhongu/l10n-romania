@@ -120,6 +120,7 @@ msgstr ""
 #. module: l10n_ro_message_spv_side_panel
 #: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.spv_invoice_document
 #: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_side_panel
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_quick
 msgid "Invoice"
 msgstr ""
 
@@ -241,4 +242,21 @@ msgstr ""
 #. module: l10n_ro_message_spv_side_panel
 #: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_quick
 msgid "ZIP"
+msgstr ""
+
+#. module: l10n_ro_message_spv_side_panel
+#: model_terms:ir.ui.view,arch_db:l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_quick
+msgid "Open the invoice"
+msgstr ""
+
+#. module: l10n_ro_message_spv_side_panel
+#. odoo-python
+#: code:addons/l10n_ro_message_spv_side_panel/models/message_spv.py:0
+msgid "Order"
+msgstr ""
+
+#. module: l10n_ro_message_spv_side_panel
+#. odoo-python
+#: code:addons/l10n_ro_message_spv_side_panel/models/message_spv.py:0
+msgid "Open the purchase order"
 msgstr ""

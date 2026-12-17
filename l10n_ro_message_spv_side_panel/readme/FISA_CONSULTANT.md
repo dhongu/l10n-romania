@@ -86,7 +86,8 @@ identificatorul mesajului, tipul și data, cu mențiunea „Arhiva nu a fost des
 Un clic pe card deschide panoul. Cardul selectat se evidențiază. În panou citiți, de sus în jos:
 
 - butoanele **Creează factura**, **XML**, **PDF** și **ZIP** (și **Acceptă** / **Respinge** când
-  verificarea facturilor primite e activă);
+  verificarea facturilor primite e activă); **Factură** și **Comandă**, când mesajul are factură,
+  respectiv comandă de achiziție (Pasul 3);
 - câmpurile care nu se văd în document: partenerul (gol dacă furnizorul nu există încă în Odoo),
   **CUI (XML)**, factura din Odoo, totalul și starea verificării; starea mesajului este o bară de stare
   lângă butoane (Ciornă, Descărcat, Factură, Efectuat). **CUI (XML)** este codul fiscal al **celeilalte
@@ -142,12 +143,18 @@ comanda sau cu recepția, înainte de a crea factura de furnizor.
   respingerea cere un motiv.
 - **Înapoi la verificare** — apare după o acceptare sau o respingere și readuce mesajul la
   verificare.
+- **Factură** — deschide factura din Odoo legată de mesaj. Apare doar după ce mesajul are o factură.
+- **Comandă** — deschide comanda de achiziție a mesajului: comanda legată de mesaj sau, dacă nu există,
+  cea din liniile facturii. Apare doar când modulul `l10n_ro_message_spv_purchase` este instalat și
+  mesajul are o comandă.
 - **XML**, **PDF**, **ZIP** — descarcă XML-ul facturii, PDF-ul (cel încorporat de furnizor în XML sau,
   dacă lipsește, cel generat de ANAF) și arhiva semnată de ANAF.
 
 Un mesaj fără arhivă descărcată nu are butoane de descărcare, iar documentul rămâne gol.
 
 ![Antetul panoului pe factura TID 4521: butoanele Creează factura, XML, PDF și ZIP, evidențiate și numerotate de la 1 la 4, în rândul de sub săgețile de navigare](../static/description/05_actiuni_panou.png)
+
+![Antetul panoului pe factura EA 00917, care are factură și comandă în Odoo: butoanele Factură (1) și Comandă (2) sunt evidențiate, lângă XML, PDF și ZIP](../static/description/08_factura_si_comanda.png)
 
 ### Pasul 4 — Lista, când aveți nevoie de coloane, sortare sau grupare
 
@@ -178,6 +185,7 @@ panou urmează regulile modulului *Mesaje SPV*.
 |---|---|
 | `l10n_ro_message_spv` | mesajele SPV, descărcarea arhivelor, crearea facturii de furnizor, verificarea internă |
 | `deltatech_web_side_panel` | panoul lateral generic (kanban și listă) |
+| `l10n_ro_message_spv_purchase` (opțional) | leagă mesajul de comanda de achiziție; cu el instalat, panoul are butonul **Comandă** |
 
 **Ce e automat:** citirea CUI-ului, a documentului și a liniilor din XML, la deschiderea mesajului.
 **Ce rămâne manual:** verificarea pe ecran, crearea facturii, acceptarea sau respingerea.
@@ -196,6 +204,9 @@ panou urmează regulile modulului *Mesaje SPV*.
 - [ ] Totalul din panou coincide cu totalul din document; după crearea facturii, câmpul **Total**
       se colorează în roșu dacă diferă de suma facturii create.
 - [ ] Documentul arată toate liniile din XML.
+- [ ] Butonul **Factură** apare doar pe mesajele cu factură și deschide factura legată.
+- [ ] Cu `l10n_ro_message_spv_purchase` instalat, butonul **Comandă** apare doar pe mesajele cu comandă și
+      deschide comanda de achiziție; fără acel modul, butonul nu apare.
 - [ ] Săgețile din panou trec la mesajul următor și la cel anterior, iar cardul selectat se evidențiază.
 - [ ] Un mesaj cu eroare, fără arhivă, se deschide în panou fără mesaje de eroare în ecran.
 - [ ] Un utilizator fără drept de Contabil nu vede butoanele *Creează factura*, *Acceptă*, *Respinge* și
@@ -241,6 +252,7 @@ planul RO, cu mesaje SPV construite local, fără apeluri la ANAF. Regenerare:
 | `05_actiuni_panou.png` | butoanele de acțiune din antetul panoului |
 | `06_lista_cu_panou.png` | lista mesajelor cu panoul deschis |
 | `07_formular_complet.png` | formularul complet, cu documentul sub câmpuri |
+| `08_factura_si_comanda.png` | butoanele Factură și Comandă din panou (se generează doar cu `l10n_ro_message_spv_purchase` instalat) |
 
 ## 11. Observații pentru manual
 

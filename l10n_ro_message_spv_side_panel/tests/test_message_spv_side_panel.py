@@ -153,6 +153,15 @@ class TestMessageSpvSidePanel(TransactionCase):
         self.assertEqual(len(data["lines"]), 2)
         self.assertEqual(data["lines"][1]["quantity"], "1")
 
+    def test_panel_opens_the_documents(self):
+        """The invoice always; the purchase order only when the purchase module is installed."""
+        model = self.env["l10n.ro.message.spv"]
+        view = self.env.ref("l10n_ro_message_spv_side_panel.view_l10n_ro_message_spv_form_quick")
+        arch = etree.fromstring(model.get_view(view.id, "form")["arch"])
+        self.assertEqual(len(arch.xpath("//header/button[@name='show_invoice']")), 1)
+        with_purchase = "purchase_order_ids" in model._fields
+        self.assertEqual(len(arch.xpath("//header/button[@name='show_purchase_order']")), int(with_purchase))
+
     def test_message_without_xml(self):
         message = self._message()
         self.assertFalse(message.spv_party_vat)
