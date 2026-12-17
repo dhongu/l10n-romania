@@ -22,8 +22,10 @@ twice.
     the reference as vendor reference, and links it.
 - When the reference only belongs to an order that is already fully invoiced,
   *Find Order* does not link it again; the error names the order and its bills.
-- A second click on a message already linked to the found order is blocked, so
+- On a message already linked to an order, both buttons only open that order, so
   the document is not processed twice.
+- *Order* button on the message form and on each row of the list: opens the order
+  linked to the message or, when there is none, the order of the invoice lines.
 - When a PO is found or created, a note is posted in the PO chatter with a copy
   of the SPV XML attached (`ir.attachment` on `purchase.order`, deduplicated by
   checksum or by name and mimetype). When the vendor bill does not exist yet,

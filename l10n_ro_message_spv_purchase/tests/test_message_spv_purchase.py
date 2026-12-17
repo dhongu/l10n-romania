@@ -231,16 +231,18 @@ class TestMessageSPVPurchase(TransactionCase):
         with self.assertRaises(UserError):
             msg.action_find_purchase()
 
-    def test_action_find_purchase_already_linked_raises(self):
+    def test_action_find_purchase_already_linked_opens_order(self):
         """Al doilea click pe 'Găsește Comanda', pe un mesaj deja legat de acea comandă,
-        trebuie să blocheze cu UserError, nu să reproceseze XML-ul (sursa duplicării de
+        trebuie să deschidă comanda, nu să reproceseze XML-ul (sursa duplicării de
         produse/linii/recepție/factură - vezi tichet #9055)."""
         po = self._make_purchase_order(partner_ref="PO-FIND-002")
         msg = self._make_spv_message(ref="PO-FIND-002")
         msg.action_find_purchase()
         self.assertEqual(msg.purchase_order_id, po)
-        with self.assertRaises(UserError):
-            msg.action_find_purchase()
+        notes = len(po.message_ids)
+        action = msg.action_find_purchase()
+        self.assertEqual(action["res_id"], po.id)
+        self.assertEqual(len(po.message_ids), notes, "XML-ul nu se procesează a doua oară")
 
     def test_action_create_purchase_finds_existing(self):
         """Test că action_create_purchase leagă comanda existentă fără a crea una nouă."""
@@ -259,16 +261,48 @@ class TestMessageSPVPurchase(TransactionCase):
         created_po = msg.purchase_order_id
         self.assertEqual(created_po.partner_id, self.partner)
 
-    def test_action_create_purchase_already_linked_raises(self):
+    def test_action_create_purchase_already_linked_opens_order(self):
         """Al doilea click pe 'Creează Comanda', pe un mesaj deja legat de acea comandă,
-        trebuie să blocheze cu UserError, nu să reproceseze XML-ul (sursa duplicării de
+        trebuie să deschidă comanda, nu să reproceseze XML-ul (sursa duplicării de
         produse/linii/recepție/factură - vezi tichet #9055)."""
         po = self._make_purchase_order(partner_ref="PO-CREATE-002")
         msg = self._make_spv_message(ref="PO-CREATE-002")
         msg.action_create_purchase()
         self.assertEqual(msg.purchase_order_id, po)
-        with self.assertRaises(UserError):
-            msg.action_create_purchase()
+        notes = len(po.message_ids)
+        action = msg.action_create_purchase()
+        self.assertEqual(action["res_id"], po.id)
+        self.assertEqual(len(po.message_ids), notes, "XML-ul nu se procesează a doua oară")
+
+    def test_action_find_purchase_several_orders_opens_list(self):
+        """Mai multe comenzi cu aceeași referință: lista, cu un tip de view valid în Odoo 19."""
+        orders = self._make_purchase_order(partner_ref="PO-MULTI-001")
+        orders |= self._make_purchase_order(partner_ref="PO-MULTI-001")
+        action = self._make_spv_message(ref="PO-MULTI-001").action_find_purchase()
+        self.assertEqual(action["view_mode"], "list,form")
+        self.assertEqual(self.env["purchase.order"].search(action["domain"]), orders.sorted())
+
+    def test_show_purchase_order(self):
+        """Comanda legată de mesaj; fără ea, comanda din liniile facturii."""
+        msg = self._make_spv_message(ref="PO-SHOW-001")
+        self.assertFalse(msg.purchase_order_ids)
+
+        po_invoice = self._make_purchase_order(partner_ref="PO-SHOW-INV")
+        po_invoice.button_confirm()
+        po_invoice.action_create_invoice()
+        msg.invoice_id = po_invoice.invoice_ids
+        self.assertEqual(msg.purchase_order_ids, po_invoice)
+        self.assertEqual(msg.show_purchase_order()["res_id"], po_invoice.id)
+
+        po_linked = self._make_purchase_order(partner_ref="PO-SHOW-001")
+        msg.purchase_order_id = po_linked
+        self.assertEqual(msg.show_purchase_order()["res_id"], po_linked.id)
+
+        other = self._make_spv_message(ref="PO-SHOW-002")
+        other.purchase_order_id = po_invoice
+        action = (msg | other).show_purchase_order()
+        self.assertEqual(action["view_mode"], "list,form")
+        self.assertEqual(set(action["domain"][0][2]), {po_linked.id, po_invoice.id})
 
     def test_action_find_purchase_blocks_sale_message(self):
         """action_find_purchase trebuie blocat pe mesaje SPV de factură de vânzare (tichet #9055)."""
