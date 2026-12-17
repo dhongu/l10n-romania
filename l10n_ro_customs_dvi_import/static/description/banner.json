@@ -8,5 +8,5 @@
     "Consistency checks before filling in",
     "Declaration PDF attached to the DVI"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/05_nota_contabila.png", "crop": [0, 0, 560]}
 }

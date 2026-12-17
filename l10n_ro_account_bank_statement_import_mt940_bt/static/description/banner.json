@@ -7,5 +7,5 @@
     "Creates bank statements automatically",
     "Built on the shared MT940 importer"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/06_tranzactii_partener_cif.png", "crop": [0, 0, 640]}
 }

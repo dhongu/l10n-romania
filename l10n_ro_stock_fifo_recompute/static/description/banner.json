@@ -8,5 +8,8 @@
     "Rulare de probă, cu control pe conturi",
     "Notă de corecție: cont original sau 1174"
   ],
-  "screenshot": {"file": "static/description/08_nota_corectie.png", "crop": [0, 0, 903]}
+  "screenshot": {
+    "file": "static/description/03_diferente.png",
+    "crop": [0, 0, 680]
+  }
 }

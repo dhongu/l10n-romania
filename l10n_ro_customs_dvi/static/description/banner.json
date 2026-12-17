@@ -7,5 +7,5 @@
     "Customs duty and import VAT lines",
     "Paid at customs or VAT deferred"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/12_nota_tva_amanat.png", "crop": [0, 0, 920]}
 }

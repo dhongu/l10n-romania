@@ -7,5 +7,5 @@
     "Delivery note title for notice deliveries",
     "Optional taxes and bank accounts"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/04_nir.png", "crop": [0, 290, 800]}
 }
