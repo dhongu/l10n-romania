@@ -18,5 +18,6 @@
             "l10n_ro_pos_partner_efactura/static/src/**/*",
         ],
     },
+    "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
 }

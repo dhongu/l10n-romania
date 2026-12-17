@@ -1,0 +1,13 @@
+{
+  "title": "POS Partner e-Factura Check",
+  "summary": "Customer data complete at the till, ready for e-Factura",
+  "icon": "bag",
+  "edition": "community",
+  "lang": "en",
+  "features": [
+    "Requires the address e-Factura needs",
+    "Bucharest: sector as the city",
+    "Back-office partners are not affected"
+  ],
+  "screenshot": "abstract"
+}
