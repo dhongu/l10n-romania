@@ -1,3 +1,7 @@
+## 20.0.1.1.3 (2026-12-19)
+
+- Own module icon in the flat style of the other modules; the Odoo Apps banner shows it instead of the category pictogram.
+
 ## 20.0.1.1.2 (2026-11-16)
 
 **Changed**
