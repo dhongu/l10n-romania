@@ -5,7 +5,7 @@
     "images": ["static/description/main_screenshot.png"],
     "license": "AGPL-3",
     "consultant_sheet": "full",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "countries": ["ro"],
     "author": "Terrabit, NextERP Romania",
     "website": "https://www.terrabit.ro",
