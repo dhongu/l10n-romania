@@ -1,3 +1,7 @@
+## 19.0.1.0.3 (2026-12-19)
+
+- Own module icon (stock ledger with a box) instead of the generic OCA icon, as on 20.0; the Odoo Apps banner shows it instead of the category pictogram.
+
 ## 19.0.1.0.2 (2026-11-06)
 
 - **The printed storage sheet (Show Sheet Pdf) came out without any move.** Both PDF templates
