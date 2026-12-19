@@ -1,3 +1,7 @@
+## 20.0.1.0.2 (2026-12-19)
+
+- Own module icon in the flat style of the other modules; the Odoo Apps banner shows it instead of the category pictogram.
+
 ## 20.0.1.0.1 (2026-11-23)
 
 - Renamed from `l10n_ro_stock_account_notice` to `l10n_ro_stock_notice_default`. On the
