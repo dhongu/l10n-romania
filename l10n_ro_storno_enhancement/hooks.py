@@ -10,7 +10,6 @@ _logger = logging.getLogger(__name__)
 
 OLD_MODULE = "l10n_ro_account_storno"
 NEW_MODULE = "l10n_ro_storno_enhancement"
-MIGRATED_PARAM = "l10n_ro_storno_enhancement.migrated_from_account_storno"
 
 
 def pre_init_hook(env):
@@ -19,7 +18,8 @@ def pre_init_hook(env):
     The module was renamed because the technical name is already registered
     on Odoo Apps by another publisher. When the old module is installed, its
     fields, views and data are moved to the new name before the new module
-    loads, so nothing is duplicated and the account usage values are kept.
+    loads, so nothing is duplicated. The account usage values are kept by
+    l10n_ro_account_function, which now owns the field.
     The former module is then removed from the module list.
     """
     cr = env.cr
@@ -74,13 +74,3 @@ def pre_init_hook(env):
     cr.execute(SQL("DELETE FROM ir_module_module_dependency WHERE name = %s", OLD_MODULE))
     cr.execute(SQL("DELETE FROM ir_model_data WHERE model = 'ir.module.module' AND res_id = %s", old_id))
     cr.execute(SQL("DELETE FROM ir_module_module WHERE id = %s", old_id))
-    env["ir.config_parameter"].sudo().set_param(MIGRATED_PARAM, "1")
-
-
-def post_init_hook(env):
-    params = env["ir.config_parameter"].sudo()
-    if params.get_param(MIGRATED_PARAM):
-        # keep the account usage values set while the old module was installed
-        params.search([("key", "=", MIGRATED_PARAM)]).unlink()
-        return
-    env["res.company"]._l10n_ro_initialize_accounts()

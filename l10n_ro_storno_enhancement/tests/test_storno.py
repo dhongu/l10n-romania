@@ -106,23 +106,6 @@ class TestL10nRoStorno(TransactionCase):
         reversal.reverse_moves()
         return self.env["account.move"].search([("reversed_entry_id", "=", move.id)], limit=1)
 
-    def test_account_l10n_ro_usage_field(self):
-        """Test that l10n_ro_usage field is correctly set on accounts."""
-        self.assertEqual(self.account_biv.l10n_ro_usage, "bifunctional")
-        self.assertEqual(self.account_activ.l10n_ro_usage, "activ")
-        self.assertEqual(self.account_pasiv.l10n_ro_usage, "pasiv")
-
-    def test_account_l10n_ro_usage_default(self):
-        """Test that default l10n_ro_usage is bifunctional."""
-        account = self.env["account.account"].create(
-            {
-                "name": "Default Usage Test",
-                "code": "699904",
-                "account_type": "expense",
-            }
-        )
-        self.assertEqual(account.l10n_ro_usage, "bifunctional")
-
     def test_storno_enabled_for_ro_company(self):
         """Test that account_storno is enabled for Romanian company."""
         self.assertTrue(self.company.account_storno)
@@ -150,30 +133,6 @@ class TestL10nRoStorno(TransactionCase):
         self.assertTrue(rev2.exists())
         # Double reversal: is_storno should be back to original
         self.assertEqual(rev2.is_storno, original_is_storno)
-
-    def test_l10n_ro_initialize_accounts(self):
-        """Test that _l10n_ro_initialize_accounts sets usage on known account codes."""
-        activ_account = self.env["account.account"].create(
-            {
-                "name": "Test Activ 601",
-                "code": "601000",
-                "account_type": "expense",
-                "l10n_ro_usage": "bifunctional",
-            }
-        )
-        pasiv_account = self.env["account.account"].create(
-            {
-                "name": "Test Pasiv 401",
-                "code": "401100",
-                "account_type": "liability_current",
-                "l10n_ro_usage": "bifunctional",
-            }
-        )
-        # Set company chart to ro so the hook applies
-        self.company.chart_template = "ro"
-        self.env["res.company"]._l10n_ro_initialize_accounts()
-        self.assertEqual(activ_account.l10n_ro_usage, "activ")
-        self.assertEqual(pasiv_account.l10n_ro_usage, "pasiv")
 
     def test_force_storno_manual(self):
         """A manually flagged entry must post all lines in red (negative side)."""
