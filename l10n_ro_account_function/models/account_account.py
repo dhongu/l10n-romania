@@ -17,8 +17,8 @@ class AccountAccount(models.Model):
         default="bifunctional",
         help="Function of the account in the Romanian chart of accounts (OMFP 1802/2014): Activ (debit "
         "balance), Pasiv (credit balance) or Bifunctional (balance by its sign). Set from the synthetic "
-        "account when the account is created; change it only for exceptions. Used by storno, the trial "
-        "balance and SAF-T (D406).",
+        "account when the account is created; change it only for exceptions. Used by the trial balance "
+        "and SAF-T (D406).",
     )
 
     @api.model_create_multi

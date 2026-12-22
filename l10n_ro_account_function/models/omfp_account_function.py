@@ -4,23 +4,26 @@
 
 A = activ, P = pasiv, B = bifuncțional. Cheile sunt conturile de grad 1 (3 cifre) și, unde gradul 2
 (4 cifre) are altă funcțiune decât contul lui de grad 1, și conturile de grad 2. Un cont analitic
-moștenește funcțiunea contului sintetic (pct. 593 alin. (1)).
+moștenește funcțiunea contului sintetic (practică contabilă: pct. 593 alin. (1) permite doar
+dezvoltarea sinteticelor pe analitice, fără să spună expres că funcțiunea se preia).
 
-Folosit pentru câmpul `l10n_ro_usage` al contului, citit de storno, de balanță și de SAF-T D406
-(`AccountType`, MF.GLA.7, și partea pe care se scrie soldul, MF.GLA.9–12).
+Folosit pentru câmpul `l10n_ro_usage` al contului, citit de balanța de verificare și de SAF-T D406
+(`AccountType`, MF.GLA.7, și partea soldului pe partener, în MasterFiles Customers / Suppliers).
 
 Sursa: OMFP 1802/2014, Capitolul 14, pct. 594 (marcajele (A), (P), (A/P) din planul de conturi) și
 Capitolul 16 (funcțiunea conturilor), forma consolidată la 13.10.2026.
 
 - Clasele 6 și 7 nu au funcțiune în ordin: valorile sunt deduse din sensul de mișcare (cheltuielile
   se debitează → A, veniturile se creditează → P; 609 și 709 invers; 711 și 712 pe ambele părți),
-  după regula generală de la pct. 593 alin. (2).
+  după regula generală de la pct. 593 alin. (2) (activ: active și cheltuieli; pasiv: datorii,
+  capitaluri proprii, venituri și ajustări).
 - 581: planul îl marchează (A/P), Capitolul 16 îl numește „cont de activ”; urmăm planul (B).
 - 512: Capitolul 16 îl dă bifuncțional, planul marchează 5121, 5124, 5125 cu (A).
 - 4428: bifuncțional (A/P în plan). Împărțirea în 44281 / 44282 vine din planul Odoo, nu din ordin.
 - Diferențele de preț (308, 348, 368, 378, 388) sunt (A/P) în plan: B, nu P.
 - Clasele 8 și 9 nu au funcțiune nici în plan, nici în Capitolul 16: `get_omfp_function` întoarce
-  `None`. Câmpul `l10n_ro_usage` le pune bifuncționale (sold după semn, pct. 593 alin. (3)).
+  `None`. Câmpul `l10n_ro_usage` le pune bifuncționale: conturile în afara
+  bilanțului se debitează și se creditează după operațiune (pct. 593 alin. (3)).
 """
 
 import re

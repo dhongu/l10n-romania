@@ -34,6 +34,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Prezentare</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Utilizare</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Istoric versiuni</a>
@@ -44,14 +49,117 @@
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Prezentare</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Modulul adaug&#259; pe cont c&#226;mpul <strong>Func&#539;iune</strong>: Activ, Pasiv sau
 Bifunc&#539;ional, dup&#259; planul general de conturi din OMFP 1802/2014.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">O singur&#259; surs&#259;</span><div>pentru func&#539;iunea contului, folosit&#259; de storno
-  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>), de balan&#539;a de verificare (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_reports_fix</code>) &#537;i de
-  exportul SAF-T D406 (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_saft_export_fix</code>).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Completare automat&#259;</span><div>la crearea unui cont, func&#539;iunea se ia din contul sintetic
-  (&#238;nt&#226;i gradul 2, apoi gradul 1). La instalare, toate conturile existente primesc
-  func&#539;iunea din OMFP.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Excep&#539;ii pe cont</span><div>valoarea se poate schimba manual pe orice cont, din
-  <strong>Contabilitate &#8594; Configurare &#8594; Plan de conturi</strong>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Clasele 6 &#537;i 7 primesc func&#539;iunea dup&#259; sensul de mi&#537;care (cheltuieli &#8594; Activ, venituri &#8594;
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">O singur&#259; surs&#259;</span><div>pentru func&#539;iunea contului, citit&#259; de balan&#539;a de verificare
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_reports_fix</code>) &#537;i de exportul SAF-T D406 (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_saft_export_fix</code>). C&#226;mpul era
+  definit &#238;nainte &#238;n <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>, care acum instaleaz&#259; acest modul.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Completare automat&#259;</span><div>la crearea unui cont, func&#539;iunea se ia din contul sintetic
+  (&#238;nt&#226;i gradul 2, apoi gradul 1). La instalare, toate conturile companiilor cu &#539;ara fiscal&#259;
+  Rom&#226;nia primesc func&#539;iunea din OMFP.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Excep&#539;ii pe cont</span><div>valoarea se poate schimba manual pe orice cont, din
+  <strong>Facturare &#8594; Configurare &#8594; Contabilitate &#8594; Plan de Conturi</strong>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Clasele 6 &#537;i 7 primesc func&#539;iunea dup&#259; sensul de mi&#537;care (cheltuieli &#8594; Activ, venituri &#8594;
   Pasiv). Clasele 8 &#537;i 9 nu au func&#539;iune &#238;n ordin &#537;i r&#259;m&#226;n Bifunc&#539;ionale.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Pe bazele unde c&#226;mpul exista deja din <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>, valorile existente se
   p&#259;streaz&#259; la instalare.</div></div></li></ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Utilizare</span></div>
+<p>Modulul completeaz&#259; singur c&#226;mpul <strong>Func&#539;iune</strong> pe conturi, la instalare &#537;i la crearea fiec&#259;rui cont.
+Verifica&#539;i valorile &#537;i seta&#539;i excep&#539;iile pe cont.</p>
+<p><strong>Pasul 1 &#8212; Verifica&#539;i func&#539;iunea dup&#259; instalare</strong></p>
+<ol>
+<li>Deschide&#539;i <strong>Facturare &#8594; Configurare &#8594; Contabilitate &#8594; Plan de Conturi</strong>. Pe o baz&#259; cu aplica&#539;ia
+   Contabilitate din Enterprise, meniul porne&#537;te din <strong>Contabilitate</strong>.</li>
+<li>Ap&#259;sa&#539;i pictograma coloanelor op&#539;ionale din dreapta antetului &#537;i bifa&#539;i <strong>Func&#539;iune</strong>.</li>
+</ol>
+<p>Rezultat: fiecare cont are <strong>Activ</strong>, <strong>Pasiv</strong> sau <strong>Bifunc&#539;ional</strong>. Func&#539;iunea nu urmeaz&#259; coloana
+<strong>Tip</strong>: 409100 are tipul <strong>Datorii Curente</strong> &#537;i func&#539;iunea <strong>Activ</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lista Plan de Conturi cu coloana Func&#539;iune eviden&#539;iat&#259;: 101100, 117500, amortizarea, furnizorii, TVA de plat&#259; &#537;i veniturile au Pasiv; crean&#539;ele, b&#259;ncile, 581000 (dup&#259; excep&#539;ia din Pasul 4) &#537;i cheltuielile au Activ; 442810 are Bifunc&#539;ional" src="01_plan_conturi_functiune.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Lista Plan de Conturi cu coloana Func&#539;iune eviden&#539;iat&#259;: 101100, 117500, amortizarea, furnizorii, TVA de plat&#259; &#537;i veniturile au Pasiv; crean&#539;ele, b&#259;ncile, 581000 (dup&#259; excep&#539;ia din Pasul 4) &#537;i cheltuielile au Activ; 442810 are Bifunc&#539;ional</span>
+  </div>
+</div>
+<p><strong>Pasul 2 &#8212; Citi&#539;i func&#539;iunea unui cont</strong></p>
+<ol>
+<li>Deschide&#539;i contul 281300 <strong>Amortizarea instala&#539;iilor &#537;i mijloacelor de transport</strong>.</li>
+</ol>
+<p>Rezultat: &#238;n pagina <strong>Contabilitate</strong>, <strong>Tip</strong> are valoarea <strong>Depreciere</strong>, iar <strong>Func&#539;iune</strong> are
+valoarea <strong>Pasiv</strong>. Amortiz&#259;rile &#537;i ajust&#259;rile (28x, 29x, 39x, 49x, 59x) sunt conturi rectificative,
+deci au func&#539;iunea Pasiv.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Formularul contului 281300, pagina Contabilitate: Tip Depreciere &#537;i Func&#539;iune Pasiv, ambele eviden&#539;iate" src="02_cont_amortizare_pasiv.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Formularul contului 281300, pagina Contabilitate: Tip Depreciere &#537;i Func&#539;iune Pasiv, ambele eviden&#539;iate</span>
+  </div>
+</div>
+<p><strong>Pasul 3 &#8212; Crea&#539;i un cont analitic</strong></p>
+<ol>
+<li>&#206;n <strong>Plan de Conturi</strong>, ap&#259;sa&#539;i <strong>Nou</strong>.</li>
+<li>Completa&#539;i <strong>Cod</strong> 401001 &#537;i <strong>Nume Cont</strong> &#8222;Furnizori servicii IT&#8221;. Selecta&#539;i <strong>Tip</strong> <strong>Datorii</strong>.</li>
+<li>Nu completa&#539;i c&#226;mpul <strong>Func&#539;iune</strong>. Salva&#539;i.</li>
+</ol>
+<p>Rezultat: modulul ia func&#539;iunea din contul sintetic, &#238;nt&#226;i din primele 4 cifre, apoi din primele 3.
+Contul 401001 prime&#537;te <strong>Pasiv</strong>, func&#539;iunea contului 401.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Formularul noului cont 401001 Furnizori servicii IT: Cod 401001 &#537;i Func&#539;iune Pasiv, completat&#259; de modul, sunt eviden&#539;iate" src="03_cont_nou_functiune.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Formularul noului cont 401001 Furnizori servicii IT: Cod 401001 &#537;i Func&#539;iune Pasiv, completat&#259; de modul, sunt eviden&#539;iate</span>
+  </div>
+</div>
+<p><strong>Pasul 4 &#8212; Seta&#539;i o excep&#539;ie pe cont</strong></p>
+<p>Dac&#259; firma &#539;ine un cont cu alt&#259; func&#539;iune dec&#226;t cea din ordin, modifica&#539;i c&#226;mpul manual. Exemplu:
+581 este (A/P) &#238;n plan, deci modulul &#238;i pune <strong>Bifunc&#539;ional</strong>.</p>
+<ol>
+<li>Deschide&#539;i contul 581000 <strong>Viramente interne</strong>.</li>
+<li>&#206;n c&#226;mpul <strong>Func&#539;iune</strong>, selecta&#539;i <strong>Activ</strong>. Salva&#539;i.</li>
+</ol>
+<p>Rezultat: valoarea manual&#259; r&#259;m&#226;ne pe cont &#537;i dup&#259; actualizarea modulului.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Formularul contului 581000 Viramente interne: Cod 581000 &#537;i Func&#539;iune Activ, setat&#259; manual, sunt eviden&#539;iate" src="04_exceptie_581_activ.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Formularul contului 581000 Viramente interne: Cod 581000 &#537;i Func&#539;iune Activ, setat&#259; manual, sunt eviden&#539;iate</span>
+  </div>
+</div>
+<p><strong>Pasul 5 &#8212; Verifica&#539;i conturile pe grupe</strong></p>
+<ol>
+<li>&#206;n <strong>Plan de Conturi</strong>, deschide&#539;i meniul c&#259;ut&#259;rii.</li>
+<li>La <strong>Grupeaz&#259; dup&#259;</strong>, ad&#259;uga&#539;i gruparea personalizat&#259; <strong>Func&#539;iune</strong>.</li>
+</ol>
+<p>Rezultat: conturile apar &#238;n grupele <strong>Activ</strong>, <strong>Pasiv</strong> &#537;i <strong>Bifunc&#539;ional</strong>. Grupa
+<strong>Bifunc&#539;ional</strong> con&#539;ine conturile (A/P) din plan, clasele 8 &#537;i 9 &#537;i excep&#539;iile manuale.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lista Plan de Conturi grupat&#259; dup&#259; Func&#539;iune: grupa Activ (6), grupa Bifunc&#539;ional (1) cu 442810 &#537;i grupa Pasiv (7)" src="05_conturi_grupate_functiune.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Lista Plan de Conturi grupat&#259; dup&#259; Func&#539;iune: grupa Activ (6), grupa Bifunc&#539;ional (1) cu 442810 &#537;i grupa Pasiv (7)</span>
+  </div>
+</div>
+<p><strong>Reguli de completare</strong></p>
+<ul>
+<li>Dac&#259; valoarea <strong>Func&#539;iune</strong> vine completat&#259; la creare (de exemplu la import), modulul o p&#259;streaz&#259;.</li>
+<li>Clasele 6 &#537;i 7 primesc func&#539;iunea dup&#259; sensul de mi&#537;care: cheltuieli &#8594; <strong>Activ</strong>, venituri &#8594;
+  <strong>Pasiv</strong>. Excep&#539;ii: 609 <strong>Pasiv</strong>, 709 <strong>Activ</strong>, 711 &#537;i 712 <strong>Bifunc&#539;ional</strong>.</li>
+<li>Clasele 8 &#537;i 9 &#537;i codurile nenumerice primesc <strong>Bifunc&#539;ional</strong>.</li>
+<li>Dac&#259; modifica&#539;i codul unui cont existent, modulul nu recalculeaz&#259; func&#539;iunea. Modifica&#539;i manual
+  c&#226;mpul <strong>Func&#539;iune</strong>.</li>
+<li>C&#226;mpul apare &#238;n formularul contului doar dac&#259; &#539;ara fiscal&#259; a companiei este Rom&#226;nia.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Istoric versiuni</span></div>
