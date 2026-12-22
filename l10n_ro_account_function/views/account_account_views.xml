@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_form" model="ir.ui.view">
+        <field name="name">account.account.form.l10n.ro.usage</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='accounting']/group/group[last()]" position="inside">
+                <field name="l10n_ro_usage" invisible="company_fiscal_country_code != 'RO'" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_list" model="ir.ui.view">
+        <field name="name">account.account.list.l10n.ro.usage</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list" />
+        <field name="arch" type="xml">
+            <field name="account_type" position="after">
+                <field name="l10n_ro_usage" optional="hide" />
+            </field>
+        </field>
+    </record>
+</odoo>
