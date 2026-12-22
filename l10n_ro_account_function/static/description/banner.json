@@ -1,0 +1,12 @@
+{
+  "title": "Funcțiune cont contabil",
+  "summary": "Activ, Pasiv sau Bifuncțional, din OMFP 1802/2014",
+  "lang": "ro",
+  "edition": "community",
+  "features": [
+    "Funcțiune completată automat pe conturi",
+    "O singură sursă pentru storno și balanță",
+    "Folosită în SAF-T D406"
+  ],
+  "max_features": 3
+}
