@@ -69,6 +69,9 @@ jobs:
       OCA_ENABLE_CHECKLOG_ODOO: "1"
       INCLUDE: ${{ matrix.include }}
       EXCLUDE: ${{ matrix.exclude }}
+      # Fallback when the OCA wheelhouse (the index of the image) is unreachable: pip skips
+      # an index that does not answer and takes the PyPI packages from here.
+      PIP_EXTRA_INDEX_URL: https://pypi.org/simple
     steps:
       - uses: actions/checkout@v4
         with:
