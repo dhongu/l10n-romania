@@ -4,7 +4,7 @@
 
 {
     "name": "e-Factura Enhancements",
-    "version": "18.0.0.3.7",
+    "version": "18.0.0.3.8",
     "author": "Terrabit, Dorin Hongu, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-romania",
     "summary": "eFactura Enhancement",
@@ -16,7 +16,7 @@
         "account_edi_ubl_cii",
         # "l10n_ro_efactura",
     ],
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "price": 25.00,
     "currency": "EUR",
     "data": [

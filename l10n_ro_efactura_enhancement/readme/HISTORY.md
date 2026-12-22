@@ -1,3 +1,9 @@
+## 18.0.0.3.8 (2026-12-22)
+
+- Licența trece de la LGPL-3 la AGPL-3, ca pe 19.0. Modulul depinde de
+  `l10n_ro_config`, care este AGPL-3, iar scanarea Odoo Apps îl respingea
+  pentru conflict de licență.
+
 ## 18.0.0.3.7 (2026-10-30)
 
 - **Timeout-ul la trimiterea în SPV nu mai oprește cron-ul de auto-send.**

@@ -4,7 +4,7 @@
 
 {
     "name": "e-Transport for Transfer Batches",
-    "version": "18.0.0.1.3",
+    "version": "18.0.0.1.4",
     "author": "Terrabit, Dorin Hongu, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-romania",
     "summary": "eTransport Batch Enhancement",
@@ -17,7 +17,7 @@
         "l10n_ro_etransport_enhancement",
         "l10n_ro_stock_picking_batch_report",
     ],
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "price": 25.00,
     "currency": "EUR",
     "data": [

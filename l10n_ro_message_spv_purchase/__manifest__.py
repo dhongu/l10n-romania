@@ -4,14 +4,14 @@
 
 {
     "name": "SPV Messages to Purchase Orders",
-    "version": "18.0.0.0.4",
+    "version": "18.0.0.0.5",
     "author": "Terrabit, Dorin Hongu, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-romania",
     "summary": "Add SPV message on purchase orders for Romania",
     "countries": ["ro"],
     "category": "Localization",
     "depends": ["l10n_ro_message_spv", "purchase"],
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "price": 25.00,
     "currency": "EUR",
     "data": [
