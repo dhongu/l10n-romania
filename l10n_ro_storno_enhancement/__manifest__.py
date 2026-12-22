@@ -17,4 +17,5 @@
     "maintainers": ["dhongu"],
     "development_status": "Production/Stable",
     "pre_init_hook": "pre_init_hook",
+    "consultant_sheet": "full",
 }

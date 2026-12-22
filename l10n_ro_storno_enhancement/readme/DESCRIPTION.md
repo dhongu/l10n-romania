@@ -5,13 +5,15 @@ opposite side.
 
 **Key features:**
 
-- **Storno on every reversal:** standard Odoo applies storno only to credit notes, and
-  only for companies where storno accounting is enabled (automatically, when Romania is
-  the fiscal country). With this module, any reversed journal entry, miscellaneous
-  entries included, is posted in red, and reversing a storno entry gives back a normal
-  entry.
+- **Storno on every reversal:** when the "Storno accounting" setting of the company is on
+  (enabled automatically when Romania is the fiscal country), any reversed journal entry,
+  miscellaneous entries included, is posted in red, and reversing a storno entry gives back
+  a normal entry. The module marks the whole entry as storno, so the "Is Storno" field on
+  the Other Info tab shows the result.
 - **Manual storno on journal entries:** the "Storno (red reversal)" option on a draft
-  miscellaneous entry posts all its lines in red, for corrections recorded by hand.
+  miscellaneous entry marks it as storno, for corrections recorded by hand in red: enter the
+  amounts as negative values, on the side of the corrected entry. It also needs the "Storno
+  accounting" setting of the company.
 - **Account usage:** the "Usage" field on accounts (Activ, Pasiv or Bifunctional) comes from
   `l10n_ro_account_function`, which fills it from the Romanian chart of accounts
   (OMFP 1802/2014) and is installed together with this module.

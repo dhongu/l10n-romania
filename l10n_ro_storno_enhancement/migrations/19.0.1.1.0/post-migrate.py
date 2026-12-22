@@ -3,7 +3,8 @@
 """The account usage moved to l10n_ro_account_function, filled from OMFP 1802/2014.
 
 The former code lists of this module left some accounts on a wrong function. Fix only the values
-the lists set (or the default), so a value changed by hand is kept:
+the lists set (or the default), on the companies with Romania as fiscal country, so a value changed by
+hand is kept:
 - default `bifunctional` where OMFP gives activ or pasiv (e.g. 1175, 467, 490, 616-618, 694, 697, 794);
 - 4423 (TVA de plată) set as activ, 5187 (dobânzi de încasat) set as pasiv.
 """
@@ -21,7 +22,12 @@ WRONG_USAGE = {"4423": "activ", "5187": "pasiv"}
 
 def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
-    for company in env["res.company"].search([]):
+    fix_account_usage(env)
+
+
+def fix_account_usage(env):
+    """Fix the usage on the accounts of the Romanian companies (as l10n_ro_account_function fills it)."""
+    for company in env["res.company"].search([("account_fiscal_country_id.code", "=", "RO")]):
         accounts = (
             env["account.account"]
             .with_company(company)
