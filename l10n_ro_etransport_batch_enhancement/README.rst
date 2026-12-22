@@ -13,9 +13,9 @@ e-Transport for Transfer Batches
 .. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
-.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
-    :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
-    :alt: License: LGPL-3
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+    :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/18.0/l10n_ro_etransport_batch_enhancement
     :alt: dhongu/l10n-romania
@@ -60,6 +60,57 @@ Implementare Tehnică
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open a transfer batch (*Inventory > Batch Transfers*, model
+   ``stock.picking.batch``).
+2. On the batch form, tick **e-Transport Required** if it isn't already
+   set from the individual pickings. Two fields appear:
+
+   - **Carrier** (``delivery.carrier``): set once at batch level and it
+     is propagated to every picking in the batch.
+   - **Transport Partner**: the carrier/transporter company reported to
+     ANAF; also propagated to all component pickings.
+
+3. On the *e-Transport* tab, enable **Shipping weights** to manage
+   weights at batch level:
+
+   - Click **Get lines** to pull in the transfer lines (product moves)
+     from all pickings in the batch.
+   - Adjust net/gross weight per line if needed, then click **Distribute
+     weights** to spread the batch's total net/gross weight
+     proportionally across all lines.
+   - If a stock move gets reserved *after* the lines were generated
+     (e.g. quantity was 0 when you clicked **Get lines**), it stays
+     without a weight line. A red warning above the list tells you how
+     many moves are missing a line so you can click **Get lines** again
+     before sending.
+
+4. When the batch's e-Transport document is validated and sent to ANAF,
+   the transport partner set on the batch is used automatically instead
+   of requiring it on each picking.
+5. The batch delivery report (from
+   ``l10n_ro_stock_picking_batch_report``) now prints the ANAF **UIT**
+   number once the e-Transport document is validated.
+
+Changelog
+=========
+
+18.0.0.1.4 (2026-12-22)
+-----------------------
+
+- License changed from LGPL-3 to AGPL-3, as on 19.0. The module depends
+  on ``l10n_ro_stock_picking_batch_report``, which is AGPL-3, so the
+  Odoo Apps scan rejected it with a license conflict.
+
+18.0.0.1.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *e-Transport for Transfer Batches* (was
+  *eTransport Batch Enhancement*). The technical name
+  ``l10n_ro_etransport_batch_enhancement`` does not change.
+
 Bug Tracker
 ===========
 
@@ -83,10 +134,16 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/18.0/l10n_ro_etransport_batch_enhancement>`_ project on GitHub.
 

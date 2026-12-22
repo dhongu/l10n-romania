@@ -13,9 +13,9 @@ Romania - Report Common
 .. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
-    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
-    :alt: License: AGPL-3
+.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
+    :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
+    :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
     :target: https://github.com/dhongu/l10n-romania/tree/18.0/l10n_ro_report_common
     :alt: dhongu/l10n-romania
@@ -46,6 +46,16 @@ can be installed side by side.
 
 .. contents::
    :local:
+
+Changelog
+=========
+
+18.0.1.0.1 (2026-12-22)
+-----------------------
+
+- License changed from AGPL-3 to LGPL-3, as on 19.0, so that LGPL-3
+  modules such as ``l10n_ro_sale_order_report`` can depend on it without
+  a license conflict on Odoo Apps.
 
 Bug Tracker
 ===========
