@@ -15,7 +15,7 @@
     "images": ["static/description/main_screenshot.png"],
     "license": "LGPL-3",
     "maintainers": ["dhongu"],
-    "development_status": "Beta",
+    "development_status": "Production/Stable",
     "consultant_sheet": "full",
     "pre_init_hook": "pre_init_hook",
     "post_init_hook": "post_init_hook",
