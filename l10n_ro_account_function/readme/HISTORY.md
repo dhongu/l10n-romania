@@ -1,3 +1,7 @@
+## 19.0.1.0.1 (2026-12-23)
+
+- Bannerul din Odoo Apps arată o captură a modulului, ca la celelalte module din suită.
+
 ## 19.0.1.0.0 (2026-12-22)
 
 - Modul nou: câmpul `l10n_ro_usage` (funcțiunea contului), mutat din
