@@ -1,5 +1,5 @@
 Data expirării loturilor pe avizul de însoțire românesc, și pe **Odoo Online**: modulul nu are cod
-Python și se importă ca arhivă zip (*Aplicații > Importă modul*), peste avizul din
+Python și se importă ca arhivă zip (*Aplicații > Importați Modulul*), peste avizul din
 `l10n_ro_picking_report_online`.
 
 - **Coloana „Data expirării”** apare pe aviz lângă lot sau număr de serie, doar când cel puțin un
