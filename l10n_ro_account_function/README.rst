@@ -13,11 +13,11 @@ Romania - Account Function
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_function
+    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_account_function
     :alt: dhongu/l10n-romania
 
 |badge1| |badge2| |badge3|
@@ -137,11 +137,11 @@ Bifuncțional (1) cu 442810 și grupa Pasiv (7)|
 - Câmpul apare în formularul contului doar dacă țara fiscală a companiei
   este România.
 
-.. |Lista Plan de Conturi cu coloana Funcțiune evidențiată: 101100, 117500, amortizarea, furnizorii, TVA de plată și veniturile au Pasiv; creanțele, băncile, 581000 (după excepția din Pasul 4) și cheltuielile au Activ; 442810 are Bifuncțional| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_account_function/static/description/01_plan_conturi_functiune.png
-.. |Formularul contului 281300, pagina Contabilitate: Tip Depreciere și Funcțiune Pasiv, ambele evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_account_function/static/description/02_cont_amortizare_pasiv.png
-.. |Formularul noului cont 401001 Furnizori servicii IT: Cod 401001 și Funcțiune Pasiv, completată de modul, sunt evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_account_function/static/description/03_cont_nou_functiune.png
-.. |Formularul contului 581000 Viramente interne: Cod 581000 și Funcțiune Activ, setată manual, sunt evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_account_function/static/description/04_exceptie_581_activ.png
-.. |Lista Plan de Conturi grupată după Funcțiune: grupa Activ (6), grupa Bifuncțional (1) cu 442810 și grupa Pasiv (7)| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_account_function/static/description/05_conturi_grupate_functiune.png
+.. |Lista Plan de Conturi cu coloana Funcțiune evidențiată: 101100, 117500, amortizarea, furnizorii, TVA de plată și veniturile au Pasiv; creanțele, băncile, 581000 (după excepția din Pasul 4) și cheltuielile au Activ; 442810 are Bifuncțional| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_account_function/static/description/01_plan_conturi_functiune.png
+.. |Formularul contului 281300, pagina Contabilitate: Tip Depreciere și Funcțiune Pasiv, ambele evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_account_function/static/description/02_cont_amortizare_pasiv.png
+.. |Formularul noului cont 401001 Furnizori servicii IT: Cod 401001 și Funcțiune Pasiv, completată de modul, sunt evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_account_function/static/description/03_cont_nou_functiune.png
+.. |Formularul contului 581000 Viramente interne: Cod 581000 și Funcțiune Activ, setată manual, sunt evidențiate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_account_function/static/description/04_exceptie_581_activ.png
+.. |Lista Plan de Conturi grupată după Funcțiune: grupa Activ (6), grupa Bifuncțional (1) cu 442810 și grupa Pasiv (7)| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_account_function/static/description/05_conturi_grupate_functiune.png
 
 Changelog
 =========
@@ -193,6 +193,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_account_function>`_ project on GitHub.
+This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_account_function>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -1,3 +1,7 @@
+## 20.0.1.0.0 (2026-12-23)
+
+- Migrare la Odoo 20.0.
+
 ## 19.0.1.0.0 (2026-12-22)
 
 - Modul nou: câmpul `l10n_ro_usage` (funcțiunea contului), mutat din
