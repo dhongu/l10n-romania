@@ -146,6 +146,20 @@ Bifuncțional (1) cu 442810 și grupa Pasiv (7)|
 Changelog
 =========
 
+20.0.1.0.1 (2026-12-23)
+-----------------------
+
+- Bannerul din Odoo Apps arată o captură a modulului, ca la celelalte
+  module din suită.
+
+20.0.1.0.0 (2026-12-23)
+-----------------------
+
+- Migrare la Odoo 20.0.
+- Corecție: un cont creat din formular pornește cu **Funcțiune**
+  necompletată, deci primește funcțiunea din contul sintetic. Înainte
+  rămânea **Bifuncțional**.
+
 19.0.1.0.0 (2026-12-22)
 -----------------------
 
