@@ -1,0 +1,12 @@
+## 20.0.1.0.0 (2026-12-23)
+
+- Migrare la Odoo 20.0.
+- Corecție: un cont creat din formular pornește cu **Funcțiune** necompletată, deci primește
+  funcțiunea din contul sintetic. Înainte rămânea **Bifuncțional**.
+
+## 19.0.1.0.0 (2026-12-22)
+
+- Modul nou: câmpul `l10n_ro_usage` (funcțiunea contului), mutat din
+  `l10n_ro_storno_enhancement`, și tabela funcțiunilor din OMFP 1802/2014, mutată din
+  `l10n_ro_saft_export_fix`. Funcțiunea se completează din codul contului la creare și la
+  instalare; valorile existente pe bazele cu storno se păstrează.
