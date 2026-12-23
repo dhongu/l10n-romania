@@ -1,6 +1,6 @@
 # © 2026 Deltatech
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
 from ..models.omfp_account_function import get_omfp_function, get_omfp_usage
@@ -43,6 +43,24 @@ class TestAccountFunction(TransactionCase):
 
     def test_create_keeps_explicit_usage(self):
         self.assertEqual(self._account("401902", l10n_ro_usage="bifunctional").l10n_ro_usage, "bifunctional")
+
+    def test_form_create_sets_usage_from_code(self):
+        self.env.company.account_fiscal_country_id = self.env.ref("base.ro")
+        form = Form(self.env["account.account"])
+        self.assertFalse(form.l10n_ro_usage)
+        form.name = "Test form"
+        form.code = "401903"
+        form.account_type = "liability_current"
+        self.assertEqual(form.save().l10n_ro_usage, "pasiv")
+
+    def test_form_create_keeps_chosen_usage(self):
+        self.env.company.account_fiscal_country_id = self.env.ref("base.ro")
+        form = Form(self.env["account.account"])
+        form.name = "Test form"
+        form.code = "401904"
+        form.account_type = "liability_current"
+        form.l10n_ro_usage = "bifunctional"
+        self.assertEqual(form.save().l10n_ro_usage, "bifunctional")
 
     def test_init_usage_from_omfp(self):
         self.env.company.account_fiscal_country_id = self.env.ref("base.ro")

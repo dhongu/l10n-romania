@@ -21,11 +21,21 @@ class AccountAccount(models.Model):
         "and SAF-T (D406).",
     )
 
+    @api.model
+    def default_get(self, fields):
+        defaults = super().default_get(fields)
+        # A new record in the form must start empty: a default sent back by the web client would
+        # hide that no usage was chosen, and create() could not take it from the account code.
+        if "default_l10n_ro_usage" not in self.env.context:
+            defaults.pop("l10n_ro_usage", None)
+        return defaults
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if "l10n_ro_usage" not in vals and vals.get("code"):
-                vals["l10n_ro_usage"] = get_omfp_usage(vals["code"])
+            if not vals.get("l10n_ro_usage"):
+                code = vals.get("code")
+                vals["l10n_ro_usage"] = get_omfp_usage(code) if code else "bifunctional"
         return super().create(vals_list)
 
     @api.model

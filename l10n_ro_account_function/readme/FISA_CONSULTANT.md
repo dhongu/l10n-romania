@@ -223,7 +223,9 @@ pe fiecare cont nou, din contul sintetic.
 - [ ] 4091 are **Activ**, deși tipul Odoo este **Datorii Curente**.
 - [ ] 4423 are **Pasiv**, 4428 are **Bifuncțional**, 5187 are **Activ**, 1175 are **Pasiv**.
 - [ ] Conturile din clasa 6 au **Activ**, iar cele din clasa 7 au **Pasiv**, cu excepția 609 (Pasiv),
-      709 (Activ), 711 și 712 (Bifuncțional).
+      709 (Activ), 711 și 712 (Bifuncțional). Regula se aplică doar conturilor din tabela modulului:
+      un cont lipsă din tabelă (de exemplu 633, 653, 724, 753) rămâne **Bifuncțional** și se corectează
+      manual.
 - [ ] Conturile din clasele 8 și 9 au **Bifuncțional**.
 - [ ] Un cont analitic nou, creat fără funcțiune, primește funcțiunea contului sintetic.
 - [ ] O valoare setată manual rămâne după crearea altor conturi și după actualizarea modulului.
