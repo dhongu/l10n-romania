@@ -1,11 +1,8 @@
 {
-  "title": "Storno Enhancements",
-  "summary": "Corrections booked in red",
-  "lang": "en",
-  "features": [
-    "Storno on every reversed entry",
-    "Manual storno on journal entries",
-    "Account usage: Asset or Liability"
-  ],
+  "title": "Storno în roșu",
+  "summary": "Corecții înregistrate în roșu",
+  "lang": "ro",
+  "edition": "community",
+  "features": ["Storno pe orice notă inversată", "Storno manual pe notele diverse", "Nota marcată Este storno"],
   "screenshot": "abstract"
 }
