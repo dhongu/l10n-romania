@@ -68,12 +68,13 @@ class TestReportExpiry(TransactionCase):
         )
         html = self._render(self._delivery(lot))
         self.assertIn("LOT-EXP-1", html)
-        self.assertIn("Expiration Date", html)
-        self.assertIn("03/15/2027", html)
+        self.assertRegex(html, "Expiration Date|Data expir")
+        # the date follows the format of the language of the database (en_US or ro_RO)
+        self.assertRegex(html, r"03/15/2027|15\.03\.2027|15/03/2027")
 
     def test_no_column_without_expiry_date(self):
         lot = self.env["stock.lot"].create({"name": "LOT-FARA-EXP", "product_id": self.product.id})
         lot.expiration_date = False
         html = self._render(self._delivery(lot))
         self.assertIn("LOT-FARA-EXP", html)
-        self.assertNotIn("Expiration Date", html)
+        self.assertNotRegex(html, "Expiration Date|Data expir")
