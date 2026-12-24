@@ -1,3 +1,11 @@
+## 19.0.3.4.29 (2026-12-24)
+
+**Fixed**
+
+- Credit notes print the number and date of the corrected invoice.
+- The unit price column header states that the price is after discount, when the undiscounted price option is off.
+- Draft invoices no longer print the "valid without signature and stamp" mention.
+
 ## 19.0.3.4.28 (2026-11-16)
 
 **Changed**

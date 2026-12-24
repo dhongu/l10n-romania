@@ -782,3 +782,18 @@ msgstr ""
 "Factură valabilă fără semnătură și ștampilă cf. art.V, alin. (2) din Ordonanța\n"
 "                    nr.17 / 2015, art. 319 alin. (29) din Legea nr. 227/2015 privind Codul fiscal și\n"
 "                    modificările ulterioare."
+
+#. module: l10n_ro_invoice_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report.header_invoice
+msgid "<strong>Corrected invoice:</strong>"
+msgstr "<strong>Factura corectată:</strong>"
+
+#. module: l10n_ro_invoice_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report.header_invoice
+msgid "<span>dated</span>"
+msgstr "<span>din</span>"
+
+#. module: l10n_ro_invoice_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report.l10n_ro_report_invoice_document
+msgid "(without taxes, after discount)"
+msgstr "(fără TVA, după reducere)"
