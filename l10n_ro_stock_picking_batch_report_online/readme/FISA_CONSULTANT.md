@@ -72,15 +72,17 @@ Date minime pentru demo:
 1. Activați modul dezvoltator și importați arhivele din **Aplicații → Importați Modulul**, în
    această ordine: `l10n_ro_report_common_online`, `l10n_ro_invoice_report_online`,
    `l10n_ro_picking_report_online` (configurarea lor e în fișa `l10n_ro_picking_report_online`),
-   apoi `l10n_ro_stock_picking_batch_report_online`. La import, Odoo instalează automat și
-   aplicația standard **Transferuri în lot** (`stock_picking_batch`), dacă lipsește.
+   apoi `l10n_ro_stock_picking_batch_report_online`. Loturile de transferuri fac parte din aplicația
+   standard **Inventar** (`stock`).
 2. Modulul nu se folosește împreună cu varianta clasică `l10n_ro_stock_picking_batch_report` și
    nici cu `l10n_ro_stock_picking_comment_template`: dezinstalați-le întâi, dacă există. La
    importul zip, Odoo nu blochează combinația; ea se vede abia în meniul lotului, cu două
    rapoarte **Aviz**.
-3. Activați **Inventar → Configurare → Setări**, bifa **Unități de măsură**. Fără ea, avizul nu
+3. Activați loturile: **Inventar → Configurare → Setări**, bifa **Transferuri batch, val și
+   cluster**. În Odoo 20, loturile apar doar cu această setare.
+4. Activați **Inventar → Configurare → Setări**, bifa **Unități de măsură**. Fără ea, avizul nu
    tipărește unitatea de măsură lângă cantitate.
-4. Modulul nu are setări proprii. Antetul (sigla, adresa firmei) vine din aspectul documentelor
+5. Modulul nu are setări proprii. Antetul (sigla, adresa firmei) vine din aspectul documentelor
    companiei: **Setări → Setări generale**, legătura **Configurare aspect document**.
 
 ## 6. Flux de utilizare
@@ -161,7 +163,7 @@ Butonul **Tipăriți** din antetul formularului scoate alt document: fișa de op
 | Modul / proces | Rol în flux | Tip legătură |
 |---|---|---|
 | `l10n_ro_picking_report_online` | avizul pe transfer, câmpurile **Delegat** și **Mijloc transport**, blocul de semnături folosit și pe lot | dependență (manifest), de importat înainte |
-| `stock_picking_batch` | loturile de transferuri | dependență (manifest), instalată automat la import |
+| `stock` | loturile de transferuri | dependență (manifest) |
 | `sale_stock` / `purchase_stock` | liniile de comandă din care vin prețurile | dependență (prin `l10n_ro_picking_report_online`) |
 | `l10n_ro_stock_picking_batch_report` | varianta clasică, cu cod Python, a aceluiași aviz | incompatibil (`excludes`; nevalidat la importul zip) |
 | `l10n_ro_stock_picking_comment_template` | antet și subsol din șabloane de comentarii pe documentele de stoc (OCA) | incompatibil (`excludes`) |

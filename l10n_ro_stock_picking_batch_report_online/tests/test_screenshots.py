@@ -130,8 +130,8 @@ class TestBatchReportOnlineScreenshots(AccountTestInvoicingCommon, ScreenshotCas
         return batch
 
     def _batch_url(self, batch):
-        action = self.env.ref("stock_picking_batch.stock_picking_batch_action")
-        menu = self.env.ref("stock_picking_batch.stock_picking_batch_menu", raise_if_not_found=False)
+        action = self.env.ref("stock.stock_picking_batch_action")
+        menu = self.env.ref("stock.stock_picking_batch_menu", raise_if_not_found=False)
         menu_part = f"&menu_id={menu.id}" if menu else ""
         return f"action={action.id}{menu_part}&id={batch.id}&model=stock.picking.batch&view_type=form"
 
@@ -159,12 +159,12 @@ class TestBatchReportOnlineScreenshots(AccountTestInvoicingCommon, ScreenshotCas
                     "url": self._batch_url(self.batch),
                     "name": "02_tiparire_aviz.png",
                     "wait": ".o_form_view",
-                    "click_btn": ".o_cp_action_menus button:has(i.fa-cog)",
+                    "click_btn": ".o_cp_action_menus button:has(i[data-icon='more_vert'])",
                     "wait_after": ".o-dropdown--menu",
                     "eval": (
                         "(async () => {"
                         " for (let i = 0; i < 40; i++) {"
-                        "  const e = document.querySelector('.o-dropdown--menu button:has(i.fa-print)');"
+                        "  const e = document.querySelector('.o-dropdown--menu button:has(i[data-icon=\"print\"])');"
                         "  if (e) { e.click(); return; }"
                         "  await new Promise(r => setTimeout(r, 200));"
                         " }"
@@ -173,8 +173,8 @@ class TestBatchReportOnlineScreenshots(AccountTestInvoicingCommon, ScreenshotCas
                     "eval_wait": 1500,
                     "hide_fields": ["user_id", "l10n_ro_edi_stock_required"],
                     "highlight": [
-                        ".o_cp_action_menus button:has(i.fa-cog)",
-                        ".o-dropdown--menu button:has(i.fa-print)",
+                        ".o_cp_action_menus button:has(i[data-icon='more_vert'])",
+                        ".o-dropdown--menu button:has(i[data-icon='print'])",
                         ".o-dropdown-item:text-is('Aviz')",
                     ],
                     "settle": 2000,
@@ -202,11 +202,11 @@ class TestBatchReportOnlineScreenshots(AccountTestInvoicingCommon, ScreenshotCas
             },
             {
                 "caption": "Avizul se tipărește din rotița lotului",
-                "click": ".o_cp_action_menus button:has(i.fa-cog)",
+                "click": ".o_cp_action_menus button:has(i[data-icon='more_vert'])",
                 "wait_after": ".o-dropdown--menu",
                 "hold": 900,
             },
-            {"click": ".o-dropdown--menu button:has(i.fa-print)", "hold": 900},
+            {"click": ".o-dropdown--menu button:has(i[data-icon='print'])", "hold": 900},
             {"move": ".o-dropdown-item:text-is('Aviz')", "hold": 1200},
             {
                 "path": f"/report/html/{report.report_name}/{self.batch.id}",

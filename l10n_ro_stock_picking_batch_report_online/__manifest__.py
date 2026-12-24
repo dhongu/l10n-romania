@@ -7,16 +7,13 @@
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
     "consultant_sheet": "full",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "development_status": "Beta",
     "author": "Dan Stoica, Terrabit",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "countries": ["ro"],
-    "depends": [
-        "l10n_ro_picking_report_online",
-        "stock_picking_batch",
-    ],
+    "depends": ["l10n_ro_picking_report_online", "stock"],
     # the classic module prints the same delivery note from the classic reports
     "excludes": ["l10n_ro_stock_picking_batch_report", "l10n_ro_stock_picking_comment_template"],
     "data": [
