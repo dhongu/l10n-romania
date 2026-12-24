@@ -9,6 +9,12 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 @tagged("post_install", "-at_install")
 class TestInvoicePrintMentions(AccountTestInvoicingCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # other modules of the suite refuse to post an invoice for a partner without country
+        cls.partner_a.country_id = cls.env.ref("base.ro")
+
     def _create_invoice_with_discount(self):
         return self.env["account.move"].create(
             {
