@@ -122,6 +122,39 @@ class TestL10nRoCashRegisterOperator(TransactionCase):
         with self.assertRaises(AccessError):
             self.register_b.with_user(self.operator).action_close()
 
+    def test_operator_cannot_move_a_register_to_other_cash_desk(self):
+        """Regula de înregistrare vede doar casa veche; casa nouă trebuie verificată separat."""
+        # altă dată, ca refuzul să nu vină din unicitatea (dată, jurnal)
+        register = self.env["l10n.ro.cash.register"].create({"journal_id": self.journal_a.id, "date": date(2026, 3, 3)})
+        for journal in (self.journal_b, self.journal_empty):
+            with self.assertRaises(AccessError):
+                register.with_user(self.operator).write({"journal_id": journal.id})
+            self.assertEqual(register.journal_id, self.journal_a)
+
+    def test_operator_cannot_move_a_count_line_to_other_cash_desk(self):
+        denomination = self.env["l10n.ro.cash.denomination"].search([], limit=1)
+        line = self.env["l10n.ro.cash.register.count.line"].create(
+            {"register_id": self.register_a.id, "denomination_id": denomination.id}
+        )
+        with self.assertRaises(AccessError):
+            line.with_user(self.operator).write({"register_id": self.register_b.id})
+        self.assertEqual(line.register_id, self.register_a)
+
+    def test_operator_cannot_create_a_register_on_other_cash_desk(self):
+        with self.assertRaises(AccessError):
+            self.env["l10n.ro.cash.register"].with_user(self.operator).create(
+                {"journal_id": self.journal_b.id, "date": date(2026, 3, 3)}
+            )
+
+    def test_register_can_be_moved_between_allowed_cash_desks(self):
+        register = self.env["l10n.ro.cash.register"].create({"journal_id": self.journal_a.id, "date": date(2026, 3, 3)})
+        self.journal_empty.l10n_ro_cash_operator_ids = self.operator
+        register.with_user(self.operator).write({"journal_id": self.journal_empty.id})
+        self.assertEqual(register.journal_id, self.journal_empty)
+        # contabilul nu este restrâns de alocare
+        register.with_user(self.accountant).write({"journal_id": self.journal_b.id})
+        self.assertEqual(register.journal_id, self.journal_b)
+
     def test_operator_cannot_reopen_a_closed_day(self):
         self.register_a.with_user(self.operator).action_close()
         with self.assertRaises(AccessError):

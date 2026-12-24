@@ -145,7 +145,9 @@ Changelog
   operator can also be, for instance, a point of sale user. It has its
   own *Cash Register* app (menu), and read-only access to the journal
   entries, journals and accounts needed to display and print the
-  register.
+  register. As on 19.0, this read access is not limited to the assigned
+  cash desks: without any accounting menu, the operator can still read
+  all the journal entries of his companies through the API or an export.
 - New field *Cash Register Operators* on cash journals (*Accounting >
   Configuration > Journals*). An operator sees only the registers, and
   count lines, of the journals he is assigned to; an empty list hides
@@ -159,6 +161,8 @@ Changelog
   account as counterpart account, except the company internal transfer
   account (581, the default of the wizard): other transfers between cash
   desks or to the bank go through an accountant.
+- An operator cannot move an own open register to a cash desk he is not
+  assigned to, not even by writing the journal directly.
 - Reopening a closed day, and the *Add Receipt* / *Add Payment* buttons
   (customer payments need invoicing rights), stay with accounting users.
 
