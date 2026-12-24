@@ -117,7 +117,11 @@ Din factură, **⚙ Acțiuni → Tipăriți → Factură PDF** (același raport 
 - **antetul**: în stânga **Furnizor** cu adresa, **Punct de lucru** cu adresa lui, conturile bancare bifate pentru tipărire, CIF, NRC, Capital social; în dreapta **Client** cu adresa, adresa de livrare (dacă diferă), CIF și NRC;
 - titlul: **Factura** pentru o factură confirmată, **Proforma** pentru o ciornă;
 - **liniile**: Nr. Crt., Descriere, Cantitate, Preț unitar (fără TVA), Disc.%, **Preț cu disc.%** (cu opțiunea de preț fără discount), Taxe, Suma (fără TVA), **Val. TVA**, **Total (cu TVA)**;
-- **subsolul**: Comunicație plată, **Întocmit**, **Delegat**, **Mijloc de transport**, **Livrări** (cu **AWB** dacă livrările au număr de urmărire), mențiunea legală, informațiile suplimentare ale clientului și, dacă e bifat, logoul Coface.
+- **subsolul**: Comunicație plată, **Întocmit**, **Delegat**, **Mijloc de transport**, **Livrări** (cu **AWB** dacă livrările au număr de urmărire), mențiunea legală (lipsește pe ciorne), informațiile suplimentare ale clientului și, dacă e bifat, logoul Coface.
+
+Când o linie are reducere și opțiunea de preț fără discount e dezactivată pe companie, antetul prețului este **Preț unitar (fără TVA, după reducere)**: prețul tipărit include deja reducerea.
+
+Pe **nota de credit** legată de o factură (creată cu **Notă de credit** din factură), sub titlu apare **Factura corectată:** numărul și data facturii inițiale (art. 330 alin. (1) lit. b) din Codul fiscal). O notă de credit creată de la zero nu are acest rând.
 
 **Verificați** că: suma coloanei Suma (fără TVA) dă Valoare fără taxe, suma coloanei Val. TVA dă rândul TVA 21%, iar împreună dau Totalul; prețul cu discount înmulțit cu cantitatea dă suma fără TVA; delegatul și mijlocul de transport sunt cele de la pasul 5; livrarea afișată e cea efectiv făcută pentru factură.
 
@@ -188,10 +192,11 @@ Față de `l10n_ro_invoice_report`, varianta online nu modifică extrasele de ba
 - [ ] La alegerea delegatului pe o factură în ciornă, mijlocul de transport se completează din fișa delegatului.
 - [ ] La alegerea clientului cu cont bancar de plată, contul se pune pe factură, iar factura se confirmă (contul companiei e de încredere).
 - [ ] „Completează originea din livrări" scrie livrările efectuate în Sursă.
-- [ ] Factura tipărită are Val. TVA pe linie, totalurile corecte, delegatul, mijlocul de transport, livrările și mențiunea legală.
+- [ ] Factura tipărită are Val. TVA pe linie, totalurile corecte, delegatul, mijlocul de transport, livrările și mențiunea legală (pe ciornă mențiunea legală lipsește).
 - [ ] Factura încasată în numerar are chitanța dedesubt pe „Factură PDF", iar „PDF fără plată" nu o are.
 - [ ] Raportul „Chitanță" de pe o plată în numerar are Cod 14-4-1 (încasare) sau Cod 14-4-4 cu rândul pentru actul de identitate (plată); pe jurnal de bancă nu are cod și nici casierie.
-- [ ] Nota de credit tipărită are valorile cu minus.
+- [ ] Nota de credit tipărită are valorile cu minus și, dacă e legată de o factură, numărul și data facturii corectate.
+- [ ] Cu reducere pe linie și opțiunea de preț fără discount dezactivată, antetul prețului spune „după reducere”.
 - [ ] Filtrele de scadență întorc doar facturi confirmate și neîncasate, în intervalul din nume.
 
 ## 9. Mesaje de eroare frecvente
