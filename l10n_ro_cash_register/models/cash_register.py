@@ -5,7 +5,7 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, release
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.orm.identifiers import NewId
 from odoo.tools import SQL, date_utils, format_date
 from odoo.tools.misc import formatLang
@@ -35,10 +35,17 @@ class CashRegister(models.Model):
         return records
 
     def write(self, vals):
+        if vals.get("state") == "open" and self.filtered(lambda r: r.state == "closed"):
+            # Redeschiderea unei zile închise rămâne a contabilului.
+            if not self.env.su and not self.env.user.has_group("account.group_account_manager"):
+                raise AccessError(self.env._("Only an accountant can reopen a closed cash register."))
         locked = {"date", "journal_id", "company_id", "name"} & set(vals)
         if locked and self.filtered(lambda r: r.state == "closed"):
             # Mutarea datei sau a casieriei ar muta blocarea fără redeschidere și fără urmă.
             raise UserError(self.env._("A closed cash register cannot be changed; reopen it first."))
+        if vals.get("journal_id"):
+            # Regula de acces se verifică înainte de scriere, deci doar pe casa veche.
+            self.env["account.journal"].browse(vals["journal_id"])._l10n_ro_check_cash_operator()
         res = super().write(vals)
         # If the current write explicitly modifies 'name', respect that change and don't auto-assign now.
         if "name" in vals:
