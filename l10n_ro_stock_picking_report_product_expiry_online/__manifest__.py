@@ -7,7 +7,7 @@
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
     "consultant_sheet": "full",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "development_status": "Beta",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",

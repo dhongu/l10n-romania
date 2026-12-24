@@ -195,12 +195,12 @@ class TestExpiryReportScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                     "url": self._form_url("stock.action_picking_tree_all", self.picking),
                     "name": "05_livrare_tiparire.png",
                     "wait": ".o_form_view",
-                    "click_btn": ".o_cp_action_menus button:has(i.fa-cog)",
+                    "click_btn": ".o_cp_action_menus button:has(i[data-icon='more_vert'])",
                     "wait_after": ".o-dropdown--menu",
                     "eval": (
                         "(async () => {"
                         " for (let i = 0; i < 40; i++) {"
-                        "  const e = document.querySelector('.o-dropdown--menu button:has(i.fa-print)');"
+                        "  const e = document.querySelector('.o-dropdown--menu button:has(i[data-icon=\"print\"])');"
                         "  if (e) { e.click(); return; }"
                         "  await new Promise(r => setTimeout(r, 200));"
                         " }"
@@ -208,7 +208,7 @@ class TestExpiryReportScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                     ),
                     "eval_wait": 1500,
                     "highlight": [
-                        ".o-dropdown--menu button:has(i.fa-print)",
+                        ".o-dropdown--menu button:has(i[data-icon='print'])",
                         ".o-dropdown-item:text-is('Aviz')",
                     ],
                     "settle": 2000,
