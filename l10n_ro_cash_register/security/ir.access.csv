@@ -6,3 +6,9 @@ access_l10n_ro_cash_denomination_manager,l10n.ro.cash.denomination manager,l10n.
 access_l10n_ro_cash_denomination_user,l10n.ro.cash.denomination user,l10n.ro.cash.denomination,base.group_user,r,
 access_l10n_ro_cash_register_count_line,l10n.ro.cash.register.count.line manager,l10n.ro.cash.register.count.line,account.group_account_manager,crud,
 cash_register_count_line_rule,Cash count line multi-company,l10n.ro.cash.register.count.line,,crud,"[('register_id.company_id', 'in', company_ids)]"
+access_l10n_ro_cash_register_operator,"Cash register: operator, own cash desks",l10n.ro.cash.register,l10n_ro_cash_register.group_cash_register_operator,cru,"[('journal_id.l10n_ro_cash_operator_ids', 'in', user.id)]"
+access_l10n_ro_cash_register_operation_operator,Cash register operation: operator,l10n.ro.cash.register.operation,l10n_ro_cash_register.group_cash_register_operator,cru,
+access_l10n_ro_cash_register_count_line_operator,"Cash count line: operator, own cash desks",l10n.ro.cash.register.count.line,l10n_ro_cash_register.group_cash_register_operator,cru,"[('register_id.journal_id.l10n_ro_cash_operator_ids', 'in', user.id)]"
+access_cash_operator_account_move,Cash operator: read journal entries,account.move,l10n_ro_cash_register.group_cash_register_operator,r,
+access_cash_operator_account_move_line,Cash operator: read journal items,account.move.line,l10n_ro_cash_register.group_cash_register_operator,r,
+access_cash_operator_account_journal,Cash operator: read journals,account.journal,l10n_ro_cash_register.group_cash_register_operator,r,
