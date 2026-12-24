@@ -17,7 +17,7 @@ Romania - Batch Delivery Note for Odoo Online
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_picking_batch_report_online
+    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_picking_batch_report_online
     :alt: dhongu/l10n-romania
 
 |badge1| |badge2| |badge3|
@@ -78,12 +78,19 @@ Usage
    3.500,00 lei, Monitor 27 inch 4 bucăți la 1.200,00 lei, total
    57.300,00 lei, delegatul și mijlocul de transport|
 
-.. |Lotul în desfășurare, tab-ul Operații: Laptop 15 inch pe două rânduri, din livrările DC/OUT/00002 și DC/OUT/00001, plus Monitor 27 inch| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/01_lot_livrari.png
-.. |Meniul rotiței lotului deschis pe Tipăriți, cu rapoartele Transfer în lot și Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/02_tiparire_aviz.png
-.. |Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 bucăți la 3.500,00 lei, Monitor 27 inch 4 bucăți la 1.200,00 lei, total 57.300,00 lei, delegatul și mijlocul de transport| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_batch_report_online/static/description/03_aviz_lot.png
+.. |Lotul în desfășurare, tab-ul Operații: Laptop 15 inch pe două rânduri, din livrările DC/OUT/00002 și DC/OUT/00001, plus Monitor 27 inch| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_batch_report_online/static/description/01_lot_livrari.png
+.. |Meniul rotiței lotului deschis pe Tipăriți, cu rapoartele Transfer în lot și Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_batch_report_online/static/description/02_tiparire_aviz.png
+.. |Avizul lotului: destinatarul cu CIF, Laptop 15 inch 15 bucăți la 3.500,00 lei, Monitor 27 inch 4 bucăți la 1.200,00 lei, total 57.300,00 lei, delegatul și mijlocul de transport| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_batch_report_online/static/description/03_aviz_lot.png
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-24)
+-----------------------
+
+- Migrare la 20.0: loturile de transferuri fac parte din aplicația
+  **Inventar** (``stock``), deci dependența de ``stock_picking_batch`` a
+  dispărut.
 
 19.0.1.0.1 (2026-12-23)
 -----------------------
@@ -129,6 +136,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_picking_batch_report_online>`_ project on GitHub.
+This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_picking_batch_report_online>`_ project on GitHub.
 
 You are welcome to contribute.
