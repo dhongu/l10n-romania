@@ -17,7 +17,7 @@ Romania - Picking Reports - Product Expiry for Odoo Online
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--romania-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_picking_report_product_expiry_online
+    :target: https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_picking_report_product_expiry_online
     :alt: dhongu/l10n-romania
 
 |badge1| |badge2| |badge3|
@@ -82,15 +82,20 @@ Usage
    |Avizul cu două loturi de iaurt și datele lor de expirare, 15.03.2027
    și 10.04.2027|
 
-.. |Grupul Trasabilitate din setările Inventarului, cu loturile, datele de expirare și afișarea lor pe aviz bifate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/01_setari_trasabilitate.png
-.. |Produsul urmărit prin loturi| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/02_produs_loturi.png
-.. |Bifa Data expirării pe produs și termenul de 90 de zile după primire| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/03_produs_expirare.png
-.. |Lotul L2027-03, cu 14 unități în stoc și data de expirare 15 mar. 2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/04_lot_data_expirare.png
-.. |Meniul de tipărire al livrării, cu raportul Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/05_livrare_tiparire.png
-.. |Avizul cu două loturi de iaurt și datele lor de expirare, 15.03.2027 și 10.04.2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/19.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/06_aviz_data_expirare.png
+.. |Grupul Trasabilitate din setările Inventarului, cu loturile, datele de expirare și afișarea lor pe aviz bifate| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/01_setari_trasabilitate.png
+.. |Produsul urmărit prin loturi| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/02_produs_loturi.png
+.. |Bifa Data expirării pe produs și termenul de 90 de zile după primire| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/03_produs_expirare.png
+.. |Lotul L2027-03, cu 14 unități în stoc și data de expirare 15 mar. 2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/04_lot_data_expirare.png
+.. |Meniul de tipărire al livrării, cu raportul Aviz| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/05_livrare_tiparire.png
+.. |Avizul cu două loturi de iaurt și datele lor de expirare, 15.03.2027 și 10.04.2027| image:: https://raw.githubusercontent.com/dhongu/l10n-romania/20.0/l10n_ro_stock_picking_report_product_expiry_online/static/description/06_aviz_data_expirare.png
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-24)
+-----------------------
+
+- Migrare la 20.0.
 
 19.0.1.0.1 (2026-12-23)
 -----------------------
@@ -135,6 +140,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/19.0/l10n_ro_stock_picking_report_product_expiry_online>`_ project on GitHub.
+This module is part of the `dhongu/l10n-romania <https://github.com/dhongu/l10n-romania/tree/20.0/l10n_ro_stock_picking_report_product_expiry_online>`_ project on GitHub.
 
 You are welcome to contribute.
