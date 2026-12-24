@@ -1,3 +1,9 @@
+## 19.0.1.5.2 (2026-12-24)
+
+**Fixed**
+
+- A cash register operator could move an own open register to a cash desk he is not assigned to, by writing the journal directly. The new cash desk is now checked too, and the change is refused.
+
 ## 19.0.1.5.1 (2026-11-16)
 
 **Changed**

@@ -93,6 +93,8 @@ Reguli de reținut:
 - Operatorul are citire (doar în ORM, fără meniuri) pe notele contabile, jurnale și conturi, necesară pentru liniile și tipărirea registrului; nu are, în schimb, niciun meniu de contabilitate.
 - **Încasare** și **Plată** (chitanța, respectiv dispoziția de plată pe factură) cer drepturi de
   facturare: butoanele apar doar contabililor. Operatorul lucrează prin **Operație** (pasul 3).
+- Operatorul poate schimba jurnalul unui registru deschis doar cu o altă casierie la care este alocat;
+  mutarea pe orice altă casierie este refuzată, inclusiv prin API.
 - **Redeschide** și modificarea listei **Operatori casă** sunt rezervate contabililor; o redeschidere
   încercată de operator (inclusiv prin API) este refuzată.
 
@@ -556,6 +558,8 @@ valută (notă contabilă manuală, cu suma în valută).
 - [ ] Operatorul poate **Numără numerarul**, **Operație** și **Închide ziua** pe casieria lui; butoanele
       **Încasare**, **Plată** și **Redeschide** nu apar.
 - [ ] **Operație** confirmată de operator pe altă casierie este refuzată cu mesajul de alocare.
+- [ ] Schimbarea jurnalului unui registru deschis, făcută de operator, pe o casierie la care nu este
+      alocat, este refuzată cu mesajul de alocare.
 - [ ] Nota creată din **Operație** de către operator are „creată de” operatorul, nu contabilul.
 - [ ] Câmpul **Operatori casă** de pe jurnal nu se vede și nu se poate modifica de un operator.
 - [ ] **Redeschide** pe ziua 2, cu ziua 3 tot închisă: ambele devin *Deschisă*, fiecare cu mesajul
@@ -593,7 +597,7 @@ valută (notă contabilă manuală, cu suma în valută).
 | Monetarul unei zile închise nu se poate modifica; redeschideți mai întâi ziua. | modificarea bucăților sau **Numără numerarul** pe o zi închisă | **Redeschide**, corectați, închideți din nou |
 | Nu sunt definite cupiuri pentru …. Adăugați-le din Contabilitate > Configurare > Cupiuri numerar. | casieria are o monedă fără cupiuri (alta decât leu sau euro) | adăugați cupiurile valutei (pasul 9) |
 | Diferența unei casierii în valută se înregistrează printr-o notă contabilă în …, cu suma în valută. | **Înregistrează diferența** pe o casierie în valută | notă contabilă pe 5314 cu suma în valută și contul diferenței |
-| Nu sunteți alocat ca operator al casieriei … | un operator a confirmat **Operație** pe o casierie la care nu este alocat | adăugați-l în **Operatori casă** pe jurnal (contabilul), sau lucrați pe casieria proprie |
+| Nu sunteți alocat ca operator al casieriei … | un operator a confirmat **Operație** pe o casierie la care nu este alocat sau a schimbat jurnalul unui registru cu o astfel de casierie | adăugați-l în **Operatori casă** pe jurnal (contabilul), sau lucrați pe casieria proprie |
 | Ca operator de casă nu puteți folosi un cont de numerar sau de bancă (…) ca cont corespondent, cu excepția contului de transfer intern. … | un operator a ales ca **Cont** un cont de tip numerar sau bancă, altul decât 581, în wizardul **Operație** | folosiți 581 pentru alimentarea din bancă sau depunere; alte transferuri le înregistrează contabilul |
 | Doar un contabil poate redeschide un registru de casă închis. | un operator a încercat să redeschidă ziua | redeschiderea o face contabilul (**Redeschide**) |
 | Registrul nu apare la operator | operatorul nu este în **Operatori casă** pe jurnal, sau lista e goală | contabilul îl adaugă pe jurnal |

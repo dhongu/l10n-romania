@@ -43,6 +43,9 @@ class CashRegister(models.Model):
         if locked and self.filtered(lambda r: r.state == "closed"):
             # Mutarea datei sau a casieriei ar muta blocarea fără redeschidere și fără urmă.
             raise UserError(self.env._("A closed cash register cannot be changed; reopen it first."))
+        if vals.get("journal_id"):
+            # Regula de înregistrare se verifică înainte de scriere, deci doar pe casa veche.
+            self.env["account.journal"].browse(vals["journal_id"])._l10n_ro_check_cash_operator()
         res = super().write(vals)
         # If the current write explicitly modifies 'name', respect that change and don't auto-assign now.
         if "name" in vals:
