@@ -12,8 +12,15 @@ class TestInvoicePrintMentions(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # other modules of the suite refuse to post an invoice for a partner without country
-        cls.partner_a.country_id = cls.env.ref("base.ro")
+        # other modules of the suite refuse to post an invoice without a full Romanian address
+        cls.partner_a.write(
+            {
+                "country_id": cls.env.ref("base.ro").id,
+                "state_id": cls.env.ref("base.RO_B").id,
+                "city": "Bucuresti",
+                "street": "Strada Test 1",
+            }
+        )
 
     def _create_invoice_with_discount(self):
         return self.env["account.move"].create(
