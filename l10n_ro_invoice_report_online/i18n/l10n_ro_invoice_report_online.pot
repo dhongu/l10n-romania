@@ -584,3 +584,18 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report_online.l10n_ro_report_invoice_document
 msgid "units"
 msgstr ""
+
+#. module: l10n_ro_invoice_report_online
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report_online.l10n_ro_report_invoice_document
+msgid "(without taxes, after discount)"
+msgstr ""
+
+#. module: l10n_ro_invoice_report_online
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report_online.header_invoice
+msgid "<span>dated</span>"
+msgstr ""
+
+#. module: l10n_ro_invoice_report_online
+#: model_terms:ir.ui.view,arch_db:l10n_ro_invoice_report_online.header_invoice
+msgid "<strong>Corrected invoice:</strong>"
+msgstr ""

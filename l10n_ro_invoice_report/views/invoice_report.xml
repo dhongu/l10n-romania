@@ -178,6 +178,12 @@
             <span t-if="o.name != '/'" t-field="o.name"/>
             <span t-if="not o.name and o.move_type == 'out_invoice' and o.state == 'draft' and o.payment_reference" t-field="o.payment_reference"/>
         </h2>
+        <div t-if="o.move_type == 'out_refund' and o.reversed_entry_id" name="reversed_entry" class="mb-2">
+            <strong>Corrected invoice:</strong>
+            <span t-field="o.reversed_entry_id.name"/>
+            <span>dated</span>
+            <span t-field="o.reversed_entry_id.invoice_date"/>
+        </div>
 
     </template>
 
@@ -224,7 +230,8 @@
 
         <xpath expr="//table[@name='invoice_line_table']//th[@name='th_priceunit']/span" position="after">
             <br/>
-            <span>(without taxes)</span>
+            <span t-if="display_discount and not res_company.show_undiscounted_price_on_invoice" name="price_after_discount">(without taxes, after discount)</span>
+            <span t-else="">(without taxes)</span>
         </xpath>
 
         <xpath expr="//table[@name='invoice_line_table']//th[@name='th_discount']" position="after">
@@ -746,7 +753,7 @@
 
         <xpath expr="//div[@name='comment']" position="before">
             <div class="text-muted mb-3">
-                <span t-if="o.move_type == 'out_invoice' or o.move_type == 'out_refund'" name="legal_text">
+                <span t-if="o.move_type in ('out_invoice', 'out_refund') and o.state != 'draft'" name="legal_text">
                     Invoice valid without signature and stamp according to art.V, paragraph (2) of Ordinance
                     no.17 / 2015, art. 319 paragraph (29) of Law no. 227/2015 on the Fiscal Code and
                     subsequent amendments.
