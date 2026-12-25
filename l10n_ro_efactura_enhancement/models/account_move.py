@@ -23,6 +23,11 @@ SPV_FETCH_MIN_AGE_MINUTES = 10
 # unexpected error) and still be resumed after 5 minutes. Beyond it, the cron
 # fails visibly and waits for its next regular run.
 MAX_SPV_BATCH_CRASHES = 5
+# ANAF keeps the SPV messages available for 60 days; a wider window is refused.
+MAX_SPV_SYNC_DAYS = 60
+# An invoice uploaded more recently may still be processed by ANAF: the sync does not
+# return it yet, so its absence proves nothing and the upload cannot be reset.
+SPV_RESET_MIN_AGE_HOURS = 1
 
 # Currency used to decide the destination of an invoice whose customer has no
 # country set: an invoice issued in RON is considered domestic. See
@@ -643,6 +648,119 @@ class AccountMove(models.Model):
             invoices,
             sending_methods=["manual"],
         )
+
+    def action_l10n_ro_edi_reset_not_indexed(self):
+        """Deblochează manual o factură trimisă în SPV care nu a primit index.
+
+        Nucleul o lasă în ``invoice_not_indexed`` și o marchează refuzată abia la
+        sincronizarea de după ``HOLDING_DAYS`` zile; până atunci nu poate fi
+        retrimisă. Sincronizăm întâi cu ANAF: dacă SPV-ul a procesat totuși
+        factura, ea e regăsită după număr și nu se resetează nimic (fără dublet).
+        Altfel, operatorul a confirmat în buton că factura nu există în SPV, deci
+        o marcăm refuzată, ca în nucleu, și poate fi retrimisă.
+        """
+        invoices = self.filtered(lambda m: m.l10n_ro_edi_state == "invoice_not_indexed")
+        if not invoices:
+            raise UserError(self.env._("Factura nu este în așteptarea indexului SPV."))
+
+        invoices._l10n_ro_spv_check_reset_age()
+        for company in invoices.company_id:
+            company_invoices = invoices.filtered(lambda m, company=company: m.company_id == company)
+            self.env["account.move"].with_company(company).with_context(
+                l10n_ro_spv_reset_invoice_ids=company_invoices.ids
+            )._l10n_ro_edi_fetch_invoices(nb_days=company_invoices._l10n_ro_spv_reset_sync_days())
+            company_invoices.invalidate_recordset(["l10n_ro_edi_state", "l10n_ro_edi_document_ids"])
+
+        for invoice in invoices.filtered(lambda m: m.l10n_ro_edi_state == "invoice_not_indexed"):
+            message = self.env._(
+                "Trimiterea în SPV a fost resetată manual de %(user)s: factura nu a primit index "
+                "și nu a fost găsită în SPV la sincronizare. Poate fi trimisă din nou.",
+                user=self.env.user.name,
+            )
+            invoice.l10n_ro_edi_document_ids.filtered(lambda d: d.state == "invoice_sent").sudo().unlink()
+            self.env["l10n_ro_edi.document"].sudo().create(
+                {
+                    "invoice_id": invoice.id,
+                    "state": "invoice_refused",
+                    "message": message,
+                }
+            )
+            invoice.message_post(body=message)
+        return {"type": "ir.actions.client", "tag": "reload"}
+
+    def _l10n_ro_spv_sent_dates(self):
+        return self.l10n_ro_edi_document_ids.filtered(lambda d: d.state == "invoice_sent").mapped("create_date")
+
+    def _l10n_ro_spv_check_reset_age(self):
+        """Resetarea are sens doar cât sincronizarea poate dovedi că factura lipsește din SPV."""
+        now = fields.Datetime.now()
+        for invoice in self:
+            sent_dates = invoice._l10n_ro_spv_sent_dates()
+            if not sent_dates:
+                continue
+            if now - max(sent_dates) < timedelta(hours=SPV_RESET_MIN_AGE_HOURS):
+                raise UserError(
+                    self.env._(
+                        "Factura %(name)s a fost trimisă de curând și poate fi încă în prelucrare la ANAF. "
+                        "Trimiterea se poate reseta după %(hours)s oră de la încărcare.",
+                        name=invoice.name,
+                        hours=SPV_RESET_MIN_AGE_HOURS,
+                    )
+                )
+            if (now - min(sent_dates)).days >= MAX_SPV_SYNC_DAYS:
+                raise UserError(
+                    self.env._(
+                        "Factura %(name)s a fost trimisă acum peste %(days)s de zile, iar ANAF nu mai returnează "
+                        "mesajele de atunci. Verificați factura în SPV; trimiterea nu se resetează din Odoo.",
+                        name=invoice.name,
+                        days=MAX_SPV_SYNC_DAYS,
+                    )
+                )
+
+    def _l10n_ro_spv_reset_sync_days(self):
+        """Câte zile înapoi se caută în SPV înainte de resetare.
+
+        Sincronizarea din nucleu citește implicit doar ultima zi, deci o factură
+        acceptată de ANAF acum 2-3 zile nu ar fi găsită și ar pleca a doua oară.
+        Fereastra acoperă cea mai veche trimitere; ANAF permite cel mult 60 de zile.
+        """
+        sent_dates = self._l10n_ro_spv_sent_dates()
+        if not sent_dates:
+            return MAX_SPV_SYNC_DAYS
+        return min((fields.Datetime.now() - min(sent_dates)).days + 2, MAX_SPV_SYNC_DAYS)
+
+    @api.model
+    def _l10n_ro_edi_process_invoice_accepted_messages(self, sent_invoices_accepted_messages):
+        """La resetarea manuală, oprește totul dacă un mesaj „acceptată" nu s-a putut citi.
+
+        Fără conținutul răspunsului, nucleul nu poate regăsi după număr factura fără
+        index și sare mesajul în tăcere. Eroarea se ridică aici, nu după sincronizare:
+        tot în ea, nucleul marchează refuzate facturile neindexate de peste
+        ``HOLDING_DAYS`` zile și salvează, deci factura ar deveni retrimisibilă.
+        """
+        reset_invoice_ids = self.env.context.get("l10n_ro_spv_reset_invoice_ids")
+        unread = []
+        if reset_invoice_ids:
+            unread = [
+                message["id_solicitare"] for message in sent_invoices_accepted_messages if "error" in message["answer"]
+            ]
+            known = self.search([("company_id", "=", self.env.company.id), ("l10n_ro_edi_index", "in", unread)]).mapped(
+                "l10n_ro_edi_index"
+            )
+            unread = [index for index in unread if index not in known]
+        res = super()._l10n_ro_edi_process_invoice_accepted_messages(sent_invoices_accepted_messages)
+        if unread:
+            invoices = self.browse(reset_invoice_ids)
+            invoices.invalidate_recordset(["l10n_ro_edi_state"])
+            if "invoice_not_indexed" in invoices.mapped("l10n_ro_edi_state"):
+                raise UserError(
+                    self.env._(
+                        "Trimiterea nu a fost resetată: ANAF a acceptat facturi al căror răspuns nu a putut fi "
+                        "descărcat (index %s), iar una dintre ele poate fi chiar aceasta. Încercați din nou mai târziu.",
+                        ", ".join(unread),
+                    )
+                )
+        return res
 
     def _l10n_ro_edi_get_pre_send_errors(self, xml_data):
         # EXTENDS l10n_ro_edi

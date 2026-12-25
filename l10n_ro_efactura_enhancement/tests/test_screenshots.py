@@ -382,10 +382,10 @@ class TestEfacturaEnhancementScreenshots(AccountTestInvoicingCommon, ScreenshotC
                 },
                 {
                     "url": self._invoice_url(self.inv_not_indexed),
-                    "name": "08_factura_neindexata.png",
+                    "name": "08_factura_neindexata_resetare.png",
                     "wait": ".o_form_view",
                     "click_tab": "E- Factură",
-                    "highlight": "button[name='action_l10n_ro_edi_fetch_status']",
+                    "highlight": "button[name='action_l10n_ro_edi_reset_not_indexed']",
                     "settle": 2000,
                 },
                 {
