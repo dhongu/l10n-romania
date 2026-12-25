@@ -1,5 +1,8 @@
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.tools import SQL
+
+# Tipurile documentelor de casă care sunt și documentul justificativ al notei (aceleași chei)
+CASH_DOCUMENT_TYPES = ("customer_receipt", "supplier_receipt", "payment_disposal", "cash_collection")
 
 
 class AccountMove(models.Model):
@@ -8,6 +11,19 @@ class AccountMove(models.Model):
     l10n_ro_cash_document_type = fields.Selection(
         related="origin_payment_id.l10n_ro_cash_document_type", readonly=True, store=True
     )
+
+    @api.depends("l10n_ro_cash_document_type")
+    def _compute_l10n_ro_document_type(self):
+        return super()._compute_l10n_ro_document_type()
+
+    def _l10n_ro_get_document_type(self):
+        if (
+            self.move_type == "entry"
+            and self.journal_id.type == "cash"
+            and self.l10n_ro_cash_document_type in CASH_DOCUMENT_TYPES
+        ):
+            return self.l10n_ro_cash_document_type
+        return super()._l10n_ro_get_document_type()
 
     def _get_last_sequence_domain(self, relaxed=False):
         # Odoo 20: the domain is an SQL object (was a (where_string, params) tuple)
