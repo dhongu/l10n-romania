@@ -106,7 +106,8 @@ class ReportPickingDelivery(models.AbstractModel):
         for move in moves:
             line = self._get_line(move)
             if move.picking_id.state == "done":
-                if move.product_qty > 0.0:
+                # doar mișcările efectuate: cele adăugate prin scanare au cererea (product_qty) 0
+                if move.state == "done":
                     res["amount"] += line["amount"]
                     res["tax"] += line["tax"]
                     res["amount_tax"] += line["amount_tax"]
@@ -317,7 +318,7 @@ class ReportPickingReception(models.AbstractModel):
         for move in moves:
             line = self._get_line(move)
             if move.picking_id.state == "done":
-                if move.state == "done" and move.product_qty:
+                if move.state == "done":
                     res["amount"] += line["amount"]
                     res["tax"] += line["tax"]
                     res["amount_tax"] += line["amount_tax"]

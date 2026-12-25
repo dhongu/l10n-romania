@@ -173,7 +173,7 @@ msgstr "<strong>Livrare</strong>"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_delivery_info
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_reception_text
 msgid "<strong>From location</strong>"
-msgstr "<strong>Sursa</strong>"
+msgstr "<strong>Locație de plecare</strong>"
 
 #. module: l10n_ro_picking_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_internal_transfer
@@ -577,7 +577,7 @@ msgstr "Recepție (NIR)"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_consume_sign
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_reception_sign
 msgid "Reception Committee:"
-msgstr "Comisia de recepţie:"
+msgstr "Comisia de recepție:"
 
 #. module: l10n_ro_picking_report
 #: model:ir.actions.report,name:l10n_ro_picking_report.action_report_reception_sale_price
@@ -706,7 +706,7 @@ msgstr "Semnătură de predare:"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_delivery_sign
 #: model_terms:ir.ui.view,arch_db:l10n_ro_picking_report.report_internal_transfer
 msgid "Signature reception:"
-msgstr "Semnatura de recepție:"
+msgstr "Semnătura de recepție:"
 
 #. module: l10n_ro_picking_report
 #: model:ir.model.fields,field_description:l10n_ro_picking_report.field_stock_picking_cumulative__date_from
