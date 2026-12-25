@@ -4,7 +4,7 @@
 {
     "name": "Romania - Invoice Report",
     "summary": "Localizare Terrabit - Facturi, Chitanta",
-    "version": "20.0.3.4.30",
+    "version": "20.0.3.4.31",
     "author": "Dorin Hongu, Terrabit",
     "website": "https://www.terrabit.ro",
     "license": "AGPL-3",

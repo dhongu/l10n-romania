@@ -64,7 +64,11 @@ Pe factura de client, în tabul **Alte informații**, completați **Delegat** ș
 
 Din **Tipăriți**, alegeți raportul **Invoices in company language**. Documentul iese în limba partenerului companiei, indiferent de limba partenerului facturat — util când clientul are altă limbă setată, dar factura trebuie arhivată în română.
 
-**Găsiți pe ecran**, înainte de a trimite documentul mai departe: numerotarea liniilor („Nr. Crt."), prețul unitar și valoarea fără taxe pe fiecare linie, coloana de TVA pe linie („Val. TVA"), blocul de totaluri (valoare fără taxe, TVA pe cotă, total), rândurile **Întocmit**, **Delegat**, **Mijloc de transport** și mențiunea legală de la final.
+**Găsiți pe ecran**, înainte de a trimite documentul mai departe: numerotarea liniilor („Nr. Crt."), prețul unitar și valoarea fără taxe pe fiecare linie, coloana de TVA pe linie („Val. TVA"), blocul de totaluri (valoare fără taxe, TVA pe cotă, total), rândurile **Întocmit**, **Delegat**, **Mijloc de transport** și mențiunea legală de la final. Mențiunea legală nu se tipărește pe o factură în ciornă.
+
+Când o linie are reducere și opțiunea de preț fără discount e dezactivată pe companie, antetul prețului este **Preț unitar (fără TVA, după reducere)**: prețul tipărit include deja reducerea.
+
+Pe **nota de credit** legată de o factură (creată cu **Notă de credit** din factură), sub titlu apare **Factura corectată:** numărul și data facturii inițiale (art. 330 alin. (1) lit. b) din Codul fiscal). O notă de credit creată de la zero nu are acest rând.
 
 **Verificați** că: totalul cu taxe corespunde sumei liniilor, cota afișată e cea corectă pentru data facturii, delegatul și mijlocul de transport sunt cele completate la pasul 1, iar întocmitorul e persoana care a emis factura.
 
@@ -126,7 +130,9 @@ Ce rămâne manual: completarea delegatului și a mijlocului de transport, compl
 - [ ] Modulul se instalează fără erori și `num2words` este disponibil în mediu.
 - [ ] Opțiunile de raport din setări se reflectă pe documentul tipărit (delegat, numerotare linii, total cu taxe).
 - [ ] Factura tipărită iese în limba companiei, chiar dacă partenerul are altă limbă.
-- [ ] Pe factură apar: Nr. Crt., preț fără TVA pe linie, valoare TVA pe linie, totalurile pe cotă, mențiunea legală.
+- [ ] Pe factură apar: Nr. Crt., preț fără TVA pe linie, valoare TVA pe linie, totalurile pe cotă, mențiunea legală (doar pe documentele confirmate sau anulate, nu pe ciorne).
+- [ ] Nota de credit legată de o factură arată numărul și data facturii corectate.
+- [ ] Cu reducere pe linie și opțiunea de preț fără discount dezactivată, antetul prețului spune „după reducere”.
 - [ ] Delegatul și mijlocul de transport completate pe factură apar pe document.
 - [ ] Dispoziția de plată pe jurnal de casă are: cod 14-4-4, Plătitor și Beneficiar corect atribuite, casieria, rândul de act de identitate, suma în cifre și în litere.
 - [ ] Chitanța pe jurnal de casă are cod 14-4-1 și îl arată pe cel care depune banii ca **Plătitor**, fără rândul de act de identitate.

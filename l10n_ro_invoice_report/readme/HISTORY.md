@@ -1,3 +1,10 @@
+## 20.0.3.4.31 (2026-12-25)
+
+**Changed**
+
+- Consultant sheet: the corrected invoice on credit notes, the price header for discounted lines and
+  the legal mention missing from drafts.
+
 ## 20.0.3.4.30 (2026-12-25)
 
 **Fixed**
