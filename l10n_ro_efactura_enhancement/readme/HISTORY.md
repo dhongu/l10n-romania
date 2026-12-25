@@ -1,3 +1,22 @@
+## 20.0.0.5.16 (2026-12-25)
+
+- **Buton „Resetează trimiterea SPV” pentru facturile rămase fără index.** Când SPV
+  nu returnează indexul la trimitere, factura rămâne „Neindexat” și nu poate fi
+  retrimisă. Standardul o deblochează abia după 3 zile, la sincronizare. Portat de pe
+  19.0 (19.0.0.5.8).
+  - Butonul apare doar în această stare, pentru utilizatorii cu drept de facturare.
+  - Cere confirmare, apoi sincronizează întâi cu ANAF. Dacă factura e găsită în SPV,
+    i se completează starea și nu se resetează nimic, deci nu apare un dublet.
+  - Căutarea în SPV acoperă toate zilele de la trimitere. Sincronizarea standard citește
+    doar ultima zi și nu ar găsi o factură acceptată mai demult.
+  - Resetarea e refuzată în prima oră de la încărcare (factura poate fi încă în prelucrare)
+    și după 60 de zile (ANAF nu mai returnează mesajele).
+  - Dacă ANAF are facturi acceptate al căror răspuns nu s-a putut descărca, trimiterea
+    nu se resetează și apare un mesaj.
+  - Altfel, trimiterea e marcată ca eșuată, cu nota în chatter, iar factura se
+    retrimite din „Trimite” sau din „Retrimite în SPV”.
+  - Necesită actualizarea modulului (buton nou în formularul facturii).
+
 ## 20.0.0.5.15 (2026-12-16)
 
 - **„Trimite în SPV” și emailul de după validare funcționează din nou pe Odoo 20.** Ambele

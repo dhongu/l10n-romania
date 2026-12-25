@@ -231,6 +231,106 @@ Alte îmbunătățiri planificate
 Changelog
 =========
 
+20.0.0.5.16 (2026-12-25)
+------------------------
+
+- **Buton „Resetează trimiterea SPV” pentru facturile rămase fără
+  index.** Când SPV nu returnează indexul la trimitere, factura rămâne
+  „Neindexat” și nu poate fi retrimisă. Standardul o deblochează abia
+  după 3 zile, la sincronizare. Portat de pe 19.0 (19.0.0.5.8).
+
+  - Butonul apare doar în această stare, pentru utilizatorii cu drept de
+    facturare.
+  - Cere confirmare, apoi sincronizează întâi cu ANAF. Dacă factura e
+    găsită în SPV, i se completează starea și nu se resetează nimic,
+    deci nu apare un dublet.
+  - Căutarea în SPV acoperă toate zilele de la trimitere. Sincronizarea
+    standard citește doar ultima zi și nu ar găsi o factură acceptată
+    mai demult.
+  - Resetarea e refuzată în prima oră de la încărcare (factura poate fi
+    încă în prelucrare) și după 60 de zile (ANAF nu mai returnează
+    mesajele).
+  - Dacă ANAF are facturi acceptate al căror răspuns nu s-a putut
+    descărca, trimiterea nu se resetează și apare un mesaj.
+  - Altfel, trimiterea e marcată ca eșuată, cu nota în chatter, iar
+    factura se retrimite din „Trimite” sau din „Retrimite în SPV”.
+  - Necesită actualizarea modulului (buton nou în formularul facturii).
+
+20.0.0.5.15 (2026-12-16)
+------------------------
+
+- **„Trimite în SPV” și emailul de după validare funcționează din nou pe
+  Odoo 20.** Ambele dădeau metodele de trimitere ca ``set``, iar Odoo 20
+  cere o listă: acțiunea din lista de facturi se oprea cu ``TypeError``,
+  iar emailul către client nu pleca, eroarea fiind scrisă doar în log
+  (issue #913).
+- **Cron-ul „e-Factura: Preluare din SPV” nu mai ia facturile încărcate
+  în ultimele 10 minute.** Când rula în paralel cu trimiterea automată,
+  citea și scria pe facturile lotului aflat în trimitere, iar salvarea
+  trimiterii pica cu „could not serialize access due to concurrent
+  update” (tichet #10006). Portat de pe 19.0.
+- **Adresa lipsă a clienților persoane fizice se completează înainte de
+  lot, în tranzacții scurte.** Generarea XML-ului scria strada
+  „Principala” și orașul „SECTOR1” pe partener în tranzacția lungă a
+  lotului, cu același risc de conflict. Acum cron-ul le scrie înainte de
+  lot, pe fiecare partener, cu salvare imediată și până la 3 încercări;
+  dacă nu reușește, lotul continuă, iar scrierea se mai încearcă o dată
+  la generarea XML-ului. Condițiile și trimiterea manuală nu se schimbă
+  (tichet #10006). Portat de pe 19.0.
+
+20.0.0.5.14 (2026-12-16)
+------------------------
+
+- **Un lot căzut nu mai oprește trimiterea automată în SPV.** Lotul
+  următor se programa abia la finalul lotului curent. Dacă acesta cădea
+  cu o eroare (de exemplu o comandă importată modifica în aceeași
+  secundă o factură sau un client din lot), facturile rămase așteptau
+  până a doua zi. Acum eroarea se scrie în log, iar cron-ul se reia după
+  5 minute. După 5 loturi căzute la rând nu se mai reia, iar rularea
+  apare ca eșuată în Odoo, până la rularea zilnică următoare (tichet
+  #10211).
+- **Indexul ANAF nu se mai pierde dacă salvarea pică imediat după
+  încărcare.** Factura era la ANAF, dar în Odoo rămânea netrimisă, pleca
+  din nou la lotul următor și era refuzată ca dublură. Acum indexul se
+  salvează separat, cu până la 3 încercări.
+- O eroare la citirea stării facturilor, la începutul lotului, nu mai
+  împiedică trimiterea.
+- **Trimiterea automată pornește din nou pe Odoo 20.** Cron-ul dădea
+  metodele de trimitere ca ``set``, iar Odoo 20 cere o listă, deci
+  fiecare lot cădea înainte de prima încărcare.
+
+20.0.0.5.13 (2026-12-04)
+------------------------
+
+- **Factura pe un contact al firmei: ``PartyLegalEntity`` e al firmei,
+  nu al persoanei.** ``RegistrationName`` (BT-44) și ``CompanyID`` (nr.
+  de registru) se luau de pe contactul facturii (``partner.name`` /
+  ``partner.nrc``), nu de pe ``commercial_partner_id``. La o factură
+  emisă pe un contact persoană al unei firme, XML-ul trimis în SPV avea
+  numele persoanei împreună cu CUI-ul și nr. de registru ale societății,
+  iar în SPV factura apărea ca făcută pe persoană fizică. Acum, atât la
+  client, cât și la furnizor, denumirea legală și nr. de registru sunt
+  cele ale firmei. Facturile pe firmă (fără contact) se exportă ca
+  înainte. Portat de pe 19.0; pe 20.0 corecția e atât pe
+  ``account.edi.xml.ubl_ro`` (NRC pentru partenerii cu CUI), cât și pe
+  ``ubl_bis3``.
+
+20.0.0.5.12 (2026-12-01)
+------------------------
+
+- **Contul bancar nu mai e preluat din XML pe facturile cu total
+  negativ.** Odoo transformă un Invoice (380) cu total negativ în notă
+  de credit înainte să citească contul din ``PayeeFinancialAccount``,
+  apoi caută titularul după tipul convertit: pe achiziții la compania
+  proprie, pe vânzări la client. Pe un 380 contul e însă al emitentului
+  facturii, deci pe vânzări contul nostru putea fi creat la client, iar
+  pe achiziții contul furnizorului era căutat la compania proprie. Acum,
+  pe documentele convertite, contul din XML nu mai e preluat (rămâne
+  contul propus implicit de Odoo, dacă există) și importul explică
+  motivul în istoricul documentului. Un CreditNote (381) original și
+  facturile cu total pozitiv se importă ca înainte (tichet #9900). Fișa
+  consultant are pasul nou (Pasul 11) și verificarea corespunzătoare.
+
 20.0.0.5.11 (2026-11-16)
 ------------------------
 

@@ -206,6 +206,29 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
 msgid ""
+"Factura %(name)s a fost trimisă acum peste %(days)s de zile, iar ANAF nu "
+"mai returnează mesajele de atunci. Verificați factura în SPV; trimiterea nu"
+" se resetează din Odoo."
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid ""
+"Factura %(name)s a fost trimisă de curând și poate fi încă în prelucrare la"
+" ANAF. Trimiterea se poate reseta după %(hours)s oră de la încărcare."
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid "Factura nu este în așteptarea indexului SPV."
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid ""
 "Facturile selectate au clienti din afara Romaniei si nu pot fi trimise in "
 "SPV."
 msgstr ""
@@ -258,8 +281,21 @@ msgid "Nu importa automat facturile primite din SPV"
 msgstr ""
 
 #. module: l10n_ro_efactura_enhancement
+#: model_terms:ir.ui.view,arch_db:l10n_ro_efactura_enhancement.l10n_ro_invoice_form_view
+msgid ""
+"Odoo sincronizează întâi cu ANAF. Dacă factura este găsită în SPV, nu se "
+"resetează nimic. Altfel, trimiterea este marcată ca eșuată și factura poate"
+" fi retrimisă. Ați verificat în SPV că factura nu există?"
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
 #: model:ir.model.fields,field_description:l10n_ro_efactura_enhancement.field_account_move_line__l10n_ro_product_length
 msgid "Prod. length"
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#: model_terms:ir.ui.view,arch_db:l10n_ro_efactura_enhancement.l10n_ro_invoice_form_view
+msgid "Resetează trimiterea SPV"
 msgstr ""
 
 #. module: l10n_ro_efactura_enhancement
@@ -312,6 +348,23 @@ msgstr ""
 #. module: l10n_ro_efactura_enhancement
 #: model_terms:ir.ui.view,arch_db:l10n_ro_efactura_enhancement.res_config_settings_view_form
 msgid "Trimite în SPV fără email (cron)"
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid ""
+"Trimiterea nu a fost resetată: ANAF a acceptat facturi al căror răspuns nu "
+"a putut fi descărcat (index %s), iar una dintre ele poate fi chiar aceasta."
+" Încercați din nou mai târziu."
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid ""
+"Trimiterea în SPV a fost resetată manual de %(user)s: factura nu a primit "
+"index și nu a fost găsită în SPV la sincronizare. Poate fi trimisă din nou."
 msgstr ""
 
 #. module: l10n_ro_efactura_enhancement
