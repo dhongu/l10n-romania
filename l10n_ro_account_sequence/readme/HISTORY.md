@@ -1,3 +1,13 @@
+## 20.0.1.1.0 (2026-12-25)
+
+- The entries of the cash receipts and disposals get the matching document type of
+  `l10n_ro_account_move_document_type` (*Receipt*, *Supplier Receipt*, *Payment Disposal*,
+  *Cash Collection Disposal*), shown in the Romanian journals instead of *Cash Document*. The
+  module is installed as a dependency; the entries already posted are updated on upgrade, except
+  those whose document type was changed by the accountant.
+- Consultant sheet (`readme/FISA_CONSULTANT.md`).
+- Ported from 19.0.1.1.0.
+
 ## 20.0.1.0.7 (2026-11-16)
 
 **Changed**
