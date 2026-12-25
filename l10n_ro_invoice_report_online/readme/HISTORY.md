@@ -1,3 +1,11 @@
+## 20.0.1.0.2 (2026-12-25)
+
+**Fixed**
+
+- Credit notes print the number and date of the corrected invoice.
+- The unit price column header states that the price is after discount, when the undiscounted price option is off.
+- Draft invoices no longer print the "valid without signature and stamp" mention.
+
 ## 20.0.1.0.1 (2026-11-16)
 
 - Am pus înapoi `__init__.py` gol: uneltele OCA (manifestoo, oca-checks-odoo-module) nu
