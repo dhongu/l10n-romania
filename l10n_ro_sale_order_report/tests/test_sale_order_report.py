@@ -6,6 +6,7 @@ import logging
 
 from lxml import etree
 
+from odoo import Command
 from odoo.tests.common import TransactionCase, tagged
 
 _logger = logging.getLogger(__name__)
@@ -199,3 +200,43 @@ class TestSaleOrderReport(TransactionCase):
         }
         html = qweb._render("l10n_ro_sale_order_report.saleorder_proforma_percent_document", values)
         self.assertTrue(html and isinstance(html, str), "Custom proforma template should render to a string")
+
+    def _render_percent_proforma(self, proforma_type, term_lines):
+        self.partner.lang = "en_US"
+        term = self.env["account.payment.term"].create(
+            {
+                "name": "Test advance",
+                "line_ids": [
+                    Command.create({"value": "percent", "value_amount": amount, "nb_days": days})
+                    for amount, days in term_lines
+                ],
+            }
+        )
+        self.so.payment_term_id = term
+        action = self.env.ref(f"l10n_ro_sale_order_report.action_report_percent_proforma_{proforma_type}")
+        html = self.env["ir.actions.report"]._render_qweb_html(action, self.so.ids)[0]
+        return html.decode()
+
+    def test_initial_proforma_uses_first_payment_line(self):
+        html = self._render_percent_proforma("init", [(30.0, 0), (70.0, 30)])
+
+        self.assertRegex(html, r">\s*30\s*</span>\s*%")
+        self.assertNotRegex(html, r">\s*70\s*</span>\s*%")
+        self.assertIn(self.partner.name, html)
+        # the totals of the whole order are not repeated under the advance
+        self.assertNotIn("so_total_summary", html)
+
+    def test_final_proforma_prints_the_balance(self):
+        # without deltatech_sale_payment the balance comes from the payment term
+        html = self._render_percent_proforma("final", [(30.0, 0), (70.0, 30)])
+
+        if "payment_amount" in self.env["sale.order"]._fields:
+            self.skipTest("deltatech_sale_payment installed: the balance comes from the payments")
+        self.assertIn("Balance", html)
+        self.assertRegex(html, r">\s*70\s*</span>\s*%")
+
+    def test_final_proforma_with_a_single_payment_line(self):
+        html = self._render_percent_proforma("final", [(100.0, 30)])
+
+        self.assertRegex(html, r">\s*100\s*</span>\s*%")
+        self.assertNotIn("Balance", html)

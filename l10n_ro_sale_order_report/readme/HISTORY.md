@@ -1,3 +1,14 @@
+## 19.0.1.1.3 (2026-12-24)
+
+**Fixed**
+
+- The initial percent pro-forma takes the first line of the payment term, not the last one (#820).
+- The percent pro-forma no longer repeats the totals of the whole order under the advance (#821).
+- The final percent pro-forma prints without Deltatech Sale Payment: the balance is what remains
+  after the first line of the payment term (#822).
+- The percent pro-forma prints the customer name, the untaxed amount in the "without taxes" column
+  and a header on the total column; the balance is no longer labelled as an advance.
+
 ## 19.0.1.1.2 (2026-12-09)
 
 **Fixed**

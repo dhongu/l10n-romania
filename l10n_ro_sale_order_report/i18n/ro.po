@@ -148,3 +148,38 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
 msgid "on"
 msgstr "la"
+
+#. module: l10n_ro_sale_order_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_ro_sale_order_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
+msgid "Balance"
+msgstr "Sold"
+
+#. module: l10n_ro_sale_order_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
+msgid ""
+"<br/>\n"
+"                                    <span>To pay:</span>"
+msgstr ""
+"<br/>\n"
+"                                    <span>De plată:</span>"
+
+#. module: l10n_ro_sale_order_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
+msgid ""
+"<span>Amount</span>\n"
+"                                    <br/>\n"
+"                                    <span>(without taxes)</span>"
+msgstr ""
+"<span>Valoare</span>\n"
+"                                    <br/>\n"
+"                                    <span>(fără TVA)</span>"
+
+#. module: l10n_ro_sale_order_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_sale_order_report.saleorder_proforma_percent_document
+msgid "Advance"
+msgstr "Avans"
