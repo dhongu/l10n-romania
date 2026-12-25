@@ -372,7 +372,8 @@ factura să nu fie trimisă din nou și refuzată ca dublură. Pașii de mai jos
    fi încă în prelucrare la ANAF, de aceea resetarea se poate face după cel puțin **o oră** de la
    încărcare.
 2. Apăsați **„Resetează trimiterea SPV"** și confirmați mesajul „Odoo sincronizează întâi cu
-   ANAF...". Butonul apare doar în această stare.
+   ANAF...". Butonul este în partea de sus a facturii, lângă **Elemente de jurnal**, și apare doar
+   în această stare.
 3. Odoo rulează sincronizarea completă cu ANAF a companiei (aceeași ca butonul standard de
    sincronizare: dacă „Nu importă automat facturile primite din SPV" e debifată, aduce și facturile
    de furnizor; cu token ANAF invalid, apare o eroare). Căutarea acoperă toate zilele de la
