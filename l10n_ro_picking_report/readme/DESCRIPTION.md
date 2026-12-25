@@ -1,5 +1,6 @@
 >   - Reports for Reception, Delivery and Internal Transfer
->   - Referinta din comanda de achizitie este copiata in NIR si factura
+>   - Referinta furnizorului din comanda de achizitie devine documentul sursa
+>     al receptiei si apare pe NIR la "conform documentului nr."
 >   - Option in settings (Romania) for printing taxes on reception
 >   - Option in settings (Romania) for printing banks on reports
 >   - Livrarile marcate ca aviz (`l10n_ro_notice`) se tiparesc cu titlul
