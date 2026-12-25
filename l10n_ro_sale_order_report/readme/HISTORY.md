@@ -1,3 +1,16 @@
+## 20.0.1.1.3 (2026-12-25)
+
+**Fixed**
+
+- The percent pro-formas know again whether they are the initial or the final one: on Odoo 20 the value did not reach the document template ([#894](https://github.com/dhongu/l10n-romania/issues/894)).
+- The invoicing and shipping addresses are printed again on the percent pro-formas, for the same reason.
+- The initial percent pro-forma takes the first line of the payment term, not the last one (#820).
+- The percent pro-forma no longer repeats the totals of the whole order under the advance (#821).
+- The final percent pro-forma prints without Deltatech Sale Payment: the balance is what remains
+  after the first line of the payment term (#822).
+- The percent pro-forma prints the customer name, the untaxed amount in the "without taxes" column
+  and a header on the total column; the balance is no longer labelled as an advance.
+
 ## 20.0.1.1.2 (2026-12-08)
 
 **Fixed**

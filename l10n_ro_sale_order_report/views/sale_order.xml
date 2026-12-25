@@ -229,7 +229,7 @@
         <t t-set="address">
             <div
                 t-field="doc.partner_id"
-                t-options='{"widget": "contact", "fields": ["address"], "no_marker": true, "no_tag_br": true}'
+                t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": true, "no_tag_br": true}'
             />
             <p t-if="doc.partner_id.vat">
                 <t t-out="doc.company_id.country_id.vat_label or 'Tax ID'" />
@@ -237,37 +237,37 @@
             <span t-field="doc.partner_id.vat" />
             </p>
         </t>
-        <t t-call="web.external_layout" address="address">
-            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)" />
-            <t
-                t-if="doc.partner_shipping_id == doc.partner_invoice_id
-                                     and doc.partner_invoice_id != doc.partner_id
-                                                  or doc.partner_shipping_id != doc.partner_invoice_id"
-            >
-                <t t-set="information_block">
-                    <strong t-if="doc.partner_shipping_id == doc.partner_invoice_id">
-                        Invoicing and Shipping Address:
-                    </strong>
-                    <strong t-if="doc.partner_shipping_id != doc.partner_invoice_id">Invoicing Address:</strong>
+        <t
+            t-if="doc.partner_shipping_id == doc.partner_invoice_id
+                                 and doc.partner_invoice_id != doc.partner_id
+                                              or doc.partner_shipping_id != doc.partner_invoice_id"
+        >
+            <t t-set="information_block">
+                <strong t-if="doc.partner_shipping_id == doc.partner_invoice_id">
+                    Invoicing and Shipping Address:
+                </strong>
+                <strong t-if="doc.partner_shipping_id != doc.partner_invoice_id">Invoicing Address:</strong>
+                <div
+                    t-field="doc.partner_invoice_id"
+                    t-options='{"widget": "contact", "fields": ["address"], "no_marker": true, "no_tag_br": true}'
+                />
+                <t t-if="doc.partner_shipping_id != doc.partner_invoice_id">
+                    <strong>Shipping Address:</strong>
                     <div
-                        t-field="doc.partner_invoice_id"
+                        t-field="doc.partner_shipping_id"
                         t-options='{"widget": "contact", "fields": ["address"], "no_marker": true, "no_tag_br": true}'
                     />
-                    <t t-if="doc.partner_shipping_id != doc.partner_invoice_id">
-                        <strong>Shipping Address:</strong>
-                        <div
-                            t-field="doc.partner_shipping_id"
-                            t-options='{"widget": "contact", "fields": ["address"], "no_marker": true, "no_tag_br": true}'
-                        />
-                    </t>
                 </t>
             </t>
+        </t>
+        <t t-call="web.external_layout" address="address" information_block="information_block">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)" />
             <t t-set="percent" t-value="1" />
             <t t-set="adv_type" t-value="'percent'" />
             <t t-set="adv_value" t-value="0.0" />
             <t t-if="doc.payment_term_id">
                 <t t-if="proforma_type == 'init'">
-                    <t t-foreach="doc.payment_term_id.line_ids" t-as="payment_line">
+                    <t t-foreach="doc.payment_term_id.line_ids[:1]" t-as="payment_line">
                         <t t-set="p_type" t-value="payment_line.value" />
                         <t t-if="p_type == 'percent'">
                             <t t-set="percent" t-value="float(payment_line.value_amount/100)" />
@@ -280,13 +280,26 @@
                     </t>
                 </t>
                 <t t-if="proforma_type == 'final'">
-                    <t t-if="doc.payment_amount">
-                        <t t-set="percent" t-value="float((doc.amount_total-doc.payment_amount)/doc.amount_total)" />
-                        <t t-set="adv_type" t-value="'fixed'" />
-                        <t t-set="adv_value" t-value="doc.amount_total-doc.payment_amount" />
+                    <!-- payment_amount comes from the optional module deltatech_sale_payment -->
+                    <t t-if="'payment_amount' in doc._fields">
+                        <t t-if="doc.payment_amount">
+                            <t t-set="percent" t-value="float((doc.amount_total-doc.payment_amount)/doc.amount_total)" />
+                            <t t-set="adv_type" t-value="'fixed'" />
+                            <t t-set="adv_value" t-value="doc.amount_total-doc.payment_amount" />
+                        </t>
                     </t>
-                    <t t-else="">
-                        <t t-set="percent" t-value="1" />
+                    <!-- without it, the balance is what remains after the first line of the payment term -->
+                    <t t-elif="len(doc.payment_term_id.line_ids) > 1 and doc.amount_total">
+                        <t t-set="first_line" t-value="doc.payment_term_id.line_ids[:1]" />
+                        <t
+                            t-set="first_amount"
+                            t-value="first_line.value_amount if first_line.value == 'fixed' else doc.amount_total * first_line.value_amount / 100"
+                        />
+                        <t t-set="percent" t-value="float((doc.amount_total-first_amount)/doc.amount_total)" />
+                        <t t-if="first_line.value == 'fixed'">
+                            <t t-set="adv_type" t-value="'fixed'" />
+                            <t t-set="adv_value" t-value="doc.amount_total-first_amount" />
+                        </t>
                     </t>
                 </t>
             </t>
@@ -307,12 +320,12 @@
                             <th name="th_priceunit" class="text-end">Unit Price</th>
                             <th name="th_taxes" class="text-end">Taxes</th>
                             <th name="th_subtotal" class="text-end">
-                                <t groups="account.group_show_line_subtotals_tax_excluded">Amount</t>
-                                <t groups="account.group_show_line_subtotals_tax_included">Total Price</t>
                                 <t t-if="res_company.show_total_amount_with_taxes_on_so">
+                                    <span>Amount</span>
                                     <br />
                                     <span>(without taxes)</span>
                                 </t>
+                                <span t-else="">Total</span>
                             </th>
                             <th
                                 name="th_price_taxes"
@@ -335,7 +348,8 @@
                     <tbody class="sale_tbody">
                         <tr>
                             <td name="td_name">
-                                <span>Advance</span>
+                                <span t-if="proforma_type == 'final' and percent != 1">Balance</span>
+                                <span t-else="">Advance</span>
                                 <t t-if="adv_type == 'percent'">
                                     <span t-out="round(percent * 100)" />
                                     %
@@ -367,7 +381,10 @@
                                 />
                             </td>
                             <td name="td_subtotal" class="text-right o_price_total">
-                                <t t-set="total_amount" t-value="doc.amount_total * percent" />
+                                <t
+                                    t-set="total_amount"
+                                    t-value="(doc.amount_untaxed if res_company.show_total_amount_with_taxes_on_so else doc.amount_total) * percent"
+                                />
                                 <span
                                     t-out="total_amount"
                                     t-options="{'widget': 'monetary', 'display_currency': doc.pricelist_id.currency_id or doc.company_id.currency_id}"
@@ -426,36 +443,30 @@
                         </tr>
                     </tbody>
                 </table>
-            <div class="clearfix" name="so_total_summary">
-                <div id="total" class="row mt-n3" name="total">
-                    <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ms-auto">
-                        <table class="o_total_table table table-borderless">
-                            <!-- Tax totals -->
-                            <t t-call="sale.document_tax_totals" tax_totals="doc.tax_totals" currency="doc.currency_id"/>
-                        </table>
-                    </div>
-                </div>
-            </div>
             <div id="oe_structure" />
             </div>
         </t>
     </template>
 
     <template id="saleorder_proforma_percent_init">
-        <t t-call="web.html_container" proforma_type.f="init">
+        <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
+                <!-- Odoo 20: pass the value on the t-call, a t-set in its body is not visible there -->
                 <t
                     t-call="l10n_ro_sale_order_report.saleorder_proforma_percent_document"
+                    proforma_type.f="init"
                     t-lang="doc.partner_id.lang"
                 />
             </t>
         </t>
     </template>
     <template id="saleorder_proforma_percent_final">
-        <t t-call="web.html_container" proforma_type.f="final">
+        <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
+                <!-- Odoo 20: pass the value on the t-call, a t-set in its body is not visible there -->
                 <t
                     t-call="l10n_ro_sale_order_report.saleorder_proforma_percent_document"
+                    proforma_type.f="final"
                     t-lang="doc.partner_id.lang"
                 />
             </t>

@@ -47,14 +47,13 @@ se completează manual pe linie).
    | **Counter sale order** | activă | Coloană **No.** cu numărul liniei de produs |
    | **Exclude product name from description** | inactivă | Scoate denumirea produsului din textul liniei |
    | **Make description smaller** | inactivă | Denumirea produsului pe un rând, descrierea dedesubt, cu font mai mic |
-   | **Show Total Amount with Taxes on SO** | inactivă | Coloanele **Taxes Values** și **Total amount (with taxes)**; antetul subtotalului primește „(without taxes)” |
+   | **Show Total Amount with Taxes on SO** | inactivă | Coloanele **Taxes Values** și **Total amount (with taxes)**; antetul subtotalului primește „(without taxes)”; efectul pe proforme e descris la pasul 4 |
    | **Show Lead Time on SO** | inactivă | Coloana **Lead Time (days)**, doar dacă o linie are termen de livrare |
 
 2. Opțiunea **Include imaginea** (imaginea produsului pe linii) vine din modulul
    `deltatech_sale_order_image`, de care acest modul depinde; se află în același bloc.
-3. **Proforma finală** are nevoie de modulul **Deltatech Sale Payment** pe orice comandă cu termene de plată:
-   el aduce suma încasată pe comandă (`payment_amount`), pe care raportul o citește. Fără el, proforma finală
-   pe o comandă cu termene de plată dă eroare la randare.
+3. Modulul **Deltatech Sale Payment** este opțional. Cu el, **Proforma finală** scade din total suma încasată pe
+   comandă. Fără el, suma rămasă se calculează din prima linie a termenului de plată.
 
 ## 6. Flux de utilizare
 
@@ -81,19 +80,31 @@ Din meniul ⚙ → **Tipăriți** alegeți **Proforma inițială**. Documentul s
 numărul comenzii, cu o singură linie **Avans … conform comenzii #** (**Advance** pentru un partener cu alt limbaj),
 cu baza, taxele și totalul liniei proporționale cu procentul. Dedesubt apare lista produselor comenzii.
 
-**Atenție, comportament cunoscut:** raportul parcurge toate liniile termenului de plată și o păstrează pe
-ultima, procentuală sau fixă, nu pe prima. La un termen 30% + 70%, linia de avans arată 70%. La o combinație
-fixă + procentuală, eticheta arată suma fixă, dar baza, taxele și totalul se calculează din procentul ultimei linii.
-Sub tabel apare și blocul de totaluri, cu valoarea **întregii** comenzi, nu a avansului. Fără termene de plată,
-linia arată 100%. Verificați documentul înainte să îl trimiteți clientului. Raportul standard Odoo **Factură proformă**
-nu este acest document.
+În antet apar numele clientului, adresa și codul fiscal. Când adresa de facturare sau cea de livrare diferă de
+client, antetul tipărește și **Adresa de facturare** și **Adresa livrare** (**Adresa de facturare și livrare**, dacă
+cele două coincid).
+
+Coloana de valoare a liniei depinde de opțiunea **Show Total Amount with Taxes on SO** (secțiunea 5):
+
+- inactivă: antetul este **Total** și coloana arată totalul cu taxe;
+- activă: antetul este **Valoare (without taxes)** și coloana arată baza fără taxe. Taxele și totalul cu taxe
+  apar în coloanele **Taxes Values** și **Total amount (with taxes)**.
+
+Procentul (sau suma fixă) vine din **prima linie** a termenului de plată: la un termen 30% + 70%, proforma cere 30%.
+Sub tabel nu apar totalurile comenzii; totalul ei este scris în lista produselor, iar suma de plată la **To pay**.
+Fără termene de plată, linia arată 100%. Raportul standard Odoo **Factură proformă** nu este acest document.
 
 ### Pasul 5 — Proforma finală
 
-**Proforma finală** are același format, cu `/2` la număr și suma rămasă: totalul comenzii minus
-suma încasată (câmpul **Încasare** din Deltatech Sale Payment, valoarea încasată din facturi achitate sau
-tranzacții de plată). Dacă nu există încasare, se tipărește întreaga sumă. Linia păstrează eticheta „Avans … conform
-comenzii #”, deși reprezintă restul.
+**Proforma finală** are același format, cu `/2` la număr și suma rămasă.
+
+- Cu **Deltatech Sale Payment**: totalul comenzii minus suma încasată (câmpul **Încasare**). Dacă nu există
+  încasare, se tipărește întreaga sumă.
+- Fără modul: totalul comenzii minus prima linie a termenului de plată (70% la un termen 30% + 70%). Raportul
+  presupune că avansul a fost încasat. Verificați încasarea înainte să trimiteți documentul.
+- La un termen cu o singură linie se tipărește întreaga sumă.
+
+Când suma este un rest, linia scrie **Sold** în loc de **Avans**.
 
 ### Note de monografie și raportare
 
@@ -107,7 +118,7 @@ proforma este doar documentul trimis clientului.
 | `sale` | Oferta/comanda pe care se aplică adaptările |
 | `l10n_ro_report_common` | Blocul cu datele firmei din antet |
 | `deltatech_sale_order_image` | Imaginea produsului pe linii și opțiunea **Include imaginea** |
-| `deltatech_sale_payment` (opțional) | Suma plătită, folosită de proforma finală |
+| `deltatech_sale_payment` (opțional) | Suma încasată, folosită de proforma finală |
 
 **Automat:** numerotarea liniilor, antetul cu datele firmei, transele pentru termene cu două linii.
 **Manual:** alegerea opțiunilor în Setări; tipărirea proformelor.
@@ -118,14 +129,15 @@ proforma este doar documentul trimis clientului.
 - [ ] Coloana **No.** numerotează doar liniile de produs (fără secțiuni și note).
 - [ ] La opțiunile bifate apar coloanele corespunzătoare, iar secțiunile rămân aliniate cu antetul.
 - [ ] Cu un termen de plată cu două linii apar rândurile **Transa**.
-- [ ] **Proforma inițială**: verificați procentul din linia de avans cu un termen 30/70 (vezi atenționarea de la pasul 4) și că totalul de sub tabel e al întregii comenzi.
-- [ ] **Proforma finală** arată restul după încasare; Deltatech Sale Payment e instalat.
+- [ ] **Proforma inițială**: cu un termen 30/70, linia de avans arată 30% și numele clientului apare în antet.
+- [ ] Cu o adresă de livrare diferită de client, antetul proformei arată adresele de facturare și de livrare.
+- [ ] Cu **Show Total Amount with Taxes on SO** activă, coloana **Valoare (without taxes)** arată baza fără taxe.
+- [ ] **Proforma finală** arată restul (cu Deltatech Sale Payment, după încasarea înregistrată).
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Eroare la tipărirea proformei finale (atributul `payment_amount` lipsește de pe comanda de vânzare; textul exact al dialogului nu a fost verificat) | Comanda are termene de plată și Deltatech Sale Payment nu e instalat | Instalați modulul |
 | Rândurile Transa nu apar | Termenul de plată nu are exact două linii | Verificați termenul de plată |
 | Coloana de termen de livrare lipsește | Nicio linie nu are termen de livrare | Completați **Termen livrare client** pe produs (cu Inventar) sau termenul pe linie |
 
