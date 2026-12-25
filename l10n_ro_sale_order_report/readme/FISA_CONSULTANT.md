@@ -47,7 +47,7 @@ se completează manual pe linie).
    | **Counter sale order** | activă | Coloană **No.** cu numărul liniei de produs |
    | **Exclude product name from description** | inactivă | Scoate denumirea produsului din textul liniei |
    | **Make description smaller** | inactivă | Denumirea produsului pe un rând, descrierea dedesubt, cu font mai mic |
-   | **Show Total Amount with Taxes on SO** | inactivă | Coloanele **Taxes Values** și **Total amount (with taxes)**; antetul subtotalului primește „(without taxes)” |
+   | **Show Total Amount with Taxes on SO** | inactivă | Coloanele **Taxes Values** și **Total amount (with taxes)**; antetul subtotalului primește „(without taxes)”; efectul pe proforme e descris la pasul 4 |
    | **Show Lead Time on SO** | inactivă | Coloana **Lead Time (days)**, doar dacă o linie are termen de livrare |
 
 2. Opțiunea **Include imaginea** (imaginea produsului pe linii) vine din modulul
@@ -79,6 +79,16 @@ Dacă termenul de plată are exact două linii, sub tabel apar rândurile **Tran
 Din meniul ⚙ → **Tipăriți** alegeți **Proforma inițială**. Documentul se numește **Factura proforma #** și
 numărul comenzii, cu o singură linie **Avans … conform comenzii #** (**Advance** pentru un partener cu alt limbaj),
 cu baza, taxele și totalul liniei proporționale cu procentul. Dedesubt apare lista produselor comenzii.
+
+În antet apar numele clientului, adresa și codul fiscal. Când adresa de facturare sau cea de livrare diferă de
+client, antetul tipărește și **Adresa de facturare** și **Adresa livrare** (**Adresa de facturare și livrare**, dacă
+cele două coincid).
+
+Coloana de valoare a liniei depinde de opțiunea **Show Total Amount with Taxes on SO** (secțiunea 5):
+
+- inactivă: antetul este **Total** și coloana arată totalul cu taxe;
+- activă: antetul este **Valoare (without taxes)** și coloana arată baza fără taxe. Taxele și totalul cu taxe
+  apar în coloanele **Taxes Values** și **Total amount (with taxes)**.
 
 Procentul (sau suma fixă) vine din **prima linie** a termenului de plată: la un termen 30% + 70%, proforma cere 30%.
 Sub tabel nu apar totalurile comenzii; totalul ei este scris în lista produselor, iar suma de plată la **To pay**.
@@ -120,6 +130,8 @@ proforma este doar documentul trimis clientului.
 - [ ] La opțiunile bifate apar coloanele corespunzătoare, iar secțiunile rămân aliniate cu antetul.
 - [ ] Cu un termen de plată cu două linii apar rândurile **Transa**.
 - [ ] **Proforma inițială**: cu un termen 30/70, linia de avans arată 30% și numele clientului apare în antet.
+- [ ] Cu o adresă de livrare diferită de client, antetul proformei arată adresele de facturare și de livrare.
+- [ ] Cu **Show Total Amount with Taxes on SO** activă, coloana **Valoare (without taxes)** arată baza fără taxe.
 - [ ] **Proforma finală** arată restul (cu Deltatech Sale Payment, după încasarea înregistrată).
 
 ## 9. Mesaje de eroare frecvente
