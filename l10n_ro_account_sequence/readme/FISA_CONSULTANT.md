@@ -166,7 +166,8 @@ Din plată, deschideți nota contabilă (butonul **Înregistrare jurnal** din an
    - liniile sunt Dr 5311 / Cr 4111 pentru chitanța client, fără cont de plăți în curs.
 
 Notele înregistrate înainte de versiunea 20.0.1.1.0 primesc documentul justificativ la
-actualizarea modulului.
+actualizarea modulului, dacă au încă tipul implicit (**Document de casă**, **Notă contabilă** sau
+necompletat). Un alt tip, ales de contabil, se păstrează.
 
 ![Nota contabilă a chitanței, cu tipul documentului de casă și documentul justificativ](../static/description/05_nota_chitanta.png)
 
@@ -212,7 +213,8 @@ plata e în ciornă.
 - [ ] Nota contabilă a unei chitanțe client are documentul justificativ **Chitanță client**,
       iar liniile Dr 5311 / Cr 4111.
 - [ ] După actualizarea la 20.0.1.1.0, notele plăților prin casă mai vechi au documentul
-      justificativ completat (gruparea după **Tip document** în lista notelor contabile).
+      justificativ completat (gruparea după **Tip document** în lista notelor contabile); cele cu alt
+      tip decât cel implicit rămân neschimbate.
 
 ## 9. Mesaje de eroare frecvente
 

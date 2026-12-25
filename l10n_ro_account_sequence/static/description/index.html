@@ -60,8 +60,9 @@
 <li>The entries of the cash receipts and disposals get the matching document type of
   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_account_move_document_type</code> (<em>Receipt</em>, <em>Supplier Receipt</em>, <em>Payment Disposal</em>,
   <em>Cash Collection Disposal</em>), shown in the Romanian journals instead of <em>Cash Document</em>. The
-  module is installed as a dependency; the entries already posted are updated on upgrade, except
-  those whose document type was changed by the accountant.</li>
+  module is installed as a dependency; the existing entries that still have a default type (<em>Cash
+  Document</em>, <em>Journal Entry</em> or empty) are updated on upgrade; any other type is kept.</li>
+<li>A payment created on a bank journal without an explicit journal keeps the bank document type.</li>
 <li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>).</li>
 <li>Ported from 19.0.1.1.0.</li>
 </ul>
