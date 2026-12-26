@@ -314,6 +314,10 @@ Reguli de selecție la trimiterea automată:
   încarcă o dată, deci nu e refuzată ca dublură;
 - o eroare la **citirea stării** facturilor, la începutul rulării, nu oprește trimiterea; starea se
   citește din nou la rularea cron-ului „Preluare din SPV";
+- dacă ANAF a prelucrat factura, dar **răspunsul nu se poate descărca** (token expirat, limită de
+  cereri, SPV indisponibil), eroarea apare în istoricul facturii, iar factura rămâne „Trimis".
+  Starea se citește din nou, pe același index, la rularea următoare; celelalte facturi din lot își
+  primesc starea;
 - **înainte de fiecare lot**, cron-ul completează adresa lipsă a clienților persoane fizice din lot
   (strada „Principala", orașul „SECTOR1", aceleași condiții ca la Pasul 5), pe fiecare partener, cu
   salvare imediată și până la 3 reîncercări dacă partenerul e modificat în același timp de alt proces
@@ -527,6 +531,8 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 - [ ] La o factură „Neindexat", „Resetează trimiterea SPV" o face retrimisibilă doar dacă nu e găsită în SPV.
 - [ ] Cron-ul „e-Factura: Trimitere în SPV" nu ia facturile cu data de azi (la rularea de noapte nici pe cele de ieri — fereastra e în UTC) și nici facturile către clienți externi.
 - [ ] Cron-ul „e-Factura: Preluare din SPV" nu citește starea unei facturi încărcate în SPV cu mai puțin de 10 minute în urmă; una încărcată de mai mult de 10 minute este luată.
+- [ ] Dacă răspunsul ANAF nu se poate descărca, factura rămâne „Trimis", cu eroarea în istoric, iar
+      celelalte facturi din lot își primesc starea.
 - [ ] După validarea în SPV, clientul primește factura pe email o singură dată; o factură trimisă
       manual pe email înainte nu se mai trimite.
 - [ ] Cu „Trimite în SPV fără email (cron)" bifat, facturile validate nu se trimit pe email.
@@ -545,6 +551,7 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 | „Facturile selectate au clienți din afara României și nu pot fi trimise în SPV." | toate facturile bifate sunt către clienți externi | normal — facturile externe nu se transmit în SPV |
 | „Următoarea factură (facturi) așteaptă răspunsul de la SPV-ul român..." (la Trimite) | factura e „Trimis" sau „Neindexat" | așteptați citirea stării; la „Neindexat", Pasul 8 |
 | „SPV nu a reușit să returneze un index la timp..." în istoric | ANAF nu a întors indexul de încărcare | Pasul 8 — verificați în SPV, apoi „Resetează trimiterea SPV" |
+| „Răspunsul din SPV nu a putut fi descărcat..." în istoric | token expirat, limită de cereri sau SPV indisponibil | reînnoiți tokenul, dacă e cazul; **nu** retrimiteți factura, starea se citește din nou automat |
 | „The invoice has probably been refused by the SPV... Duplicate the invoice and attempt to send it again." (mesaj standard, netradus) | factura a stat „Neindexat" peste 3 zile; standardul a marcat-o respinsă | **nu** duplicați factura (ar avea alt număr): folosiți „Retrimite în SPV" (Pasul 9) |
 | „Linia X: prețul unitar declarat de furnizor... Linia a fost recalculată..." pe o factură de furnizor | furnizorul a trimis o cantitate de bază (BaseQuantity) greșită | normal — verificați totalul și TVA-ul cu PDF-ul furnizorului |
 | „Factura are total negativ și a fost transformată în notă de credit: contul bancar din XML... nu a fost preluat..." (EN: „The invoice has a negative total and was converted into a credit note...") în istoricul unei note de credit importate | s-a importat o factură 380 cu total negativ; contul din XML este al emitentului | normal — completați manual contul bancar pe nota de credit, dacă e cazul (Pasul 11) |

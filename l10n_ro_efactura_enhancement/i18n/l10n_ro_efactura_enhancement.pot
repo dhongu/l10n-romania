@@ -281,6 +281,14 @@ msgstr ""
 
 #. module: l10n_ro_efactura_enhancement
 #. odoo-python
+#: code:addons/l10n_ro_efactura_enhancement/models/account_move.py:0
+msgid ""
+"The answer of the SPV could not be downloaded: %s The invoice stays sent and "
+"its status will be read again."
+msgstr ""
+
+#. module: l10n_ro_efactura_enhancement
+#. odoo-python
 #: code:addons/l10n_ro_efactura_enhancement/models/spv_request.py:0
 msgid ""
 "The SPV answered with an empty body on %(endpoint)s. Please try again later."

@@ -8,6 +8,8 @@ from psycopg2.errors import SerializationFailure
 from odoo import api, fields, models, tools
 from odoo.exceptions import UserError
 
+from .spv_request import SpvDownloadError
+
 _logger = logging.getLogger(__name__)
 
 # Maximum number of automatic SPV send attempts for an invoice that keeps
@@ -705,6 +707,28 @@ class AccountMove(models.Model):
             if upload and self._can_commit():
                 self._l10n_ro_spv_save_lost_upload(xml_data, upload.get("index"))
             raise
+
+    def _l10n_ro_edi_fetch_invoice_sent_documents(self):
+        """Read the states invoice by invoice, so a failed download stays isolated.
+
+        When the answer of ANAF cannot be downloaded (expired token, request
+        limit, SPV down), l10n_ro_edi crashes and loses the states already read in
+        the batch. The invoice now stays 'invoice_sent', with the error in its
+        chatter, and is read again at the next run, on the same index.
+        """
+        for move in self:
+            try:
+                super(AccountMove, move)._l10n_ro_edi_fetch_invoice_sent_documents()
+            except SpvDownloadError as error:
+                _logger.warning("⚠️ SPV answer not downloaded for %s: %s", move.name, error)
+                move.message_post(
+                    body=self.env._(
+                        "The answer of the SPV could not be downloaded: %s The invoice stays sent and its status "
+                        "will be read again.",
+                        error,
+                    )
+                )
+        return None
 
     def _l10n_ro_spv_save_lost_upload(self, xml_data, index, retries=3):
         """Save an upload whose transaction failed, in a transaction of its own."""
