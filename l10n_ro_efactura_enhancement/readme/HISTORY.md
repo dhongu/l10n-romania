@@ -1,3 +1,12 @@
+## 20.0.0.5.17 (2026-12-26)
+
+- **Citirea stării din SPV nu se mai oprește când răspunsul ANAF nu se poate descărca.**
+  Dacă descărcarea dădea eroare (token expirat, limită de cereri, SPV indisponibil), nucleul
+  `l10n_ro_edi` cădea cu `KeyError: 'error'`: se oprea tot lotul și se pierdeau stările deja
+  citite. Acum eroarea se scrie în istoricul facturii, factura rămâne *Trimis*, iar starea se
+  citește din nou, pe același index, la rularea următoare. Celelalte facturi din lot își
+  primesc starea (#960).
+
 ## 20.0.0.5.16 (2026-12-25)
 
 - **Buton „Resetează trimiterea SPV” pentru facturile rămase fără index.** Când SPV
