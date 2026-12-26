@@ -6,6 +6,7 @@ import json
 import logging
 import re
 
+from odoo.addons.l10n_ro_edi.models import account_move as edi_account_move
 from odoo.addons.l10n_ro_edi.models import utils as edi_utils
 from odoo.addons.l10n_ro_message_spv.models import ciusro_document as spv_document
 
@@ -119,6 +120,39 @@ def _patch_make_efactura_request(module):
     module.make_efactura_request = make_efactura_request
 
 
+class SpvDownloadError(Exception):
+    """The answer of ANAF for a sent invoice could not be downloaded."""
+
+
+def _patch_download_answer(module):
+    """Make ``module._request_ciusro_download_answer`` raise on a technical error.
+
+    ``_l10n_ro_edi_fetch_invoice_sent_documents`` reads the message of a failed
+    download from the wrong variable (``result`` instead of ``download_data``)
+    and crashes with ``KeyError: 'error'``. The exception leaves the core method
+    before that line and carries the real message; it is handled in the override
+    of the method. A refusal of ANAF is not an error here: its reason is in
+    ``answer["invoice"]["error"]``.
+    """
+    original = module._request_ciusro_download_answer
+    if getattr(original, "_l10n_ro_raises_error", False):
+        return
+
+    def _request_ciusro_download_answer(*args, **kwargs):
+        answer = original(*args, **kwargs)
+        if "error" in answer:
+            raise SpvDownloadError(answer["error"])
+        return answer
+
+    _request_ciusro_download_answer._l10n_ro_raises_error = True
+    _request_ciusro_download_answer.__wrapped__ = original
+    module._request_ciusro_download_answer = _request_ciusro_download_answer
+
+
 # ``l10n_ro_message_spv`` keeps its own copy of the function, so both need the wrapper.
 _patch_make_efactura_request(edi_utils)
 _patch_make_efactura_request(spv_document)
+
+# Only the name imported by the invoice model: the synchronization with ANAF calls
+# the function of ``utils`` and handles its errors correctly.
+_patch_download_answer(edi_account_move)
