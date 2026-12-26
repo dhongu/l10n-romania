@@ -321,6 +321,10 @@ Reguli de selecție la trimiterea automată:
   s-a primit, și nu pleacă a doua oară;
 - o eroare la **citirea stării** facturilor, la începutul rulării, nu oprește trimiterea: facturile
   pleacă, iar stările se citesc la următoarea rulare a cron-ului „e-Factura: Preluare din SPV";
+- dacă ANAF a prelucrat factura, dar **răspunsul nu se poate descărca** (token expirat, limită de
+  cereri, SPV indisponibil), eroarea apare în istoricul facturii, iar factura rămâne „Trimis".
+  Starea se citește din nou, pe același index, la rularea următoare; celelalte facturi din lot își
+  primesc starea;
 - o factură readusă în ciornă și reconfirmată primește din nou toate cele 3 încercări;
 - o factură **respinsă de ANAF** („Respins") **nu** este retrimisă automat: corectați-o și folosiți
   „Retrimite în SPV" (Pasul 9);
@@ -550,6 +554,8 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
       totuși trimise.
 - [ ] Cron-ul „e-Factura: Trimitere în SPV" nu ia facturile cu data de azi (la rularea de noapte nici pe cele de ieri — fereastra e în UTC) și nici facturile către clienți externi.
 - [ ] Cron-ul „e-Factura: Preluare din SPV" nu citește starea unei facturi încărcate în SPV cu mai puțin de 10 minute în urmă; una încărcată de mai mult de 10 minute este luată.
+- [ ] Dacă răspunsul ANAF nu se poate descărca, factura rămâne „Trimis", cu eroarea în istoric, iar
+      celelalte facturi din lot își primesc starea.
 - [ ] După validarea în SPV, clientul primește factura pe email o singură dată; o factură trimisă
       manual pe email înainte nu se mai trimite.
 - [ ] Cu „Trimite în SPV fără email (cron)" bifat, facturile validate nu se trimit pe email.
@@ -568,6 +574,7 @@ contabilă mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li s
 | „Facturile selectate au clienți din afara României și nu pot fi trimise în SPV." | toate facturile bifate sunt către clienți externi | normal — facturile externe nu se transmit în SPV |
 | „Următoarea factură (facturi) așteaptă răspunsul de la SPV-ul român..." (la Trimite) | factura e „Trimis" sau „Neindexat" | așteptați citirea stării; la „Neindexat", Pasul 8 |
 | „SPV nu a reușit să returneze un index la timp..." (din cron: „SPV failed to return with an index on time...") în istoric | ANAF nu a întors indexul de încărcare | Pasul 8 — verificați în SPV, apoi „Resetează trimiterea SPV" |
+| „Răspunsul din SPV nu a putut fi descărcat..." în istoric | token expirat, limită de cereri sau SPV indisponibil | reînnoiți tokenul, dacă e cazul; **nu** retrimiteți factura, starea se citește din nou automat |
 | „Factura nu este în așteptarea indexului SPV." | „Resetează trimiterea SPV" pe o factură care nu mai e „Neindexat" | nimic de făcut — starea s-a schimbat între timp |
 | „Factura ... a fost trimisă de curând și poate fi încă în prelucrare la ANAF..." | „Resetează trimiterea SPV" la mai puțin de o oră de la încărcare | așteptați și încercați din nou |
 | „Factura ... a fost trimisă acum peste 60 de zile..." | ANAF nu mai returnează mesajele mai vechi de 60 de zile | verificați factura în SPV; nu o retrimiteți fără această verificare |
