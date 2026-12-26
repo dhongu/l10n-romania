@@ -5,6 +5,7 @@ import requests
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import html2plaintext
 
 _logger = logging.getLogger(__name__)
 
@@ -530,6 +531,42 @@ class AccountMove(models.Model):
         if self.l10n_ro_edi_send_uncertain:
             self.l10n_ro_edi_send_uncertain = False
         return res
+
+    def _l10n_ro_edi_fetch_invoice_sent_documents(self):
+        """Keep the invoice 'invoice_sent' when its state could not be read.
+
+        See ``l10n_ro_edi.document._request_ciusro_fetch_status``: only a refusal
+        from ANAF makes the invoice fail and allows a new upload.
+        """
+        to_fetch = self.filtered(lambda move: move.l10n_ro_edi_state == "invoice_sent")
+        # Without a token the core would mark the invoice as failed, too.
+        without_token = to_fetch.filtered(lambda move: not move.company_id.l10n_ro_edi_access_token)
+        for move in without_token:
+            move._l10n_ro_spv_log_fetch_error(_("Tokenul de acces ANAF lipsește."))
+
+        errors = {}
+        to_fetch -= without_token
+        res = super(
+            AccountMove, to_fetch.with_context(l10n_ro_spv_answers={}, l10n_ro_spv_errors=errors)
+        )._l10n_ro_edi_fetch_invoice_sent_documents()
+        for move in to_fetch:
+            if error := errors.get(move.l10n_ro_edi_index):
+                move._l10n_ro_spv_log_fetch_error(error)
+        return res
+
+    def _l10n_ro_spv_log_fetch_error(self, error):
+        """Log the error on the chatter, once while the same error repeats."""
+        self.ensure_one()
+        body = _(
+            "Starea facturii nu a putut fi citită din SPV (index de încărcare %(index)s): %(error)s "
+            "Factura rămâne trimisă; citirea se reia automat pe același index.",
+            index=self.l10n_ro_edi_index,
+            error=error,
+        )
+        last_message = self.message_ids[:1]
+        if last_message and html2plaintext(last_message.body or "").split() == body.split():
+            return
+        self.message_post(body=body)
 
     def action_l10n_ro_edi_clear_send_uncertain(self):
         """Clear the 'uncertain send' flag after a manual SPV check, so the

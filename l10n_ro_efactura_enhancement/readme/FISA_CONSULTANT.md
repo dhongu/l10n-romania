@@ -237,6 +237,9 @@ Reguli de selecție la trimiterea automată:
 - o factură care a eșuat de **3 ori** nu mai este reîncercată automat (apare în raport la
   „Sărite — reîncercări epuizate");
 - o factură marcată **„Trimitere SPV incertă"** nu este trimisă automat (vezi Pasul 8);
+- dacă starea unei facturi trimise nu se poate citi (token ANAF expirat, limită de cereri, SPV
+  indisponibil), factura rămâne **„Trimisă"** și citirea se reia pe **același index**; nu se
+  retrimite. Doar respingerea de la ANAF permite retrimiterea;
 - încărcarea automată nu trimite niciodată email clientului; emailul vine doar după validare;
 - dacă operatorul a trimis deja factura pe email manual (butonul **Trimite**), cron-ul de email nu
   o mai trimite a doua oară;
@@ -368,6 +371,8 @@ mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li se mai cite�
 - [ ] O factură deja trimisă/validată, selectată din nou la „Trimite in SPV", este ignorată și nu
       creează un al doilea index.
 - [ ] O factură respinsă de ANAF, corectată, **poate** fi retrimisă.
+- [ ] Cu tokenul ANAF expirat, o factură trimisă rămâne „Trimisă" după citirea stării; după
+      reînnoirea tokenului, starea se citește pe același index, fără o a doua încărcare.
 - [ ] Cron-ul „E-Factura: Send TO SPV" nu ia facturile cu data de azi și nici facturile către clienți externi.
 - [ ] O factură care a eșuat de 3 ori nu mai este reîncercată și apare la „Sărite — reîncercări epuizate".
 - [ ] După validarea în SPV, clientul primește factura pe email o singură dată; o factură trimisă
@@ -387,6 +392,7 @@ mai veche de 30 de zile (nu mai sunt trimise automat și nici nu li se mai cite�
 | „Nu exista facturi confirmate selectate pentru trimitere in SPV." | „Trimite in SPV" pe facturi neconfirmate sau pe alte documente | confirmați facturile; acțiunea funcționează doar pe facturi și note de credit de vânzare |
 | „Facturile selectate au clienti din afara Romaniei si nu pot fi trimise in SPV." | toate facturile bifate sunt către clienți externi | normal — facturile externe nu se transmit în SPV |
 | În istoric: „Trimiterea către SPV a fost evitată: factura are deja o încărcare în SPV..." | două trimiteri aproape simultane ale aceleiași facturi sau un index rămas fără respingere | nu e o eroare — protecția anti-duplicat; urmăriți starea încărcării existente |
+| În istoric: „Starea facturii nu a putut fi citită din SPV (index de încărcare ...)" | token ANAF expirat, limită de cereri sau SPV indisponibil | reînnoiți tokenul, dacă e cazul; **nu** retrimiteți factura, citirea se reia automat pe același index |
 | Generarea XML-ului eșuează după setarea `efactura.replace_unit_uom` | codul de unitate scris fără ghilimele | scrieți valoarea între ghilimele, ex. `'H87'` |
 | Generarea XML-ului eșuează după activarea `efactura.get_all_banks` | modulul `l10n_ro_report_common` nu e instalat | instalați-l sau readuceți parametrul la `False` |
 | Bandă galbenă „Trimiterea către SPV a expirat fără răspuns de la ANAF" | timeout la încărcare | verificați în SPV, apoi „SPV: marchează verificat" (Pasul 8) |

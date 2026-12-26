@@ -9,8 +9,14 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
 
-FETCH_METHOD = "odoo.addons.l10n_ro_edi.models.ciusro_document.L10nRoEdiDocument._request_ciusro_fetch_status"
+DOCUMENT = "odoo.addons.l10n_ro_edi.models.ciusro_document.L10nRoEdiDocument"
+FETCH_METHOD = f"{DOCUMENT}._request_ciusro_fetch_status"
+DOWNLOAD_METHOD = f"{DOCUMENT}._request_ciusro_download_answer"
 LOGGER = "odoo.addons.l10n_ro_efactura_enhancement.models.account_move"
+
+# ANAF refused the invoice: the reason comes with the downloaded answer
+FETCH_REFUSED = {"key_download": "KEY", "state_status": "nok"}
+DOWNLOAD_REFUSED = {"attachment_raw": b"<header/>", "error": "Factura respinsă"}
 
 
 @tagged("post_install", "-at_install")
@@ -59,6 +65,7 @@ class TestCronFetchStatusRetrigger(TransactionCase):
     def _run_fetch(self, fetch_result, limit):
         with (
             patch(FETCH_METHOD, return_value=fetch_result) as mock_fetch,
+            patch(DOWNLOAD_METHOD, side_effect=lambda *args, **kwargs: dict(DOWNLOAD_REFUSED)),
             patch.object(type(self.cron), "_trigger") as mock_trigger,
         ):
             self.env["account.move"]._cron_l10n_ro_edi_fetch_status(limit=limit)
@@ -78,7 +85,7 @@ class TestCronFetchStatusRetrigger(TransactionCase):
     def test_full_batch_with_progress_retriggers(self):
         """Lot plin și facturi care își schimbă starea: se reia la +2 minute."""
         invoices = self._create_sent_invoice("2001") | self._create_sent_invoice("2002")
-        _mock_fetch, mock_trigger = self._run_fetch({"error": "Factura respinsă"}, limit=2)
+        _mock_fetch, mock_trigger = self._run_fetch(FETCH_REFUSED, limit=2)
         mock_trigger.assert_called_once()
         invoices.invalidate_recordset(["l10n_ro_edi_state"])
         self.assertFalse(any(invoices.mapped("l10n_ro_edi_state")))
@@ -88,7 +95,7 @@ class TestCronFetchStatusRetrigger(TransactionCase):
         """Lot incomplet: toate facturile au fost verificate în acest ciclu, nu se reia."""
         self._create_sent_invoice("3001")
         self._create_sent_invoice("3002")
-        _mock_fetch, mock_trigger = self._run_fetch({"error": "Factura respinsă"}, limit=5)
+        _mock_fetch, mock_trigger = self._run_fetch(FETCH_REFUSED, limit=5)
         mock_trigger.assert_not_called()
 
     @mute_logger(LOGGER)

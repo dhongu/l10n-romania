@@ -1,3 +1,17 @@
+## 18.0.0.3.9 (2026-12-26)
+
+- **O eroare la citirea stării din SPV nu mai duce la trimiterea facturii a
+  doua oară.** Dacă tokenul ANAF era expirat când se citea starea unei facturi
+  trimise, nucleul `l10n_ro_edi` o trecea pe eroare. Factura părea netrimisă și,
+  după reînnoirea tokenului, era încărcată din nou, cu alt index (duplicat la
+  ANAF). Acum factura rămâne *Trimisă*, iar citirea se reia pe același index.
+  - Regula acoperă orice eroare tehnică la citirea stării sau la descărcarea
+    răspunsului: token expirat, lipsă sau interzis, limită de cereri, SPV
+    indisponibil, timeout, răspuns care nu e ZIP sau XML.
+  - Doar respingerea de la ANAF (starea `nok`) trece factura pe eroare și
+    permite retrimiterea.
+  - Eroarea apare în istoricul facturii, o singură dată cât timp se repetă.
+
 ## 18.0.0.3.8 (2026-12-22)
 
 - Licența trece de la LGPL-3 la AGPL-3, ca pe 19.0. Modulul depinde de
