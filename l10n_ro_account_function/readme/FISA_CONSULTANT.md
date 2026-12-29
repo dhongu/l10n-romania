@@ -29,7 +29,7 @@ pentru balanța de verificare și pentru exportul SAF-T D406.
 - **OMFP 1802/2014, pct. 593 alin. (2)** — funcțiunile A, P și A/P și regula generală: conturile de
   activ corespund activelor și cheltuielilor, iar cele de pasiv datoriilor, capitalurilor proprii,
   veniturilor și ajustărilor de valoare.
-- **OMFP 1802/2014, pct. 593 alin. (3)** — conturile în afara bilanțului (clasa 8) se debitează și se
+- **OMFP 1802/2014, pct. 593 alin. (3)** — conturile în afara bilanțului (grupa 80) se debitează și se
   creditează după operațiune, deci nu au o funcțiune fixă.
 
 Cazuri speciale din tabela modulului și conturi corectate față de lista folosită anterior de storno:
@@ -39,7 +39,8 @@ Cazuri speciale din tabela modulului și conturi corectate față de lista folos
 | Clasele 6 și 7 | Activ pentru cheltuieli, Pasiv pentru venituri | Dedusă din regula generală (pct. 593 alin. (2)) și din sensul de mișcare |
 | 609 / 709 | Pasiv / Activ | Reducerile comerciale au sens invers |
 | 711, 712 | Bifuncțional | Se mișcă pe ambele părți |
-| Clasele 8 și 9 | Bifuncțional | Ordinul nu le dă funcțiune; clasa 8 se mișcă după operațiune (pct. 593 alin. (3)) |
+| 891, 892, 903, 921–925, 931 și 933 | Activ | Planul nu le marchează (A), (P) sau (A/P), iar Capitolul 16 nu le califică; convenție de raportare, după planul de conturi folosit în practică |
+| Celelalte conturi din clasele 8 și 9 | Bifuncțional | Nici acestea nu au marcaj sau calificare în ordin; conturile în afara bilanțului se mișcă după operațiune (pct. 593 alin. (3)) |
 | 4428 | Bifuncțional | Marcat (A/P) în plan |
 | 4423 | Pasiv | Marcat (P) în plan; lista anterioară îl dădea Activ |
 | 1175 | Pasiv | Marcat (P) în plan; lista anterioară îl lăsa Bifuncțional |
@@ -90,7 +91,7 @@ Date minime pentru demo:
 2. La instalare, modulul completează câmpul **Funcțiune** pe toate conturile companiilor cu țara
    fiscală România, după codul contului.
 3. Dacă pe bază era instalat `l10n_ro_storno_enhancement` cu câmpul deja completat, modulul păstrează
-   valorile existente și nu le recalculează din OMFP. La actualizarea `l10n_ro_storno_enhancement`,
+   valorile existente și nu le recalculează din OMFP, cu excepția conturilor de la punctul 4. La actualizarea `l10n_ro_storno_enhancement`,
    migrarea lui corectează din OMFP:
    - conturile cu **Bifuncțional** pentru care ordinul dă Activ sau Pasiv (de exemplu 1175, 467, 490,
      616–618, 694, 697, 794);
@@ -99,7 +100,10 @@ Date minime pentru demo:
    Celelalte valori, inclusiv cele setate manual pe **Activ** sau **Pasiv**, rămân. Migrarea nu poate
    deosebi un **Bifuncțional** pus manual de valoarea implicită: excepțiile manuale pe **Bifuncțional**,
    la conturile pentru care ordinul dă Activ sau Pasiv, se pierd. Verificați-le după actualizare.
-4. Nu există alte setări.
+4. La instalarea peste `l10n_ro_storno_enhancement` și la actualizarea la versiunea 19.0.1.1.0, conturile 891, 892, 903, 921–925, 931 și 933 (cu
+   analiticele lor) rămase pe **Bifuncțional** trec pe **Activ**. Dacă firma le ține intenționat pe
+   **Bifuncțional**, setați din nou valoarea după actualizare.
+5. Nu există alte setări.
 
 **Atenție:** câmpul **Funcțiune** apare în formularul contului doar dacă țara fiscală a companiei este
 România.
@@ -144,8 +148,10 @@ apoi din contul de grad 1 (primele 3 cifre). Contul 401001 primește funcțiunea
 Reguli pentru completarea la creare:
 - dacă valoarea **Funcțiune** este completată la creare (de exemplu la import), modulul păstrează
   valoarea primită;
-- dacă primele cifre ale codului nu se găsesc în tabela OMFP (clasele 8 și 9, coduri nenumerice),
-  contul primește **Bifuncțional**;
+- conturile 891, 892, 903, 921–925, 931 și 933, cu analiticele lor, primesc **Activ** (de exemplu
+  891001);
+- dacă primele cifre ale codului nu se găsesc în tabela OMFP (celelalte conturi din clasele 8 și 9,
+  coduri nenumerice), contul primește **Bifuncțional**;
 - dacă modificați codul unui cont existent, modulul nu recalculează funcțiunea. Verificați și
   modificați manual câmpul **Funcțiune**.
 
@@ -159,7 +165,8 @@ numește însă „cont de activ”.
 2. În câmpul **Funcțiune**, selectați **Activ**. Salvați.
 
 Valoarea manuală rămâne pe cont: nici crearea altor conturi, nici actualizarea modulului nu o
-modifică.
+modifică. Excepție: la trecerea la 19.0.1.1.0, un **Bifuncțional** pus manual pe conturile din
+secțiunea 5, punctul 4, devine **Activ**.
 
 ![Formularul contului 581000 Viramente interne, pagina Contabilitate: câmpul Cod 581000 și câmpul Funcțiune cu valoarea Activ, setată manual, sunt evidențiate; Tip are valoarea Banca și Numerar](../static/description/04_exceptie_581_activ.png)
 
@@ -171,8 +178,8 @@ personalizată **Funcțiune**.
 Verificați pe ecran:
 - grupa **Activ** conține creanțele, băncile, cheltuielile și 581000, după excepția din Pasul 4;
 - grupa **Pasiv** conține capitalurile, amortizările, furnizorii, TVA de plată și veniturile;
-- grupa **Bifuncțional** conține conturile marcate (A/P) în plan, de exemplu 442810, conturile din
-  clasele 8 și 9 și excepțiile setate manual pe **Bifuncțional**;
+- grupa **Bifuncțional** conține conturile marcate (A/P) în plan, de exemplu 442810, conturile
+  80x, 901 și 902 și excepțiile setate manual pe **Bifuncțional**;
 - fiecare cont analitic nou are funcțiunea contului lui sintetic.
 
 ![Lista Plan de Conturi grupată după Funcțiune: grupa Activ (6) cu 409100, 411100, 512100, 518700, 581000 și 607000; grupa Bifuncțional (1) cu 442810; grupa Pasiv (7) cu 101100, 117500, 281300, 401001, 401100, 442310 și 707000](../static/description/05_conturi_grupate_functiune.png)
@@ -193,6 +200,10 @@ final se scriu pe o singură coloană, după funcțiune:
 
 Exemplu: 4111 (Activ), cu rulaj debitor 1.000 lei și rulaj creditor 1.500 lei. Soldul final apare pe
 coloana Debit, cu −500 lei, nu pe coloana Credit.
+
+La 891 și 892 un sold creditor pe parcursul preluării sau al închiderii soldurilor este normal: apare
+pe Debit, cu minus, până când contul se soldează. În practică, și 903 poate avea temporar sold creditor, la
+diferențe de preț favorabile.
 
 **SAF-T D406** (`l10n_ro_saft_export_fix`, din suita l10n_ro_ent): câmpul `AccountType` al contului
 (MF.GLA.7) ia valoarea **Activ**, **Pasiv** sau **Bifunctional** din câmpul **Funcțiune**. Excepție:
@@ -224,11 +235,14 @@ pe fiecare cont nou, din contul sintetic.
 - [ ] 4423 are **Pasiv**, 4428 are **Bifuncțional**, 5187 are **Activ**, 1175 are **Pasiv**.
 - [ ] Conturile din clasa 6 au **Activ**, iar cele din clasa 7 au **Pasiv**, cu excepția 609 (Pasiv),
       709 (Activ), 711 și 712 (Bifuncțional).
-- [ ] Conturile din clasele 8 și 9 au **Bifuncțional**.
+- [ ] Conturile 891, 892, 903, 921–925, 931 și 933 și analiticele lor au **Activ**; 80x, 901 și 902 au
+      **Bifuncțional**.
 - [ ] Un cont analitic nou, creat fără funcțiune, primește funcțiunea contului sintetic.
-- [ ] O valoare setată manual rămâne după crearea altor conturi și după actualizarea modulului.
+- [ ] O valoare setată manual rămâne după crearea altor conturi și după actualizarea modulului
+      (excepția: secțiunea 5, punctul 4).
 - [ ] Pe o bază unde câmpul exista din `l10n_ro_storno_enhancement`, valorile vechi rămân după instalare,
-      cu excepția celor corectate de migrarea storno (Bifuncțional cu funcțiune în ordin, 4423, 5187).
+      cu excepția celor corectate de migrarea storno (Bifuncțional cu funcțiune în ordin, 4423, 5187)
+      și a conturilor trecute pe Activ (secțiunea 5, punctul 4).
 - [ ] În balanța de verificare, un cont Activ cu sold creditor arată soldul pe coloana Debit, cu minus.
 - [ ] În SAF-T D406, `AccountType` al fiecărui cont corespunde câmpului **Funcțiune**, cu excepția
       conturilor din clasele 8 și 9 rămase pe **Bifuncțional**, care primesc tipul din `l10n_ro_saft`.

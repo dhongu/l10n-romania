@@ -55,8 +55,10 @@ Bifunc&#539;ional, dup&#259; planul general de conturi din OMFP 1802/2014.</p>
   (&#238;nt&#226;i gradul 2, apoi gradul 1). La instalare, toate conturile companiilor cu &#539;ara fiscal&#259;
   Rom&#226;nia primesc func&#539;iunea din OMFP.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Excep&#539;ii pe cont</span><div>valoarea se poate schimba manual pe orice cont, din
   <strong>Facturare &#8594; Configurare &#8594; Contabilitate &#8594; Plan de Conturi</strong>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Clasele 6 &#537;i 7 primesc func&#539;iunea dup&#259; sensul de mi&#537;care (cheltuieli &#8594; Activ, venituri &#8594;
-  Pasiv). Clasele 8 &#537;i 9 nu au func&#539;iune &#238;n ordin &#537;i r&#259;m&#226;n Bifunc&#539;ionale.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Pe bazele unde c&#226;mpul exista deja din <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>, valorile existente se
-  p&#259;streaz&#259; la instalare.</div></div></li></ul>
+  Pasiv). Clasele 8 &#537;i 9 nu au func&#539;iune &#238;n ordin: conturile 891, 892, 903, 921&#8211;925, 931 &#537;i 933
+  primesc Activ, iar celelalte r&#259;m&#226;n Bifunc&#539;ionale.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Pe bazele unde c&#226;mpul exista deja din <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>, valorile existente se
+  p&#259;streaz&#259; la instalare. Excep&#539;ie: conturile 891, 892, 903, 921&#8211;925, 931 &#537;i 933 r&#259;mase pe
+  Bifunc&#539;ional trec pe Activ.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Utilizare</span></div>
@@ -122,7 +124,9 @@ Contul 401001 prime&#537;te <strong>Pasiv</strong>, func&#539;iunea contului 401
 <li>Deschide&#539;i contul 581000 <strong>Viramente interne</strong>.</li>
 <li>&#206;n c&#226;mpul <strong>Func&#539;iune</strong>, selecta&#539;i <strong>Activ</strong>. Salva&#539;i.</li>
 </ol>
-<p>Rezultat: valoarea manual&#259; r&#259;m&#226;ne pe cont &#537;i dup&#259; actualizarea modulului.</p>
+<p>Rezultat: valoarea manual&#259; r&#259;m&#226;ne pe cont &#537;i dup&#259; actualizarea modulului. Excep&#539;ie: la trecerea la
+versiunea 19.0.1.1.0, un <strong>Bifunc&#539;ional</strong> pus manual pe 891, 892, 903, 921&#8211;925, 931 sau 933 devine
+<strong>Activ</strong>.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Formularul contului 581000 Viramente interne: Cod 581000 &#537;i Func&#539;iune Activ, setat&#259; manual, sunt eviden&#539;iate" src="04_exceptie_581_activ.png"/>
@@ -139,7 +143,7 @@ Contul 401001 prime&#537;te <strong>Pasiv</strong>, func&#539;iunea contului 401
 <li>La <strong>Grupeaz&#259; dup&#259;</strong>, ad&#259;uga&#539;i gruparea personalizat&#259; <strong>Func&#539;iune</strong>.</li>
 </ol>
 <p>Rezultat: conturile apar &#238;n grupele <strong>Activ</strong>, <strong>Pasiv</strong> &#537;i <strong>Bifunc&#539;ional</strong>. Grupa
-<strong>Bifunc&#539;ional</strong> con&#539;ine conturile (A/P) din plan, clasele 8 &#537;i 9 &#537;i excep&#539;iile manuale.</p>
+<strong>Bifunc&#539;ional</strong> con&#539;ine conturile (A/P) din plan, conturile 80x, 901 &#537;i 902 &#537;i excep&#539;iile manuale.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lista Plan de Conturi grupat&#259; dup&#259; Func&#539;iune: grupa Activ (6), grupa Bifunc&#539;ional (1) cu 442810 &#537;i grupa Pasiv (7)" src="05_conturi_grupate_functiune.png"/>
@@ -155,7 +159,8 @@ Contul 401001 prime&#537;te <strong>Pasiv</strong>, func&#539;iunea contului 401
 <li>Dac&#259; valoarea <strong>Func&#539;iune</strong> vine completat&#259; la creare (de exemplu la import), modulul o p&#259;streaz&#259;.</li>
 <li>Clasele 6 &#537;i 7 primesc func&#539;iunea dup&#259; sensul de mi&#537;care: cheltuieli &#8594; <strong>Activ</strong>, venituri &#8594;
   <strong>Pasiv</strong>. Excep&#539;ii: 609 <strong>Pasiv</strong>, 709 <strong>Activ</strong>, 711 &#537;i 712 <strong>Bifunc&#539;ional</strong>.</li>
-<li>Clasele 8 &#537;i 9 &#537;i codurile nenumerice primesc <strong>Bifunc&#539;ional</strong>.</li>
+<li>Conturile 891, 892, 903, 921&#8211;925, 931 &#537;i 933, cu analiticele lor, primesc <strong>Activ</strong>. Celelalte
+  conturi din clasele 8 &#537;i 9 &#537;i codurile nenumerice primesc <strong>Bifunc&#539;ional</strong>.</li>
 <li>Dac&#259; modifica&#539;i codul unui cont existent, modulul nu recalculeaz&#259; func&#539;iunea. Modifica&#539;i manual
   c&#226;mpul <strong>Func&#539;iune</strong>.</li>
 <li>C&#226;mpul apare &#238;n formularul contului doar dac&#259; &#539;ara fiscal&#259; a companiei este Rom&#226;nia.</li>
@@ -163,6 +168,16 @@ Contul 401001 prime&#537;te <strong>Pasiv</strong>, func&#539;iunea contului 401
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Istoric versiuni</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
+<ul>
+<li>Conturile 891, 892, 903, 921&#8211;925, 931 &#537;i 933, cu analiticele lor, primesc implicit func&#539;iunea
+  <strong>Activ</strong>, nu <strong>Bifunc&#539;ional</strong>. Ordinul nu d&#259; func&#539;iune claselor 8 &#537;i 9: valoarea e o conven&#539;ie de
+  raportare. Celelalte conturi din clasele 8 &#537;i 9 r&#259;m&#226;n <strong>Bifunc&#539;ional</strong>.</li>
+<li>La actualizare &#537;i la instalarea peste <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_storno_enhancement</code>, conturile de mai sus r&#259;mase pe <strong>Bifunc&#539;ional</strong> trec pe <strong>Activ</strong>. Un <strong>Bifunc&#539;ional</strong>
+  pus manual pe ele nu se poate deosebi de valoarea implicit&#259; &#537;i se schimb&#259; &#537;i el.</li>
+<li>Corec&#539;ie: un cont creat din formular porne&#537;te cu <strong>Func&#539;iune</strong> necompletat&#259;, deci prime&#537;te
+  func&#539;iunea din contul sintetic. &#206;nainte r&#259;m&#226;nea <strong>Bifunc&#539;ional</strong>.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
 <ul>
 <li>Bannerul din Odoo Apps arat&#259; o captur&#259; a modulului, ca la celelalte module din suit&#259;.</li>
