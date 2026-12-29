@@ -6,7 +6,7 @@
 #
 # Seed: compania RO cu planul de conturi din `l10n_ro`; o notă diversă de consum de combustibil
 # (Dr 6022 / Cr 3022, 500 lei), inversată (notă storno), apoi nota storno inversată la rândul ei
-# (notă normală); o notă diversă de corecție cu opțiunea „Storno (red reversal)", în ciornă și
+# (notă normală); o notă diversă de corecție cu opțiunea „Storno în roșu", în ciornă și
 # postată.
 #
 # Rulare:
@@ -161,13 +161,13 @@ class TestStornoScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object
                     highlight=[lines],
                     settle=2000,
                 ),
-                # 6. Opțiunea Storno (red reversal) pe o notă diversă în ciornă
+                # 6. Opțiunea Storno în roșu pe o notă diversă în ciornă
                 {
                     "url": self._move_form(self.manual_draft),
                     "name": "06_optiune_storno_manual.png",
                     "wait": ".o_form_view",
                     "click_tab": "Other Info",
-                    "highlight": ["label:has-text('Storno (red reversal)')"],
+                    "highlight": ["label:has-text('Storno în roșu')"],
                     "full": True,
                     "settle": 2000,
                 },
