@@ -1,3 +1,8 @@
+## 20.0.1.1.1 (2026-12-29)
+
+- Romanian translation of the option "Storno (red reversal)" and of its help text.
+  Port from 19.0.1.1.1.
+
 ## 20.0.1.1.0 (2026-12-23)
 
 - The account usage field (`l10n_ro_usage`) moved to the new module `l10n_ro_account_function`,

@@ -75,7 +75,7 @@ opposite side.</p>
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <p>Cu setarea <strong>Contabilitate storno</strong> bifat&#259;, Odoo &#238;nregistreaz&#259; &#238;n ro&#537;u liniile unei note diverse
 stornate: acelea&#537;i conturi, pe acelea&#537;i p&#259;r&#539;i, cu sume negative. Modulul marcheaz&#259; nota &#238;ntreag&#259; cu
-<strong>Este storno</strong>. Pentru corec&#539;iile introduse manual, folosi&#539;i op&#539;iunea <strong>Storno (red reversal)</strong> pe
+<strong>Este storno</strong>. Pentru corec&#539;iile introduse manual, folosi&#539;i op&#539;iunea <strong>Storno &#238;n ro&#537;u</strong> pe
 nota divers&#259;.</p>
 <p><strong>Pasul 1 &#8212; Deschide&#539;i nota gre&#537;it&#259;</strong></p>
 <ol>
@@ -151,22 +151,22 @@ parte, cu minus.</p>
   </div>
 </div>
 <p><strong>Pasul 5 &#8212; Introduce&#539;i o corec&#539;ie manual&#259; &#238;n ro&#537;u</strong></p>
-<p>Op&#539;iunea <strong>Storno (red reversal)</strong> exist&#259; doar pe notele diverse &#537;i se poate modifica doar &#238;n ciorn&#259;.</p>
+<p>Op&#539;iunea <strong>Storno &#238;n ro&#537;u</strong> exist&#259; doar pe notele diverse &#537;i se poate modifica doar &#238;n ciorn&#259;.</p>
 <ol>
 <li>&#206;n <strong>Note contabile</strong>, ap&#259;sa&#539;i <strong>Nou</strong>. Selecta&#539;i jurnalul <strong>Diverse opera&#539;ii</strong>.</li>
-<li>&#206;n pagina <strong>Alte informa&#539;ii</strong>, bifa&#539;i <strong>Storno (red reversal)</strong>.</li>
+<li>&#206;n pagina <strong>Alte informa&#539;ii</strong>, bifa&#539;i <strong>Storno &#238;n ro&#537;u</strong>.</li>
 <li>&#206;n pagina <strong>Elemente jurnal</strong>, ad&#259;uga&#539;i liniile pe acelea&#537;i conturi &#537;i p&#259;r&#539;i ca nota corectat&#259;, cu
    sume negative. Exemplu: 602200 cu Debit &#8722;200, 302200 cu Credit &#8722;200.</li>
 <li>Ap&#259;sa&#539;i <strong>Posteaz&#259;</strong>.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Not&#259; divers&#259; &#238;n ciorn&#259;, pagina Alte informa&#539;ii: Storno (red reversal) bifat &#537;i eviden&#539;iat, Este storno bifat automat" src="06_optiune_storno_manual.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Not&#259; divers&#259; &#238;n ciorn&#259;, pagina Alte informa&#539;ii: Storno &#238;n ro&#537;u bifat &#537;i eviden&#539;iat, Este storno bifat automat" src="06_optiune_storno_manual.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Not&#259; divers&#259; &#238;n ciorn&#259;, pagina Alte informa&#539;ii: Storno (red reversal) bifat &#537;i eviden&#539;iat, Este storno bifat automat</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Not&#259; divers&#259; &#238;n ciorn&#259;, pagina Alte informa&#539;ii: Storno &#238;n ro&#537;u bifat &#537;i eviden&#539;iat, Este storno bifat automat</span>
   </div>
 </div>
 <p>Rezultat: toate liniile notei sunt &#238;n ro&#537;u.</p>
@@ -202,7 +202,7 @@ valoarea real&#259; a opera&#539;iei: 500 &#8722; 500 + 500 &#8722; 200 = 300 le
 <li>Stornarea &#238;n ro&#537;u cere setarea <strong>Contabilitate storno</strong> a companiei bifat&#259; (<strong>Facturare &#8594;
   Configurare &#8594; Set&#259;ri</strong>). Pentru &#539;ara fiscal&#259; Rom&#226;nia, Odoo o bifeaz&#259; automat. Dac&#259; setarea este
   debifat&#259;, stornarea r&#259;m&#226;ne pe partea opus&#259;, de&#537;i nota arat&#259; <strong>Este storno</strong> bifat.</li>
-<li>Cu op&#539;iunea <strong>Storno (red reversal)</strong>, introduce&#539;i &#238;ntotdeauna sume negative, pe partea notei
+<li>Cu op&#539;iunea <strong>Storno &#238;n ro&#537;u</strong>, introduce&#539;i &#238;ntotdeauna sume negative, pe partea notei
   corectate. O sum&#259; pozitiv&#259; pe partea opus&#259; r&#259;m&#226;ne o stornare &#238;n negru.</li>
 <li>C&#226;mpul <strong>Func&#539;iune</strong> al contului vine din modulul <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_account_function</code>. Fi&#537;a acelui modul
   descrie completarea &#537;i excep&#539;iile.</li>
@@ -210,6 +210,11 @@ valoarea real&#259; a opera&#539;iei: 500 &#8722; 500 + 500 &#8722; 200 = 300 le
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
+<ul>
+<li>Romanian translation of the option "Storno (red reversal)" and of its help text.
+  Port from 19.0.1.1.1.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
 <ul>
 <li>The account usage field (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_usage</code>) moved to the new module <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_account_function</code>,
