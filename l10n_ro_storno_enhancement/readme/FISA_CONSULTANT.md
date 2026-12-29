@@ -16,8 +16,7 @@ aceleași părți, cu sume negative. Astfel, rulajul debitor și rulajul credito
 artificial. Dacă setarea **Contabilitate storno** a companiei este bifată, orice notă stornată prin
 butonul **Intrare inversă**, inclusiv o notă diversă, este în roșu, iar stornarea unei note storno dă
 din nou o notă normală. Modulul marchează nota întreagă cu **Este storno**, deci rezultatul se vede pe
-notă. Pentru corecțiile introduse manual, modulul adaugă pe nota diversă opțiunea **Storno (red
-reversal)**, care marchează nota ca storno; sumele se introduc negativ, pe partea notei corectate.
+notă. Pentru corecțiile introduse manual, modulul adaugă pe nota diversă opțiunea **Storno în roșu**, care marchează nota ca storno; sumele se introduc negativ, pe partea notei corectate.
 
 ## 2. Bază legală și context
 
@@ -134,9 +133,9 @@ Verificați pe ecran, în pagina **Elemente jurnal**:
 Verificați pe ecran:
 - **Stornare pentru** arată nota inițială, MISC/2026/12/0001;
 - **Este storno** este bifat. Câmpul se completează automat și nu se poate modifica;
-- **Storno (red reversal)** nu este bifat. Opțiunea servește doar corecțiilor manuale (Pasul 6).
+- **Storno în roșu** nu este bifat. Opțiunea servește doar corecțiilor manuale (Pasul 6).
 
-![Nota storno MISC/2026/12/0002, pagina Alte informații: câmpul Stornare pentru are valoarea MISC/2026/12/0001 (Bon de consum BC-12), Storno (red reversal) este nebifat, iar Este storno este bifat; câmpul Stornare pentru și eticheta Este storno sunt evidențiate](../static/description/04_nota_storno_alte_informatii.png)
+![Nota storno MISC/2026/12/0002, pagina Alte informații: câmpul Stornare pentru are valoarea MISC/2026/12/0001 (Bon de consum BC-12), Storno în roșu este nebifat, iar Este storno este bifat; câmpul Stornare pentru și eticheta Este storno sunt evidențiate](../static/description/04_nota_storno_alte_informatii.png)
 
 ### Pasul 5 — Stornarea unei note storno
 
@@ -154,7 +153,7 @@ Folosiți această opțiune pentru o corecție introdusă manual, fără o notă
 bonul BC-12 a înregistrat cu 200 lei mai mult decât consumul real.
 
 1. În **Note contabile**, apăsați **Nou**. Selectați jurnalul **Diverse operații**.
-2. Deschideți pagina **Alte informații** și bifați **Storno (red reversal)**.
+2. Deschideți pagina **Alte informații** și bifați **Storno în roșu**.
 3. În pagina **Elemente jurnal**, adăugați liniile pe aceleași conturi și pe aceleași părți ca nota
    corectată, cu sume negative: 602200 cu Debit −200, apoi 302200 cu Credit −200.
 
@@ -166,7 +165,7 @@ bonul BC-12 a înregistrat cu 200 lei mai mult decât consumul real.
 
 **Este storno** se bifează automat după bifarea opțiunii.
 
-![Notă diversă în ciornă, referința Corecție BC-12, pagina Alte informații: opțiunea Storno (red reversal) este bifată, cu eticheta evidențiată, iar Este storno este bifat automat; butonul Postează este activ](../static/description/06_optiune_storno_manual.png)
+![Notă diversă în ciornă, referința Corecție BC-12, pagina Alte informații: opțiunea Storno în roșu este bifată, cu eticheta evidențiată, iar Este storno este bifat automat; butonul Postează este activ](../static/description/06_optiune_storno_manual.png)
 
 ### Pasul 7 — Postarea corecției manuale
 
@@ -219,7 +218,7 @@ Stornarea notei storno (notă normală):
 |---|---|---|
 | 6022 Cheltuieli privind combustibilul | 3022 Combustibili | 500,00 |
 
-Corecția manuală cu **Storno (red reversal)**:
+Corecția manuală cu **Storno în roșu**:
 
 | Cont debitor | Cont creditor | Sumă |
 |---|---|---|
@@ -245,7 +244,7 @@ sunt de 300 lei, nu de 1.000 lei pe o parte și 500 lei pe cealaltă, cum ar fi 
 - preluarea datelor fostului modul `l10n_ro_account_storno`, la instalare.
 
 **Ce rămâne manual:**
-- bifarea **Storno (red reversal)** pe corecțiile introduse fără o notă de stornat;
+- bifarea **Storno în roșu** pe corecțiile introduse fără o notă de stornat;
 - semnul sumelor pe liniile corecției manuale.
 
 ## 8. Verificări pentru consultant
@@ -256,9 +255,9 @@ sunt de 300 lei, nu de 1.000 lei pe o parte și 500 lei pe cealaltă, cum ar fi 
 - [ ] Pe nota storno, pagina **Alte informații** arată **Este storno** bifat și **Stornare pentru**
       completat.
 - [ ] Stornarea unei note storno dă o notă normală, cu sume pozitive și **Este storno** nebifat.
-- [ ] Pe o notă diversă în ciornă, **Storno (red reversal)** se poate bifa; după postare, câmpul nu se
+- [ ] Pe o notă diversă în ciornă, **Storno în roșu** se poate bifa; după postare, câmpul nu se
       mai poate modifica.
-- [ ] O notă diversă cu **Storno (red reversal)**, cu sumele introduse negativ, are după postare liniile
+- [ ] O notă diversă cu **Storno în roșu**, cu sumele introduse negativ, are după postare liniile
       cu sume negative, pe aceeași parte ca nota corectată.
 - [ ] În **Elemente jurnal**, grupat după cont, sumele storno apar pe aceeași parte ca nota corectată,
       iar totalul este egal cu valoarea reală a operației.
@@ -275,8 +274,8 @@ sunt de 300 lei, nu de 1.000 lei pe o parte și 500 lei pe cealaltă, cum ar fi 
 |-----------------|-----------------|-----------|
 | Butonul **Intrare inversă** nu apare | Nota este în ciornă sau anulată | Postați nota, apoi stornați-o |
 | **Este storno** este bifat, dar stornarea este pe partea opusă, cu sume pozitive | Setarea **Contabilitate storno** a companiei este debifată | Bifați **Contabilitate storno** în **Configurare → Setări** |
-| Pagina **Alte informații** și opțiunea **Storno (red reversal)** nu apar | Documentul este o factură, nu o notă diversă | Folosiți nota de credit pentru facturi; opțiunea există doar pe notele diverse |
-| **Storno (red reversal)** nu se poate bifa | Nota este postată | Readuceți nota în ciornă cu **Resetare la Ciornă**, bifați opțiunea și postați din nou |
+| Pagina **Alte informații** și opțiunea **Storno în roșu** nu apar | Documentul este o factură, nu o notă diversă | Folosiți nota de credit pentru facturi; opțiunea există doar pe notele diverse |
+| **Storno în roșu** nu se poate bifa | Nota este postată | Readuceți nota în ciornă cu **Resetare la Ciornă**, bifați opțiunea și postați din nou |
 | Corecția manuală apare pe partea opusă, cu sumă pozitivă | Sumele au fost introduse pozitive, pe partea opusă | Introduceți sumele negative, pe aceeași parte ca nota corectată |
 | După actualizare, un cont are altă funcțiune decât cea setată manual | Scriptul a corectat un **Bifuncțional** pus manual la un cont cu funcțiune explicită în OMFP | Setați din nou funcțiunea pe cont (vezi fișa `l10n_ro_account_function`) |
 
@@ -291,7 +290,7 @@ pe planul de conturi RO (`setup_country("ro")`):
 3. `03_nota_storno.png` — nota storno: aceleași conturi și părți, −500 lei.
 4. `04_nota_storno_alte_informatii.png` — pagina **Alte informații** a notei storno: **Este storno** bifat.
 5. `05_inversare_nota_storno.png` — stornarea notei storno: notă normală, 500 lei.
-6. `06_optiune_storno_manual.png` — opțiunea **Storno (red reversal)** pe o notă diversă în ciornă.
+6. `06_optiune_storno_manual.png` — opțiunea **Storno în roșu** pe o notă diversă în ciornă.
 7. `07_nota_storno_manuala.png` — corecția manuală postată, −200 lei.
 8. `08_elemente_jurnal_rulaje.png` — **Elemente jurnal** grupate după cont, cu rulajele de 300 lei.
 
@@ -306,9 +305,7 @@ Regenerare:
 
 - Explicați întâi diferența dintre stornarea în roșu (aceeași parte, sumă negativă) și stornarea în
   negru (partea opusă, sumă pozitivă), cu efectul asupra rulajelor din Pasul 8.
-- Spuneți clar că opțiunea **Storno (red reversal)** există doar pe notele diverse și doar în ciornă.
-- Eticheta **Storno (red reversal)** apare în engleză și în interfața română, deoarece modulul nu are
-  încă traducerea ei.
+- Spuneți clar că opțiunea **Storno în roșu** există doar pe notele diverse și doar în ciornă.
 - Funcțiunea contului se documentează în fișa `l10n_ro_account_function`, nu aici.
 
 ---
