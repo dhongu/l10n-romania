@@ -21,9 +21,9 @@ Capitolul 16 (funcțiunea conturilor), forma consolidată la 13.10.2026.
 - 512: Capitolul 16 îl dă bifuncțional, planul marchează 5121, 5124, 5125 cu (A).
 - 4428: bifuncțional (A/P în plan). Împărțirea în 44281 / 44282 vine din planul Odoo, nu din ordin.
 - Diferențele de preț (308, 348, 368, 378, 388) sunt (A/P) în plan: B, nu P.
-- Clasele 8 și 9 nu au funcțiune nici în plan, nici în Capitolul 16: `get_omfp_function` întoarce
-  `None`. Câmpul `l10n_ro_usage` le pune bifuncționale: conturile în afara
-  bilanțului se debitează și se creditează după operațiune (pct. 593 alin. (3)).
+- Clasele 8 și 9: planul nu le marchează (A), (P) sau (A/P), iar Capitolul 16 nu le califică, deci
+  `get_omfp_function` întoarce `None`. Câmpul `l10n_ro_usage` le pune bifuncționale (conturile în afara bilanțului se debitează și
+  se creditează după operațiune, pct. 593 alin. (3)), în afară de `CLASS_8_9_ACTIVE_ACCOUNTS`.
 """
 
 import re
@@ -80,6 +80,10 @@ OMFP_ACCOUNT_FUNCTION = {
 }
 # fmt: on
 
+# Conturile din clasele 8 și 9 cu funcțiunea implicită Activ. Nu vine din ordin: e o convenție de
+# raportare, după planul de conturi folosit în practică (tichetul 10251, mesajul din 22.12.2026).
+CLASS_8_9_ACTIVE_ACCOUNTS = ("891", "892", "903", "921", "922", "923", "924", "925", "931", "933")
+
 USAGE_BY_FUNCTION = {"A": "activ", "P": "pasiv", "B": "bifunctional"}
 
 
@@ -98,5 +102,8 @@ def get_omfp_function(code):
 
 
 def get_omfp_usage(code):
-    """Valoarea `l10n_ro_usage` după OMFP: `activ`, `pasiv` sau `bifunctional` (implicit)."""
+    """Valoarea implicită `l10n_ro_usage`: funcțiunea OMFP, altfel Activ pe conturile din
+    `CLASS_8_9_ACTIVE_ACCOUNTS` și pe analiticele lor, altfel `bifunctional`."""
+    if (code or "").startswith(CLASS_8_9_ACTIVE_ACCOUNTS):
+        return "activ"
     return USAGE_BY_FUNCTION.get(get_omfp_function(code), "bifunctional")

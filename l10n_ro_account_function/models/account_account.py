@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from odoo import api, fields, models
 
-from .omfp_account_function import get_omfp_usage
+from .omfp_account_function import CLASS_8_9_ACTIVE_ACCOUNTS, get_omfp_usage
 
 
 class AccountAccount(models.Model):
@@ -53,3 +53,21 @@ class AccountAccount(models.Model):
                 by_usage[get_omfp_usage(account.code)] |= account
             for usage, usage_accounts in by_usage.items():
                 usage_accounts.write({"l10n_ro_usage": usage})
+
+    @api.model
+    def _l10n_ro_set_class_8_9_usage(self):
+        """Set Activ on the accounts of `CLASS_8_9_ACTIVE_ACCOUNTS` left on the former default, Bifunctional.
+
+        A Bifunctional set by hand cannot be told apart from the default and is changed too.
+        """
+        domain = [("l10n_ro_usage", "=", "bifunctional")]
+        for company in self.env["res.company"].sudo().search([("account_fiscal_country_id.code", "=", "RO")]):
+            accounts = (
+                self.sudo()
+                .with_company(company)
+                .with_context(active_test=False)
+                .search([*domain, ("company_ids", "in", company.id)])
+            )
+            accounts.filtered(lambda account: (account.code or "").startswith(CLASS_8_9_ACTIVE_ACCOUNTS)).write(
+                {"l10n_ro_usage": "activ"}
+            )
