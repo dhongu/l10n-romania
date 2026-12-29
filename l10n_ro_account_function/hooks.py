@@ -16,5 +16,6 @@ def post_init_hook(env):
     params = env["ir.config_parameter"].sudo()
     if params.get_param(KEEP_PARAM):
         params.search([("key", "=", KEEP_PARAM)]).unlink()
+        env["account.account"]._l10n_ro_set_class_8_9_usage()
         return
     env["account.account"]._l10n_ro_init_usage_from_omfp()

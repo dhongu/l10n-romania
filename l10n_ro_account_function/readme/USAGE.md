@@ -41,7 +41,9 @@ Dacă firma ține un cont cu altă funcțiune decât cea din ordin, modificați 
 1. Deschideți contul 581000 **Viramente interne**.
 2. În câmpul **Funcțiune**, selectați **Activ**. Salvați.
 
-Rezultat: valoarea manuală rămâne pe cont și după actualizarea modulului.
+Rezultat: valoarea manuală rămâne pe cont și după actualizarea modulului. Excepție: la trecerea la
+versiunea 19.0.1.1.0, un **Bifuncțional** pus manual pe 891, 892, 903, 921–925, 931 sau 933 devine
+**Activ**.
 
 ![Formularul contului 581000 Viramente interne: Cod 581000 și Funcțiune Activ, setată manual, sunt evidențiate](static/description/04_exceptie_581_activ.png)
 
@@ -51,7 +53,7 @@ Rezultat: valoarea manuală rămâne pe cont și după actualizarea modulului.
 2. La **Grupează după**, adăugați gruparea personalizată **Funcțiune**.
 
 Rezultat: conturile apar în grupele **Activ**, **Pasiv** și **Bifuncțional**. Grupa
-**Bifuncțional** conține conturile (A/P) din plan, clasele 8 și 9 și excepțiile manuale.
+**Bifuncțional** conține conturile (A/P) din plan, conturile 80x, 901 și 902 și excepțiile manuale.
 
 ![Lista Plan de Conturi grupată după Funcțiune: grupa Activ (6), grupa Bifuncțional (1) cu 442810 și grupa Pasiv (7)](static/description/05_conturi_grupate_functiune.png)
 
@@ -60,7 +62,8 @@ Rezultat: conturile apar în grupele **Activ**, **Pasiv** și **Bifuncțional**.
 - Dacă valoarea **Funcțiune** vine completată la creare (de exemplu la import), modulul o păstrează.
 - Clasele 6 și 7 primesc funcțiunea după sensul de mișcare: cheltuieli → **Activ**, venituri →
   **Pasiv**. Excepții: 609 **Pasiv**, 709 **Activ**, 711 și 712 **Bifuncțional**.
-- Clasele 8 și 9 și codurile nenumerice primesc **Bifuncțional**.
+- Conturile 891, 892, 903, 921–925, 931 și 933, cu analiticele lor, primesc **Activ**. Celelalte
+  conturi din clasele 8 și 9 și codurile nenumerice primesc **Bifuncțional**.
 - Dacă modificați codul unui cont existent, modulul nu recalculează funcțiunea. Modificați manual
   câmpul **Funcțiune**.
 - Câmpul apare în formularul contului doar dacă țara fiscală a companiei este România.
