@@ -1,3 +1,10 @@
+## 19.0.1.1.4 (2026-12-30)
+
+**Fixed**
+
+- The final percent pro-forma deducts what was already paid (Deltatech Sale Payment) on orders
+  without a payment term too; it showed 100% even if the order was partly paid.
+
 ## 19.0.1.1.3 (2026-12-24)
 
 **Fixed**

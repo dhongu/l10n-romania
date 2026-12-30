@@ -240,3 +240,17 @@ class TestSaleOrderReport(TransactionCase):
 
         self.assertRegex(html, r">\s*100\s*</span>\s*%")
         self.assertNotIn("Balance", html)
+
+    def test_final_proforma_without_payment_term_deducts_the_payment(self):
+        if "payment_amount" not in self.env["sale.order"]._fields:
+            self.skipTest("needs deltatech_sale_payment")
+        self.partner.lang = "en_US"
+        self.so.payment_term_id = False
+        self.so.payment_amount = 5.0
+        action = self.env.ref("l10n_ro_sale_order_report.action_report_percent_proforma_final")
+
+        html = self.env["ir.actions.report"]._render_qweb_html(action, self.so.ids)[0].decode()
+
+        self.assertIn("Balance", html)
+        self.assertIn(f"{self.so.amount_total - 5.0:,.2f}", html)
+        self.assertNotRegex(html, r">\s*100\s*</span>\s*%")
