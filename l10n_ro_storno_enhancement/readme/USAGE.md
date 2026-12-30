@@ -1,6 +1,6 @@
 Cu setarea **Contabilitate storno** bifată, Odoo înregistrează în roșu liniile unei note diverse
 stornate: aceleași conturi, pe aceleași părți, cu sume negative. Modulul marchează nota întreagă cu
-**Este storno**. Pentru corecțiile introduse manual, folosiți opțiunea **Storno (red reversal)** pe
+**Este storno**. Pentru corecțiile introduse manual, folosiți opțiunea **Storno în roșu** pe
 nota diversă.
 
 **Pasul 1 — Deschideți nota greșită**
@@ -41,15 +41,15 @@ Rezultat: Odoo creează o notă normală, cu sume pozitive, iar **Este storno** 
 
 **Pasul 5 — Introduceți o corecție manuală în roșu**
 
-Opțiunea **Storno (red reversal)** există doar pe notele diverse și se poate modifica doar în ciornă.
+Opțiunea **Storno în roșu** există doar pe notele diverse și se poate modifica doar în ciornă.
 
 1. În **Note contabile**, apăsați **Nou**. Selectați jurnalul **Diverse operații**.
-2. În pagina **Alte informații**, bifați **Storno (red reversal)**.
+2. În pagina **Alte informații**, bifați **Storno în roșu**.
 3. În pagina **Elemente jurnal**, adăugați liniile pe aceleași conturi și părți ca nota corectată, cu
    sume negative. Exemplu: 602200 cu Debit −200, 302200 cu Credit −200.
 4. Apăsați **Postează**.
 
-![Notă diversă în ciornă, pagina Alte informații: Storno (red reversal) bifat și evidențiat, Este storno bifat automat](static/description/06_optiune_storno_manual.png)
+![Notă diversă în ciornă, pagina Alte informații: Storno în roșu bifat și evidențiat, Este storno bifat automat](static/description/06_optiune_storno_manual.png)
 
 Rezultat: toate liniile notei sunt în roșu.
 
@@ -70,7 +70,7 @@ valoarea reală a operației: 500 − 500 + 500 − 200 = 300 lei.
 - Stornarea în roșu cere setarea **Contabilitate storno** a companiei bifată (**Facturare →
   Configurare → Setări**). Pentru țara fiscală România, Odoo o bifează automat. Dacă setarea este
   debifată, stornarea rămâne pe partea opusă, deși nota arată **Este storno** bifat.
-- Cu opțiunea **Storno (red reversal)**, introduceți întotdeauna sume negative, pe partea notei
+- Cu opțiunea **Storno în roșu**, introduceți întotdeauna sume negative, pe partea notei
   corectate. O sumă pozitivă pe partea opusă rămâne o stornare în negru.
 - Câmpul **Funcțiune** al contului vine din modulul `l10n_ro_account_function`. Fișa acelui modul
   descrie completarea și excepțiile.
