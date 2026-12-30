@@ -3,6 +3,7 @@
 from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
+from ..hooks import KEEP_PARAM, post_init_hook
 from ..models.omfp_account_function import get_omfp_function, get_omfp_usage
 
 
@@ -35,6 +36,30 @@ class TestAccountFunction(TransactionCase):
                 self.assertEqual(get_omfp_function(code), function)
         self.assertEqual(get_omfp_usage("801100"), "bifunctional")
 
+    def test_class_8_9_usage(self):
+        """Activ on the listed accounts and their analytic accounts; the rest of 8 and 9 Bifunctional."""
+        for code in ("891", "892", "903", "921", "922", "923", "924", "925", "931", "933", "891001", "921000"):
+            with self.subTest(code=code):
+                self.assertIsNone(get_omfp_function(code))
+                self.assertEqual(get_omfp_usage(code), "activ")
+        for code in ("803500", "803999", "899000", "901000", "902000", "932000"):
+            with self.subTest(code=code):
+                self.assertEqual(get_omfp_usage(code), "bifunctional")
+        self.assertEqual(self._account("891901").l10n_ro_usage, "activ")
+
+    def test_set_class_8_9_usage(self):
+        """The upgrade changes only the listed accounts left on Bifunctional."""
+        self.env.company.account_fiscal_country_id = self.env.ref("base.ro")
+        default = self._account("921901", l10n_ro_usage="bifunctional")
+        archived = self._account("933901", l10n_ro_usage="bifunctional", active=False)
+        manual = self._account("903901", l10n_ro_usage="pasiv")
+        other = self._account("803901", l10n_ro_usage="bifunctional")
+        self.env["account.account"]._l10n_ro_set_class_8_9_usage()
+        self.assertEqual(default.l10n_ro_usage, "activ")
+        self.assertEqual(archived.l10n_ro_usage, "activ")
+        self.assertEqual(manual.l10n_ro_usage, "pasiv")
+        self.assertEqual(other.l10n_ro_usage, "bifunctional")
+
     def test_create_sets_usage_from_code(self):
         self.assertEqual(self._account("401901").l10n_ro_usage, "pasiv")
         self.assertEqual(self._account("411901").l10n_ro_usage, "activ")
@@ -43,6 +68,17 @@ class TestAccountFunction(TransactionCase):
 
     def test_create_keeps_explicit_usage(self):
         self.assertEqual(self._account("401902", l10n_ro_usage="bifunctional").l10n_ro_usage, "bifunctional")
+
+    def test_install_over_storno_keeps_values(self):
+        """Installed over the field of storno: the values are kept, except the accounts of 8 and 9."""
+        self.env.company.account_fiscal_country_id = self.env.ref("base.ro")
+        kept = self._account("281902", l10n_ro_usage="activ")
+        special = self._account("922901", l10n_ro_usage="bifunctional")
+        self.env["ir.config_parameter"].sudo().set_bool(KEEP_PARAM, True)
+        post_init_hook(self.env)
+        self.assertEqual(kept.l10n_ro_usage, "activ")
+        self.assertEqual(special.l10n_ro_usage, "activ")
+        self.assertFalse(self.env["ir.config_parameter"].sudo().get_bool(KEEP_PARAM))
 
     def test_form_create_sets_usage_from_code(self):
         self.env.company.account_fiscal_country_id = self.env.ref("base.ro")
