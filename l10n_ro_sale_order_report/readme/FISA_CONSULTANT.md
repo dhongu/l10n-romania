@@ -94,17 +94,17 @@ Coloana de valoare a liniei depinde de opțiunea **Show Total Amount with Taxes 
 
 Procentul (sau suma fixă) vine din **prima linie** a termenului de plată: la un termen 30% + 70%, proforma cere 30%.
 Sub tabel nu apar totalurile comenzii; totalul ei este scris în lista produselor, iar suma de plată la **To pay**.
-Fără termene de plată, linia arată 100%. Raportul standard Odoo **Factură proformă** nu este acest document.
+Fără termene de plată, proforma inițială arată 100%. Raportul standard Odoo **Factură proformă** nu este acest document.
 
 ### Pasul 5 — Proforma finală
 
 **Proforma finală** are același format, cu `/2` la număr și suma rămasă.
 
-- Cu **Deltatech Sale Payment**: totalul comenzii minus suma încasată (câmpul **Încasare**). Dacă nu există
-  încasare, se tipărește întreaga sumă.
+- Cu **Deltatech Sale Payment**: totalul comenzii minus suma încasată (câmpul **Încasare**). Încasarea se scade și
+  când comanda nu are termen de plată. Dacă nu există încasare, se tipărește întreaga sumă.
 - Fără modul: totalul comenzii minus prima linie a termenului de plată (70% la un termen 30% + 70%). Raportul
   presupune că avansul a fost încasat. Verificați încasarea înainte să trimiteți documentul.
-- La un termen cu o singură linie se tipărește întreaga sumă.
+- Fără modul, la un termen cu o singură linie sau fără termen se tipărește întreaga sumă.
 
 Când suma este un rest, linia scrie **Sold** în loc de **Avans**.
 
@@ -161,7 +161,6 @@ Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screensho
 ## 11. Observații pentru manual
 
 - Proforma nu e factură: avansul se facturează separat; TVA-ul devine exigibil la încasarea avansului.
-- Proforma inițială are un comportament cunoscut la termenele cu mai multe linii (pasul 4); descrierea modulului promite prima linie.
 - Etichetele opțiunilor din Setări sunt în engleză în interfața actuală.
 - Imaginea de pe linii a fost mutată în `deltatech_sale_order_image`.
 

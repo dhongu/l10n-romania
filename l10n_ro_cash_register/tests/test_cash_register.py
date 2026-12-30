@@ -144,3 +144,20 @@ class TestL10nRoCashRegister(TransactionCase):
         # Name should be set and start with journal code
         self.assertTrue(reg.name and reg.name != "/")
         self.assertTrue(str(reg.name).startswith(self.cash_journal.code))
+
+    def test_report_address_has_no_icons(self):
+        self.env.company.partner_id.write({"street": "Company Street 3", "phone": "0211000000"})
+        register = self._create_register("2025-01-15")
+
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html("l10n_ro_cash_register.report_cash_register", register.ids)[0]
+            .decode()
+        )
+
+        self.assertIn("Company Street 3", html)
+        self.assertNotRegex(
+            html,
+            r'data-icon="(location_on|phone|smartphone|public|mail)"',
+            "the PDF engine prints the icon names as text",
+        )

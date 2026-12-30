@@ -1,3 +1,9 @@
+## 20.0.3.4.32 (2026-12-30)
+
+**Fixed**
+
+- The addresses in the PDF reports no longer have the icon names (`location_on`) printed over them: on Odoo 20 the icons are a font that the PDF engine does not load, so they are not printed.
+
 ## 20.0.3.4.31 (2026-12-25)
 
 **Changed**

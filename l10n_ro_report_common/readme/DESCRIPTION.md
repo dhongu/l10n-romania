@@ -35,7 +35,7 @@ monedă se păstrează comportamentul standard Odoo.
 ### Cerințe tehnice
 
 - Necesită biblioteca `num2words` (`pip3 install num2words>=0.5.12`). Dacă
-  lipsește, se folosește formularea implicită Odoo.
+  lipsește, suma în litere nu se tipărește.
 
 The module also adds the two supporting fields:
 

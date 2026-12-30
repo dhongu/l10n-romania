@@ -1,3 +1,11 @@
+## 20.0.1.1.5 (2026-12-30)
+
+**Fixed**
+
+- The addresses in the PDF reports no longer have the icon names (`location_on`) printed over them: on Odoo 20 the icons are a font that the PDF engine does not load, so they are not printed.
+- The final percent pro-forma deducts the amount already paid also on an order without payment terms (with `deltatech_sale_payment`): it used to show 100% of the order.
+- Consultant sheet: the final pro-forma on an order without payment terms.
+
 ## 20.0.1.1.4 (2026-12-30)
 
 **Fixed**

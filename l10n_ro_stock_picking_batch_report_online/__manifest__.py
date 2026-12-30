@@ -7,7 +7,7 @@
     "license": "AGPL-3",
     "maintainers": ["dhongu"],
     "consultant_sheet": "full",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "development_status": "Beta",
     "author": "Dan Stoica, Terrabit",
     "website": "https://www.terrabit.ro",
