@@ -1,3 +1,7 @@
+## 20.0.2.0.6 (2026-12-30)
+
+- Adresele din rapoartele PDF nu mai au numele iconițelor (`location_on`) tipărit peste ele: în Odoo 20 iconițele sunt un font pe care motorul PDF nu îl încarcă, așa că nu se mai tipăresc.
+
 ## 20.0.2.0.5 (2026-12-25)
 
 - A validated transfer prints every product that was moved, including products added by scanning

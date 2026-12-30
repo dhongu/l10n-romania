@@ -351,3 +351,31 @@ class TestSaleOrderReport(TransactionCase):
         body = self._render_pdf_body(self.so)
         self.assertEqual(body.count("Other Recipient"), 1)
         self.assertNotIn("Test Street 1", body)
+
+    def test_pdf_addresses_have_no_icons(self):
+        self.partner.phone = "0744000000"
+        self.company.partner_id.write({"street": "Company Street 3", "phone": "0211000000"})
+
+        html = self._render_pdf_body(self.so)
+
+        self.assertIn("Test Street 1", html)
+        self.assertIn("Company Street 3", html)
+        self.assertNotRegex(
+            html,
+            r'data-icon="(location_on|phone|smartphone|public|mail)"',
+            "the PDF engine prints the icon names as text",
+        )
+
+    def test_final_proforma_without_payment_term_deducts_the_payment(self):
+        if "payment_amount" not in self.env["sale.order"]._fields:
+            self.skipTest("needs deltatech_sale_payment")
+        self.partner.lang = "en_US"
+        self.so.payment_term_id = False
+        self.so.payment_amount = 5.0
+        action = self.env.ref("l10n_ro_sale_order_report.action_report_percent_proforma_final")
+
+        html = self.env["ir.actions.report"]._render_qweb_html(action, self.so.ids)[0].decode()
+
+        self.assertIn("Balance", html)
+        self.assertIn(f"{self.so.amount_total - 5.0:,.2f}", html)
+        self.assertNotRegex(html, r">\s*100\s*</span>\s*%")

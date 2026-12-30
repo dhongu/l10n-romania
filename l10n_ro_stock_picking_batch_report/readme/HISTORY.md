@@ -1,3 +1,7 @@
+## 20.0.0.0.9 (2026-12-30)
+
+- Adresele din rapoartele PDF nu mai au numele iconițelor (`location_on`) tipărit peste ele: în Odoo 20 iconițele sunt un font pe care motorul PDF nu îl încarcă, așa că nu se mai tipăresc.
+
 ## 20.0.0.0.8 (2026-11-16)
 
 **Changed**

@@ -76,3 +76,17 @@ class TestL10nRoPaymentReport(TransactionCase):
         self.assertNotIn("Form 14-4-4", html)
         self.assertNotIn("Cash desk", html)
         self.assertNotIn("Cashier", html)
+
+    def test_payment_addresses_have_no_icons(self):
+        self.partner.write({"street": "Partner Street 1", "phone": "0744000000"})
+        self.company.partner_id.write({"street": "Company Street 3", "phone": "0211000000"})
+
+        html = self._render(self._payment(self.cash_journal))
+
+        self.assertIn("Partner Street 1", html)
+        self.assertIn("Company Street 3", html)
+        self.assertNotRegex(
+            html,
+            r'data-icon="(location_on|phone|smartphone|public|mail)"',
+            "the PDF engine prints the icon names as text",
+        )

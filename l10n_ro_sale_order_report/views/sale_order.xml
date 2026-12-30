@@ -28,7 +28,7 @@
                         <strong>Address:</strong>
                         <address
                             t-field="doc.partner_id"
-                            t-options='{"widget": "contact", "fields": ["address","phone", "mobile", "fax"], "no_marker": false, "no_tag_br": true}'
+                            t-options='{"widget": "contact", "fields": ["address","phone", "mobile", "fax"], "no_marker": true, "no_tag_br": true}'
                         />
                     </div>
                     <div t-if="doc.partner_id.vat">
@@ -276,41 +276,40 @@
             <t t-set="percent" t-value="1" />
             <t t-set="adv_type" t-value="'percent'" />
             <t t-set="adv_value" t-value="0.0" />
-            <t t-if="doc.payment_term_id">
-                <t t-if="proforma_type == 'init'">
-                    <t t-foreach="doc.payment_term_id.line_ids[:1]" t-as="payment_line">
-                        <t t-set="p_type" t-value="payment_line.value" />
-                        <t t-if="p_type == 'percent'">
-                            <t t-set="percent" t-value="float(payment_line.value_amount/100)" />
-                        </t>
-                        <t t-if="p_type == 'fixed'">
-                            <t t-set="percent" t-value="float((payment_line.value_amount/doc.amount_total))" />
-                            <t t-set="adv_type" t-value="'fixed'" />
-                            <t t-set="adv_value" t-value="payment_line.value_amount" />
-                        </t>
+            <t t-if="proforma_type == 'init' and doc.payment_term_id">
+                <t t-foreach="doc.payment_term_id.line_ids[:1]" t-as="payment_line">
+                    <t t-set="p_type" t-value="payment_line.value" />
+                    <t t-if="p_type == 'percent'">
+                        <t t-set="percent" t-value="float(payment_line.value_amount/100)" />
+                    </t>
+                    <t t-if="p_type == 'fixed'">
+                        <t t-set="percent" t-value="float((payment_line.value_amount/doc.amount_total))" />
+                        <t t-set="adv_type" t-value="'fixed'" />
+                        <t t-set="adv_value" t-value="payment_line.value_amount" />
                     </t>
                 </t>
-                <t t-if="proforma_type == 'final'">
-                    <!-- payment_amount comes from the optional module deltatech_sale_payment -->
-                    <t t-if="'payment_amount' in doc._fields">
-                        <t t-if="doc.payment_amount">
-                            <t t-set="percent" t-value="float((doc.amount_total-doc.payment_amount)/doc.amount_total)" />
-                            <t t-set="adv_type" t-value="'fixed'" />
-                            <t t-set="adv_value" t-value="doc.amount_total-doc.payment_amount" />
-                        </t>
+            </t>
+            <t t-if="proforma_type == 'final'">
+                <!-- payment_amount comes from the optional module deltatech_sale_payment;
+                     what was paid is deducted with or without a payment term -->
+                <t t-if="'payment_amount' in doc._fields">
+                    <t t-if="doc.payment_amount and doc.amount_total">
+                        <t t-set="percent" t-value="float((doc.amount_total-doc.payment_amount)/doc.amount_total)" />
+                        <t t-set="adv_type" t-value="'fixed'" />
+                        <t t-set="adv_value" t-value="doc.amount_total-doc.payment_amount" />
                     </t>
-                    <!-- without it, the balance is what remains after the first line of the payment term -->
-                    <t t-elif="len(doc.payment_term_id.line_ids) > 1 and doc.amount_total">
-                        <t t-set="first_line" t-value="doc.payment_term_id.line_ids[:1]" />
-                        <t
-                            t-set="first_amount"
-                            t-value="first_line.value_amount if first_line.value == 'fixed' else doc.amount_total * first_line.value_amount / 100"
-                        />
-                        <t t-set="percent" t-value="float((doc.amount_total-first_amount)/doc.amount_total)" />
-                        <t t-if="first_line.value == 'fixed'">
-                            <t t-set="adv_type" t-value="'fixed'" />
-                            <t t-set="adv_value" t-value="doc.amount_total-first_amount" />
-                        </t>
+                </t>
+                <!-- without it, the balance is what remains after the first line of the payment term -->
+                <t t-elif="len(doc.payment_term_id.line_ids) > 1 and doc.amount_total">
+                    <t t-set="first_line" t-value="doc.payment_term_id.line_ids[:1]" />
+                    <t
+                        t-set="first_amount"
+                        t-value="first_line.value_amount if first_line.value == 'fixed' else doc.amount_total * first_line.value_amount / 100"
+                    />
+                    <t t-set="percent" t-value="float((doc.amount_total-first_amount)/doc.amount_total)" />
+                    <t t-if="first_line.value == 'fixed'">
+                        <t t-set="adv_type" t-value="'fixed'" />
+                        <t t-set="adv_value" t-value="doc.amount_total-first_amount" />
                     </t>
                 </t>
             </t>

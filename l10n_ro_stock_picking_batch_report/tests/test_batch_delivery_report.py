@@ -89,3 +89,23 @@ class TestBatchDeliveryReport(TransactionCase):
         values = re.findall(r'oe_currency_value">([^<]+)<', self._render(batch))
         # preț unitar 20,00, valoarea 60,00, totalul 60,00 în moneda companiei
         self.assertEqual([re.sub(r"\D", "", v) for v in values], ["2000", "6000", "6000"])
+
+    def test_addresses_have_no_icons(self):
+        self.partner.write({"street": "Client Street 1", "phone": "0744000000"})
+        self.warehouse.partner_id.write({"street": "Depot Street 2", "phone": "0211000000"})
+        pickings = self._delivery(1, self.product.uom_id, 2.0)
+        batch = self.env["stock.picking.batch"].create({"picking_ids": [(6, 0, pickings.ids)]})
+
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html("l10n_ro_stock_picking_batch_report.report_batch_delivery", batch.ids)[0]
+            .decode()
+        )
+
+        self.assertIn("Client Street 1", html)
+        self.assertIn("Depot Street 2", html)
+        self.assertNotRegex(
+            html,
+            r'data-icon="(location_on|phone|smartphone|public|mail)"',
+            "the PDF engine prints the icon names as text",
+        )

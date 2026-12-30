@@ -25,7 +25,7 @@
                     <strong>Address:</strong>
                     <address
                         t-field="warehouse.partner_id"
-                        t-options='{"widget": "contact", "fields": ["address","phone", "fax"], "no_marker": false, "no_tag_br": true}'
+                        t-options='{"widget": "contact", "fields": ["address","phone", "fax"], "no_marker": true, "no_tag_br": true}'
                     />
                 </div>
                 <div>
@@ -71,7 +71,7 @@
                     <strong t-if="o.partner_id">Address:</strong>
                     <address
                         t-field="o.partner_id"
-                        t-options='{"widget": "contact", "fields": ["address", "phone", "fax"], "no_marker": false, "no_tag_br": true}'
+                        t-options='{"widget": "contact", "fields": ["address", "phone", "fax"], "no_marker": true, "no_tag_br": true}'
                     />
                 </div>
                 <div>
