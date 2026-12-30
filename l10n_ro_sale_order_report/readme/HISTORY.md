@@ -1,3 +1,10 @@
+## 20.0.1.1.4 (2026-12-30)
+
+**Fixed**
+
+- The PDF of the quotation and of the sale order prints again the company block and the name, address and tax ID of the customer: on Odoo 20 they were left outside the body of the page.
+- The invoicing and shipping addresses are printed on the quotation and on the sale order when they differ from the customer.
+
 ## 20.0.1.1.3 (2026-12-25)
 
 **Fixed**
