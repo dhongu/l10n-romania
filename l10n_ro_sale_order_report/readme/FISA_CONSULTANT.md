@@ -66,6 +66,8 @@ liniile lor procentuale sau fixe (vezi pasul 4).
 
 Pe ofertă, butonul **Tipăriți**; pe comanda confirmată, ⚙ → **Tipăriți** → **Ofertă / Comandă**, produce PDF-ul ofertei. Etichetele din PDF urmează limba partenerului; cele netraduse (**No.**, **Lead Time (days)**, **Taxes Values**, **Total amount (with taxes)**) rămân în engleză. Antetul are
 datele firmei emitente la stânga, iar la dreapta **Client** (**Customer**, pentru un partener cu alt limbaj) cu adresa și codul fiscal al clientului.
+Când adresa de facturare sau cea de livrare diferă de client, sub aceste date apar și **Adresa de facturare** și
+**Adresa livrare** (**Adresa de facturare și livrare**, dacă cele două coincid).
 Liniile de produs au, în ordine: numărul, imaginea (dacă e activă), descrierea, cantitatea, prețul, apoi
 coloanele opționale bifate. Secțiunile și notele se întind peste coloanele adăugate.
 
@@ -126,6 +128,7 @@ proforma este doar documentul trimis clientului.
 ## 8. Verificări pentru consultant
 
 - [ ] Antetul ofertei arată firma emitentă și clientul cu adresa și codul fiscal.
+- [ ] Cu o adresă de livrare diferită de client, PDF-ul ofertei arată și adresa de livrare.
 - [ ] Coloana **No.** numerotează doar liniile de produs (fără secțiuni și note).
 - [ ] La opțiunile bifate apar coloanele corespunzătoare, iar secțiunile rămân aliniate cu antetul.
 - [ ] Cu un termen de plată cu două linii apar rândurile **Transa**.

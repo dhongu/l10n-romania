@@ -290,3 +290,64 @@ class TestSaleOrderReport(TransactionCase):
 
         self.assertIn("Shipping Address:", html)
         self.assertIn("Warehouse Street 2", html)
+
+    def _render_pdf_body(self, order):
+        # The PDF keeps only the header, the footer and the `article` nodes of the rendered HTML
+        report = self.env.ref("sale.action_report_saleorder")
+        html, _ = self.env["ir.actions.report"]._render_qweb_html(report, order.ids)
+        bodies = report._prepare_html(html, report_model="sale.order")[0]
+        self.assertEqual(len(bodies), len(order))
+        return "".join(bodies)
+
+    def test_pdf_body_prints_the_company_and_the_customer(self):
+        self.partner.vat = "RO1234567897"
+        self.company.partner_id.street = "Company Street 7"
+
+        def check(state):
+            body = self._render_pdf_body(self.so)
+            for text in ("Test Customer", "Test Street 1", "RO1234567897", self.company.name, "Company Street 7"):
+                self.assertIn(text, body, f"{text} is missing from the PDF of the {state}")
+            self.assertNotIn('name="other_addresses"', body)
+
+        check("quotation")
+        self.so.action_confirm()
+        check("order")
+
+    def test_pdf_body_prints_the_invoicing_and_shipping_addresses(self):
+        invoicing, shipping = self.env["res.partner"].create(
+            [
+                {"parent_id": self.partner.id, "type": "invoice", "street": "Office Street 3"},
+                {"parent_id": self.partner.id, "type": "delivery", "street": "Warehouse Street 2"},
+            ]
+        )
+        self.so.partner_shipping_id = shipping
+        body = self._render_pdf_body(self.so)
+        self.assertIn("Shipping Address", body)
+        self.assertEqual(body.count("Warehouse Street 2"), 1)
+        self.assertNotIn("Invoicing Address", body)
+
+        self.so.partner_invoice_id = invoicing
+        body = self._render_pdf_body(self.so)
+        self.assertEqual(body.count("Office Street 3"), 1)
+        self.assertEqual(body.count("Warehouse Street 2"), 1)
+        self.assertIn("Test Street 1", body)
+
+    def test_pdf_body_prints_the_recipient_of_another_module_once(self):
+        # e.g. a customer module that prints the billing company instead of the buyer
+        self.env["ir.ui.view"].create(
+            {
+                "name": "test recipient",
+                "type": "qweb",
+                "mode": "extension",
+                "inherit_id": self.env.ref("sale.report_saleorder_document").id,
+                "priority": 200,
+                "arch": """
+                    <xpath expr="//div[@id='address'] | //t[@t-set='address']" position="replace">
+                        <t t-set="address"><div>Other Recipient</div></t>
+                    </xpath>
+                """,
+            }
+        )
+        body = self._render_pdf_body(self.so)
+        self.assertEqual(body.count("Other Recipient"), 1)
+        self.assertNotIn("Test Street 1", body)
