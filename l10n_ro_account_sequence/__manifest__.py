@@ -2,7 +2,7 @@
 {
     "name": "Romania - Cash Journal Numbering",
     "version": "19.0.1.1.1",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "summary": "Romania - Cash Sequence",
     "development_status": "Mature",
     "website": "https://www.terrabit.ro",
