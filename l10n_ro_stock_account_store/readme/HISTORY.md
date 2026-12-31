@@ -1,3 +1,8 @@
+## 20.0.1.1.4 (2026-12-31)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+- Ported from 19.0.1.1.2.
+
 ## 20.0.1.1.3 (2026-12-19)
 
 - Own module icon in the flat style of the other modules; the Odoo Apps banner shows it instead of the category pictogram.
