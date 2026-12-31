@@ -6,7 +6,7 @@
     "category": "Localization",
     "countries": ["ro"],
     "summary": "Recompute the per-location FIFO valuation and post the correction",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "depends": ["l10n_ro_stock_account"],
     "images": ["static/description/main_screenshot.png"],

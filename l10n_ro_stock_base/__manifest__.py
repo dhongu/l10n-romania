@@ -9,7 +9,7 @@
     "countries": ["ro"],
     "version": "20.0.0.0.2",
     "category": "Localization",
-    "author": "Terrabit, Dorin Hongu",
+    "author": "Terrabit, Dan Stoica",
     "maintainers": ["dhongu"],
     "website": "https://www.terrabit.ro",
     "images": ["static/description/main_screenshot.png"],

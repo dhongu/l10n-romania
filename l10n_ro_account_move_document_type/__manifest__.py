@@ -2,7 +2,7 @@
 {
     "name": "Romania - Accounting Document Type",
     "version": "20.0.1.0.1",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "summary": "Supporting document type on journal entries: invoice, DVI, receipt, bank statement, journal entry",
     "development_status": "Mature",
     "website": "https://www.terrabit.ro",

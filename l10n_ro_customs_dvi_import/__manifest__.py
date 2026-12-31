@@ -8,7 +8,7 @@
     "consultant_sheet": "full",
     "version": "20.0.1.0.1",
     "countries": ["ro"],
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "depends": ["l10n_ro_customs_dvi"],
