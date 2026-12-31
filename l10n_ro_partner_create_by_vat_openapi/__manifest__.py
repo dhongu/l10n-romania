@@ -5,7 +5,7 @@
     "name": "Partner Data from OpenAPI",
     "summary": "Romania - Partner Create by VAT from OpenAPI",
     "version": "20.0.1.0.7",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "countries": ["ro"],

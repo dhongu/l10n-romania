@@ -3,7 +3,7 @@
     "name": "Romania - Cash Register",
     "version": "20.0.1.5.1",
     "summary": "Romania - Cash Register",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "depends": ["account", "l10n_ro_account_sequence"],
