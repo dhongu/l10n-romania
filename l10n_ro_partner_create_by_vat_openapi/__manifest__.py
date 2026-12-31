@@ -18,6 +18,7 @@
     "installable": True,
     "images": ["static/description/main_screenshot.png"],
     "license": "AGPL-3",
+    "consultant_sheet": "simple",
     "maintainers": ["dhongu", "VoicuStefan2001"],
     "application": False,
     "auto_install": False,
