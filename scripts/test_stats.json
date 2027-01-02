@@ -1,15 +1,27 @@
 {
   "addons": {
+    "l10n_ro_account_bank_statement_import_mt940_bt": {
+      "tests": 14
+    },
+    "l10n_ro_account_bank_statement_import_mt940_cec": {
+      "tests": 18
+    },
+    "l10n_ro_account_bank_statement_import_mt940_revolut": {
+      "tests": 9
+    },
+    "l10n_ro_account_function": {
+      "tests": 10
+    },
     "l10n_ro_account_move_document_type": {
       "tests": 7
     },
     "l10n_ro_account_sequence": {
       "coverage": 88.1,
       "lines": 126,
-      "tests": 14
+      "tests": 16
     },
     "l10n_ro_anaf_partner_lookup": {
-      "tests": 40
+      "tests": 41
     },
     "l10n_ro_anaf_partner_online": {
       "tests": 0
@@ -20,7 +32,10 @@
     "l10n_ro_cash_register": {
       "coverage": 82.9,
       "lines": 474,
-      "tests": 45
+      "tests": 78
+    },
+    "l10n_ro_config_fix": {
+      "tests": 3
     },
     "l10n_ro_customs_dvi": {
       "coverage": 82.3,
@@ -38,7 +53,10 @@
     "l10n_ro_efactura_enhancement": {
       "coverage": 66.4,
       "lines": 740,
-      "tests": 104
+      "tests": 138
+    },
+    "l10n_ro_einvoice_download": {
+      "tests": 4
     },
     "l10n_ro_etransport_batch_enhancement": {
       "tests": 10
@@ -47,6 +65,12 @@
       "coverage": 80.6,
       "lines": 510,
       "tests": 108
+    },
+    "l10n_ro_etransport_uit_actions": {
+      "tests": 15
+    },
+    "l10n_ro_etransport_uit_actions_batch": {
+      "tests": 5
     },
     "l10n_ro_footer_anpc": {
       "tests": 0
@@ -57,10 +81,10 @@
     "l10n_ro_invoice_report": {
       "coverage": 77.8,
       "lines": 180,
-      "tests": 15
+      "tests": 19
     },
     "l10n_ro_invoice_report_online": {
-      "tests": 0
+      "tests": 1
     },
     "l10n_ro_lang": {
       "coverage": 94.1,
@@ -73,12 +97,18 @@
     "l10n_ro_message_spv_purchase": {
       "coverage": 77.0,
       "lines": 178,
-      "tests": 39
+      "tests": 43
     },
     "l10n_ro_message_spv_self_billing": {
       "coverage": 93.1,
       "lines": 29,
       "tests": 4
+    },
+    "l10n_ro_message_spv_side_panel": {
+      "tests": 17
+    },
+    "l10n_ro_message_spv_side_panel_online": {
+      "tests": 0
     },
     "l10n_ro_partner_autocomplete": {
       "tests": 53
@@ -96,10 +126,10 @@
     "l10n_ro_picking_report": {
       "coverage": 76.9,
       "lines": 399,
-      "tests": 28
+      "tests": 31
     },
     "l10n_ro_picking_report_online": {
-      "tests": 0
+      "tests": 1
     },
     "l10n_ro_pos_partner_efactura": {
       "tests": 8
@@ -107,15 +137,15 @@
     "l10n_ro_report_common": {
       "coverage": 100.0,
       "lines": 37,
-      "tests": 14
+      "tests": 16
     },
     "l10n_ro_report_common_online": {
-      "tests": 0
+      "tests": 1
     },
     "l10n_ro_sale_order_report": {
       "coverage": 100.0,
       "lines": 19,
-      "tests": 4
+      "tests": 15
     },
     "l10n_ro_service_tax": {
       "tests": 9
@@ -123,16 +153,16 @@
     "l10n_ro_stock_account_base": {
       "tests": 4
     },
+    "l10n_ro_stock_account_check": {
+      "tests": 5
+    },
     "l10n_ro_stock_account_enhancement": {
       "coverage": 95.7,
       "lines": 47,
       "tests": 14
     },
     "l10n_ro_stock_account_landed_cost_account": {
-      "tests": 21
-    },
-    "l10n_ro_stock_account_notice": {
-      "tests": 6
+      "tests": 23
     },
     "l10n_ro_stock_account_store": {
       "coverage": 93.7,
@@ -153,19 +183,34 @@
     "l10n_ro_stock_base": {
       "tests": 15
     },
+    "l10n_ro_stock_fifo_recompute": {
+      "tests": 19
+    },
+    "l10n_ro_stock_notice_default": {
+      "tests": 6
+    },
     "l10n_ro_stock_picking_batch_report": {
-      "tests": 3
+      "tests": 4
+    },
+    "l10n_ro_stock_picking_batch_report_online": {
+      "tests": 5
     },
     "l10n_ro_stock_picking_report_product_expiry": {
       "tests": 2
     },
+    "l10n_ro_stock_picking_report_product_expiry_online": {
+      "tests": 3
+    },
     "l10n_ro_stock_report_dropship": {
       "tests": 3
+    },
+    "l10n_ro_storage_sheet": {
+      "tests": 11
     },
     "l10n_ro_storno_enhancement": {
       "coverage": 77.0,
       "lines": 74,
-      "tests": 7
+      "tests": 8
     },
     "l10n_ro_website_anaf": {
       "tests": 19
@@ -173,6 +218,6 @@
   },
   "branch": "20.0",
   "commit": "411a31f6fe22eccbd821033c6aeb4b5d91eda264",
-  "generated": "2026-11-16",
+  "generated": "2027-01-02",
   "source": "codecov:dhongu/l10n-romania"
 }
